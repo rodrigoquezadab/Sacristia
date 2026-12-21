@@ -21,9 +21,9 @@
     },
     {
       "id": "lugares",
-      "nombre": "La credencia",
-      "icono": "🪑",
-      "intro": "La mesa junto al altar donde se deja preparado todo lo necesario para la celebración."
+      "nombre": "La credencia y el sagrario",
+      "icono": "⛪",
+      "intro": "La credencia, donde se deja preparado todo lo necesario, y el sagrario, donde se reserva la Eucaristía."
     },
     {
       "id": "luz-incienso",
@@ -370,6 +370,32 @@
       "latin": {
         "termino": "credentia / abacus",
         "explica": "mesa auxiliar"
+      }
+    },
+    {
+      "id": "sagrario",
+      "nombre": "Sagrario (tabernáculo)",
+      "categoria": "lugares",
+      "que": "Caja fija, sólida y cerrada con llave, donde se reserva la Eucaristía. Junto a él arde siempre la lámpara del Santísimo.",
+      "paraQue": "Guarda la Eucaristía (las hostias consagradas) para los enfermos y la adoración.",
+      "fuente": "IGMR 314; CIC c. 938 y 940",
+      "latin": {
+        "termino": "tabernaculum",
+        "explica": "tienda, morada"
+      },
+      "griego": {
+        "termino": "ἀρτοφόριον",
+        "translit": "artophórion",
+        "explica": "lo que guarda el pan; sagrario en la liturgia griega"
+      },
+      "raizJudia": {
+        "texto": "Dios habitaba en medio de su pueblo en la Tienda del Encuentro (tabernáculo). En el sagrario, Cristo permanece presente en la Eucaristía.",
+        "cita": "Ex 25,8–9; Jn 1,14"
+      },
+      "gesto": {
+        "titulo": "Al entrar al lugar sagrado: la genuflexión",
+        "texto": "Al entrar al templo, y cada vez que se pasa delante del sagrario donde está el Santísimo, se hace genuflexión: se dobla la rodilla derecha hasta tocar el suelo, sin prisa, como signo de adoración. Quien no pueda arrodillarse hace una inclinación profunda. Si el sagrario está en el presbiterio, los ministros la hacen al llegar al altar y al retirarse de él, pero no durante la celebración de la Misa.",
+        "fuente": "IGMR 274; Catecismo 1378"
       }
     },
     {

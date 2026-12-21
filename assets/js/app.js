@@ -75,6 +75,16 @@ function bloqueLenguas(e) {
 }
 
 // Raíz en la tradición judía, leída desde la fe de la Iglesia
+// Gesto que se enseña junto al elemento (por ejemplo, la genuflexión ante el sagrario)
+function bloqueGesto(e) {
+  if (!e.gesto) return null;
+  const box = el('div', 'mt-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm');
+  box.appendChild(el('p', 'text-xs font-bold uppercase tracking-wide text-amber-800 mb-1', '🙏 ' + e.gesto.titulo));
+  box.appendChild(el('p', '', e.gesto.texto));
+  box.appendChild(el('p', 'text-xs text-gray-500 mt-1', e.gesto.fuente));
+  return box;
+}
+
 function bloqueRaiz(e) {
   if (!e.raizJudia) return null;
   const box = el('div', 'mt-3 rounded-lg border border-sky-200 bg-sky-50 p-3 text-sm');

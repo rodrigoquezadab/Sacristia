@@ -145,27 +145,6 @@
         "translit": "kathédra",
         "explica": "asiento; de ahí viene «cátedra»"
       }
-    },
-    {
-      "id": "sagrario",
-      "nombre": "Sagrario (tabernáculo)",
-      "categoria": "lugares",
-      "que": "Caja fija, sólida y cerrada con llave.",
-      "paraQue": "Guarda la Eucaristía (las hostias consagradas) para los enfermos y la adoración.",
-      "fuente": "IGMR 314; CIC c. 938",
-      "latin": {
-        "termino": "tabernaculum",
-        "explica": "tienda, morada"
-      },
-      "griego": {
-        "termino": "ἀρτοφόριον",
-        "translit": "artophórion",
-        "explica": "lo que guarda el pan; sagrario en la liturgia griega"
-      },
-      "raizJudia": {
-        "texto": "Dios habitaba en medio de su pueblo en la Tienda del Encuentro (tabernáculo). En el sagrario, Cristo permanece presente en la Eucaristía.",
-        "cita": "Ex 25,8–9; Jn 1,14"
-      }
     }
   ]
 }

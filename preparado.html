@@ -89,6 +89,7 @@
       ficha.appendChild(bloqueLenguas(e));
       const q = el('p', 'mt-1 text-sm'); q.appendChild(el('strong', '', 'Qué es: ')); q.appendChild(document.createTextNode(e.que)); ficha.appendChild(q);
       const pq = el('p', 'mt-1 text-sm'); pq.appendChild(el('strong', '', 'Para qué sirve: ')); pq.appendChild(document.createTextNode(e.paraQue)); ficha.appendChild(pq);
+      const gesto = bloqueGesto(e); if (gesto) ficha.appendChild(gesto);
       const raiz = bloqueRaiz(e); if (raiz) ficha.appendChild(raiz);
       if (e.camino && getModo() !== 'general') {
         const box = el('div', 'mt-2 rounded-lg border border-orange-200 bg-orange-50 p-2 text-sm');

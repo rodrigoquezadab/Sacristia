@@ -96,6 +96,7 @@
     const p = el('p', 'mt-1 text-sm'); p.appendChild(el('strong', '', 'Para qué sirve: ')); p.appendChild(document.createTextNode(e.paraQue));
     cuerpo.appendChild(bloqueLenguas(e));
     cuerpo.appendChild(q); cuerpo.appendChild(p);
+    const gesto = bloqueGesto(e); if (gesto) cuerpo.appendChild(gesto);
     const raiz = bloqueRaiz(e); if (raiz) cuerpo.appendChild(raiz);
     if (e.camino && modo !== 'general') {
       const box = el('div', 'mt-3 rounded-lg border border-orange-200 bg-orange-50 p-3 text-sm');

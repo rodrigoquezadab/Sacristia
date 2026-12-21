@@ -125,17 +125,6 @@
       }
     },
     {
-      "id": "custodia",
-      "nombre": "Custodia (ostensorio)",
-      "categoria": "vasos",
-      "que": "Pieza de metal, a menudo con forma de sol, con un vidrio al centro.",
-      "paraQue": "Muestra la Hostia consagrada para la adoración del Santísimo y en las procesiones.",
-      "latin": {
-        "termino": "ostensorium / monstrantia",
-        "explica": "lo que muestra"
-      }
-    },
-    {
       "id": "corporal",
       "nombre": "Corporal",
       "categoria": "lienzos",

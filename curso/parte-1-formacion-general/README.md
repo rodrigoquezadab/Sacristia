@@ -17,7 +17,7 @@ Lo que todo sacristán católico debe conocer, independientemente de la comunida
 ## 02 · Vasos y objetos sagrados
 - Cáliz, patena, copón, vinajeras, lavabo
 - Corporal, purificador, palia, manutergio
-- Custodia, incensario y naveta, acetre e hisopo
+- Incensario y naveta, acetre e hisopo
 - Cirio pascual, candeleros, cruz procesional
 
 ## 03 · Vestiduras y colores litúrgicos

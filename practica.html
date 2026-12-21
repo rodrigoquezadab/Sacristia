@@ -91,7 +91,7 @@
 
   function articulo(e) {
     const n = e.nombre.split(' (')[0];
-    const fem = /^(Hostia|Patena|Custodia|Palia|Bandeja|Credencia|Sede|Lámpara|Cruz|Naveta|Alba|Estola|Casulla|Dalmática|Capa)/.test(n);
+    const fem = /^(Hostia|Patena|Palia|Credencia|Sede|Lámpara|Cruz|Naveta|Alba|Estola|Casulla|Dalmática|Capa)/.test(n);
     const plural = /^(Vinajeras|Cirios)/.test(n);
     return (plural ? (n.startsWith('Vinajeras') ? 'las ' : 'los ') : fem ? 'la ' : 'el ') + n.charAt(0).toLowerCase() + n.slice(1);
   }

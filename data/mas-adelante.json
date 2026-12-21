@@ -12,6 +12,12 @@
       "nombre": "Lugares y mobiliario",
       "icono": "⛪",
       "intro": "Los espacios y muebles del presbiterio donde se celebra."
+    },
+    {
+      "id": "vestiduras",
+      "nombre": "Vestiduras",
+      "icono": "🥻",
+      "intro": "Ropas litúrgicas que usan el sacerdote, el diácono y los ministros."
     }
   ],
   "elementos": [
@@ -144,6 +150,110 @@
         "termino": "καθέδρα",
         "translit": "kathédra",
         "explica": "asiento; de ahí viene «cátedra»"
+      }
+    },
+    {
+      "id": "alba",
+      "nombre": "Alba",
+      "categoria": "vestiduras",
+      "que": "Túnica blanca larga.",
+      "paraQue": "Vestidura común a todos los ministros ordenados e instituidos.",
+      "fuente": "IGMR 336",
+      "latin": {
+        "termino": "alba",
+        "explica": "blanca"
+      },
+      "griego": {
+        "termino": "στιχάριον",
+        "translit": "sticharion",
+        "explica": "túnica; vestidura equivalente en la liturgia griega"
+      }
+    },
+    {
+      "id": "amito",
+      "nombre": "Amito",
+      "categoria": "vestiduras",
+      "que": "Paño blanco rectangular que se pone alrededor del cuello.",
+      "paraQue": "Cubre el cuello bajo el alba cuando esta no lo cubre del todo.",
+      "fuente": "IGMR 336",
+      "latin": {
+        "termino": "amictus",
+        "explica": "lo que envuelve"
+      }
+    },
+    {
+      "id": "cingulo",
+      "nombre": "Cíngulo",
+      "categoria": "vestiduras",
+      "que": "Cordón que se ata a la cintura.",
+      "paraQue": "Ajusta el alba al cuerpo, si es necesario.",
+      "fuente": "IGMR 336",
+      "latin": {
+        "termino": "cingulum",
+        "explica": "cinturón"
+      },
+      "griego": {
+        "termino": "ζώνη",
+        "translit": "zṓnē",
+        "explica": "cinturón; vestidura equivalente en la liturgia griega"
+      }
+    },
+    {
+      "id": "estola",
+      "nombre": "Estola",
+      "categoria": "vestiduras",
+      "que": "Banda larga de tela del color litúrgico.",
+      "paraQue": "El sacerdote la lleva alrededor del cuello y cayendo por delante; el diácono, cruzada sobre el hombro izquierdo.",
+      "fuente": "IGMR 340",
+      "latin": {
+        "termino": "stola",
+        "explica": "vestido"
+      },
+      "griego": {
+        "termino": "στολή",
+        "translit": "stolḗ",
+        "explica": "vestido; de ahí viene «estola»"
+      }
+    },
+    {
+      "id": "casulla",
+      "nombre": "Casulla",
+      "categoria": "vestiduras",
+      "que": "Vestidura exterior amplia, del color litúrgico.",
+      "paraQue": "Es la vestidura propia del sacerdote que celebra la Misa; se pone sobre el alba y la estola.",
+      "fuente": "IGMR 337",
+      "latin": {
+        "termino": "casula / planeta",
+        "explica": "casita: cubre todo el cuerpo"
+      },
+      "griego": {
+        "termino": "φελόνιον",
+        "translit": "phelónion",
+        "explica": "vestidura equivalente en la liturgia griega"
+      }
+    },
+    {
+      "id": "dalmatica",
+      "nombre": "Dalmática",
+      "categoria": "vestiduras",
+      "que": "Vestidura con mangas, del color litúrgico.",
+      "paraQue": "Es la vestidura propia del diácono; se pone sobre el alba y la estola.",
+      "fuente": "IGMR 338",
+      "latin": {
+        "termino": "dalmatica",
+        "explica": "vestidura de Dalmacia, de donde vino"
+      }
+    },
+    {
+      "id": "capa-pluvial",
+      "nombre": "Capa pluvial",
+      "categoria": "vestiduras",
+      "que": "Capa larga abierta por delante.",
+      "paraQue": "La usa el sacerdote en procesiones, en la bendición con el Santísimo y en otras celebraciones fuera de la Misa.",
+      "fuente": "IGMR 341",
+      "latin": {
+        "termino": "pluviale / cappa",
+        "explica": "capa para la lluvia"
       }
     }
   ]

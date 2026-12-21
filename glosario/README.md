@@ -8,5 +8,6 @@ Términos que aparecen en el curso, en orden alfabético. Cada término indica e
 | Ambón | Lugar desde donde se proclama la Palabra de Dios. | 01 |
 | Corporal | Lienzo cuadrado blanco que se extiende sobre el altar para colocar los vasos sagrados. | 02 |
 | Credencia | Mesa auxiliar junto al altar donde se dejan los objetos necesarios para la celebración. | 06 |
+| Hostia | Pan ácimo de trigo, delgado y redondo, que se consagra en la Misa. Del latín *hostia*, «víctima ofrecida». | 06 |
 | Purificador | Paño blanco que se usa para limpiar el cáliz. | 02 |
 | Sagrario | Lugar donde se reserva la Eucaristía. | 01 |

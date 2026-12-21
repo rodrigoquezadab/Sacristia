@@ -140,7 +140,7 @@
       "verificar": true,
       "puntos": [
         {
-          "elemento": "pan",
+          "elemento": "pan-camino",
           "x": 45.0,
           "y": 71.9
         },

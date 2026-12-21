@@ -271,21 +271,16 @@
       }
     },
     {
-      "id": "pan",
-      "nombre": "Pan (hostias)",
+      "id": "hostia",
+      "nombre": "Hostia (pan de la Misa)",
       "categoria": "ofrendas",
-      "que": "Pan de trigo, ácimo (sin levadura) y recién hecho.",
+      "que": "Pan de trigo ácimo (sin levadura), delgado y redondo. Hay hostias grandes para el sacerdote y pequeñas para la comunión de los fieles.",
       "paraQue": "Es la materia de la Eucaristía: se consagra y se convierte en el Cuerpo de Cristo.",
-      "fuente": "IGMR 320–321; Redemptionis Sacramentum 48",
-      "camino": {
-        "texto": "En las comunidades se usa un pan ácimo de mayor tamaño que se parte y se distribuye entre todos.",
-        "verificar": true
-      },
-      "imagen": "assets/img/elementos/pan.jpg",
-      "imagenVerificar": true,
+      "fuente": "IGMR 320–321; Redemptionis Sacramentum 48; CIC 924 §2 y 926",
+      "compara": "pan-camino",
       "latin": {
-        "termino": "panis azymus / hostia",
-        "explica": "pan sin levadura; víctima ofrecida"
+        "termino": "hostia / panis azymus",
+        "explica": "«hostia» significa víctima ofrecida; panis azymus, pan sin levadura"
       },
       "griego": {
         "termino": "ἄζυμος",
@@ -295,6 +290,49 @@
       "raizJudia": {
         "texto": "Israel come pan ácimo en la Pascua, recuerdo de la salida de Egipto. Jesús lo tomó en la Última Cena; en la Iglesia es su Cuerpo entregado.",
         "cita": "Ex 12,15–20; Lc 22,19"
+      }
+    },
+    {
+      "id": "pan-camino",
+      "nombre": "Pan del Camino Neocatecumenal",
+      "categoria": "ofrendas",
+      "modo": "camino",
+      "que": "Pan ácimo de trigo, redondo y más grande y grueso que la hostia, con una cruz marcada. Es propio de las celebraciones de las comunidades del Camino.",
+      "paraQue": "Es la materia de la Eucaristía en la celebración de la comunidad: se consagra, se parte y se reparte entre todos, para que se vea que es un solo pan.",
+      "fuente": "IGMR 321 (el pan debe parecer verdadero alimento y poder partirse); Estatutos del Camino Neocatecumenal, art. 13",
+      "compara": "hostia",
+      "camino": {
+        "texto": "El sacristán lo recibe ya preparado y lo deja sobre la patena en la credencia. Cómo se hace el pan se tratará más adelante.",
+        "verificar": true
+      },
+      "imagen": "assets/img/elementos/pan.jpg",
+      "imagenVerificar": true,
+      "galeria": [
+        {
+          "src": "assets/img/pan/pan-20250712-171639.jpg",
+          "pie": "Pan del Camino entero, con la cruz marcada"
+        },
+        {
+          "src": "assets/img/pan/pan-20251108-164632.jpg",
+          "pie": "Dos panes de distinto tamaño"
+        },
+        {
+          "src": "assets/img/pan/pan-20250426-172638.jpg",
+          "pie": "Panes recién horneados"
+        }
+      ],
+      "latin": {
+        "termino": "panis azymus",
+        "explica": "pan sin levadura"
+      },
+      "griego": {
+        "termino": "ἄρτος",
+        "translit": "ártos",
+        "explica": "pan; así llama el Evangelio al pan que Jesús partió"
+      },
+      "raizJudia": {
+        "texto": "Como en la cena pascual judía, el pan se parte y se comparte. «Porque el pan es uno, nosotros, siendo muchos, somos un solo cuerpo».",
+        "cita": "Lc 22,19; 1 Cor 10,17"
       }
     },
     {

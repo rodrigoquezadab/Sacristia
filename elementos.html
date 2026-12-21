@@ -79,7 +79,18 @@
     } else {
       c.appendChild(el('div', 'w-full aspect-[4/3] bg-gray-100 flex flex-col items-center justify-center text-gray-400 text-sm', '📷 Foto pendiente'));
     }
+    if (e.galeria && e.galeria.length) {
+      // Fotos de apoyo: miniaturas que se abren en grande
+      const gal = el('div', 'flex gap-1 p-1 bg-gray-50');
+      e.galeria.forEach(g => {
+        const a = el('a', 'flex-1 block'); a.href = g.src; a.target = '_blank'; a.rel = 'noopener'; a.title = g.pie;
+        const im = el('img', 'w-full aspect-square object-cover rounded'); im.src = g.src; im.alt = g.pie; im.loading = 'lazy';
+        a.appendChild(im); gal.appendChild(a);
+      });
+      c.appendChild(gal);
+    }
     const cuerpo = el('div', 'p-4 flex-1 flex flex-col');
+    if (e.modo === 'camino') cuerpo.appendChild(el('span', 'self-start mb-1 text-xs font-semibold bg-orange-100 text-camino px-2 py-0.5 rounded-full', 'Propio del Camino Neocatecumenal'));
     cuerpo.appendChild(el('h3', 'text-lg font-bold text-liturgia', e.nombre));
     const q = el('p', 'mt-1 text-sm'); q.appendChild(el('strong', '', 'Qué es: ')); q.appendChild(document.createTextNode(e.que));
     const p = el('p', 'mt-1 text-sm'); p.appendChild(el('strong', '', 'Para qué sirve: ')); p.appendChild(document.createTextNode(e.paraQue));
@@ -92,6 +103,16 @@
       box.appendChild(el('p', '', e.camino.texto));
       if (e.camino.verificar) box.appendChild(el('span', 'inline-block mt-1 text-xs bg-amber-100 text-amber-800 px-1.5 rounded', '⚠️ Por verificar'));
       cuerpo.appendChild(box);
+    }
+    const otro = e.compara && datos.elementos.find(x => x.id === e.compara);
+    if (otro && !(otro.modo === 'camino' && modo === 'general')) {
+      // Comparación lado a lado (por ejemplo, hostia y pan del Camino)
+      const cmp = el('div', 'mt-3 rounded-lg border border-gray-200 p-3 text-sm');
+      cmp.appendChild(el('p', 'text-xs font-bold uppercase tracking-wide text-gray-600 mb-1', 'Para comparar'));
+      const a = el('a', 'font-semibold text-liturgia underline', otro.nombre + ' →'); a.href = '#' + otro.id;
+      cmp.appendChild(a);
+      cmp.appendChild(el('p', 'mt-1 text-gray-600', otro.que));
+      cuerpo.appendChild(cmp);
     }
     const pie = el('div', 'mt-auto pt-3 text-xs text-gray-500 space-y-0.5');
     if (e.fuente) pie.appendChild(el('p', '', 'Fuente: ' + e.fuente));
@@ -113,7 +134,7 @@
     lista.innerHTML = '';
     let total = 0;
     datos.categorias.filter(c => categoria === 'todas' || c.id === categoria).forEach(c => {
-      const items = datos.elementos.filter(e => e.categoria === c.id && (!texto || norm(e.nombre + ' ' + e.que + ' ' + e.paraQue).includes(norm(texto))));
+      const items = datos.elementos.filter(e => e.categoria === c.id && !(e.modo === 'camino' && getModo() === 'general') && (!texto || norm(e.nombre + ' ' + e.que + ' ' + e.paraQue).includes(norm(texto))));
       if (!items.length) return;
       total += items.length;
       const sec = el('section');

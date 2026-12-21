@@ -91,14 +91,14 @@
 
   function articulo(e) {
     const n = e.nombre.split(' (')[0];
-    const fem = /^(Patena|Custodia|Palia|Bandeja|Credencia|Sede|Lámpara|Cruz|Naveta|Alba|Estola|Casulla|Dalmática|Capa)/.test(n);
+    const fem = /^(Hostia|Patena|Custodia|Palia|Bandeja|Credencia|Sede|Lámpara|Cruz|Naveta|Alba|Estola|Casulla|Dalmática|Capa)/.test(n);
     const plural = /^(Vinajeras|Cirios)/.test(n);
     return (plural ? (n.startsWith('Vinajeras') ? 'las ' : 'los ') : fem ? 'la ' : 'el ') + n.charAt(0).toLowerCase() + n.slice(1);
   }
 
   function nuevaRonda() {
     const cat = document.getElementById('categoria').value;
-    const pool = mezclar(datos.elementos.filter(e => e.imagen && (cat === 'todas' || e.categoria === cat)));
+    const pool = mezclar(datos.elementos.filter(e => e.imagen && !(e.modo === 'camino' && getModo() === 'general') && (cat === 'todas' || e.categoria === cat)));
     preguntas = [];
     const tipos = Object.keys(TIPOS);
     for (let k = 0; k < pool.length && preguntas.length < RONDA; k++) {

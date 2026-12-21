@@ -49,3 +49,34 @@ function el(tag, clase, texto) {
   if (texto !== undefined) e.textContent = texto;
   return e;
 }
+
+// Nombre en latín y griego, con explicación breve
+function bloqueLenguas(e) {
+  const box = el('div', 'mt-2 text-sm space-y-0.5');
+  if (e.latin) {
+    const p = el('p');
+    p.appendChild(el('span', 'text-xs font-semibold uppercase tracking-wide text-gray-500', 'Latín: '));
+    p.appendChild(el('em', 'font-semibold text-gray-800', e.latin.termino));
+    p.appendChild(el('span', 'text-gray-600', ' — ' + e.latin.explica));
+    box.appendChild(p);
+  }
+  if (e.griego) {
+    const p = el('p');
+    p.appendChild(el('span', 'text-xs font-semibold uppercase tracking-wide text-gray-500', 'Griego: '));
+    const g = el('span', 'font-semibold text-gray-800', e.griego.termino); g.lang = 'el';
+    p.appendChild(g);
+    p.appendChild(el('span', 'text-gray-600', ` (${e.griego.translit}) — ${e.griego.explica}`));
+    box.appendChild(p);
+  }
+  return box;
+}
+
+// Raíz en la tradición judía, leída desde la fe de la Iglesia
+function bloqueRaiz(e) {
+  if (!e.raizJudia) return null;
+  const box = el('div', 'mt-3 rounded-lg border border-sky-200 bg-sky-50 p-3 text-sm');
+  box.appendChild(el('p', 'text-xs font-bold uppercase tracking-wide text-sky-800 mb-1', '✡︎ Raíz en la tradición judía'));
+  box.appendChild(el('p', '', e.raizJudia.texto));
+  box.appendChild(el('p', 'text-xs text-gray-500 mt-1', e.raizJudia.cita));
+  return box;
+}

@@ -83,7 +83,9 @@
     cuerpo.appendChild(el('h3', 'text-lg font-bold text-liturgia', e.nombre));
     const q = el('p', 'mt-1 text-sm'); q.appendChild(el('strong', '', 'Qué es: ')); q.appendChild(document.createTextNode(e.que));
     const p = el('p', 'mt-1 text-sm'); p.appendChild(el('strong', '', 'Para qué sirve: ')); p.appendChild(document.createTextNode(e.paraQue));
+    cuerpo.appendChild(bloqueLenguas(e));
     cuerpo.appendChild(q); cuerpo.appendChild(p);
+    const raiz = bloqueRaiz(e); if (raiz) cuerpo.appendChild(raiz);
     if (e.camino && modo !== 'general') {
       const box = el('div', 'mt-3 rounded-lg border border-orange-200 bg-orange-50 p-3 text-sm');
       box.appendChild(el('p', 'text-xs font-bold uppercase tracking-wide text-camino mb-1', 'En el Camino Neocatecumenal'));

@@ -1,0 +1,80 @@
+# Sacristía
+
+Curso de formación para **sacristanes católicos**, con una parte de formación general de la Iglesia y una parte específica para quienes sirven en las comunidades del **Camino Neocatecumenal**.
+
+## Objetivo
+
+Que el sacristán conozca, comprenda y viva su servicio: qué prepara, por qué se prepara así y cómo cuidar con reverencia todo lo que se usa en la liturgia.
+
+## Estructura del curso
+
+### Parte I · Formación general de la Iglesia
+
+| # | Módulo |
+|---|--------|
+| 00 | El ministerio del sacristán |
+| 01 | El templo y sus espacios |
+| 02 | Vasos y objetos sagrados |
+| 03 | Vestiduras y colores litúrgicos |
+| 04 | Libros litúrgicos |
+| 05 | El año litúrgico |
+| 06 | La Santa Misa: estructura y preparación |
+| 07 | Sacramentos y otras celebraciones |
+| 08 | Cuidado, limpieza y conservación |
+| 09 | Normativa litúrgica |
+
+### Parte II · Camino Neocatecumenal
+
+| # | Módulo |
+|---|--------|
+| 10 | Introducción al Camino Neocatecumenal |
+| 11 | La celebración de la Palabra |
+| 12 | La Eucaristía en las comunidades |
+| 13 | Preparación de la sala y del espacio celebrativo |
+| 14 | La Vigilia Pascual y el Triduo |
+| 15 | Laudes, penitenciales y otras celebraciones |
+| 16 | Arte, canto y estética en el Camino |
+
+El detalle de cada módulo está en [`curso/`](curso/).
+
+## Organización del repositorio
+
+```
+sacristia/
+├── curso/
+│   ├── parte-1-formacion-general/
+│   └── parte-2-camino-neocatecumenal/
+├── glosario/        # términos litúrgicos de la A a la Z
+├── recursos/        # fuentes, documentos de referencia, listas de verificación
+└── CLAUDE.md        # guía para trabajar el proyecto con Claude Code
+```
+
+## Sitio web
+
+Sitio estático (HTML + Tailwind CDN + JavaScript, sin compilar).
+
+- `index.html`: lista de preparaciones.
+- `tema.html?id=…`: cada preparación. La **norma general de la Iglesia** es la base y, en el mismo lugar, aparecen recuadros con **lo propio de las comunidades del Camino Neocatecumenal**. Un selector permite destacar *Misa parroquial*, *Camino* o *Ambos*: no son dos liturgias separadas.
+- `data/temas.json`: contenido de cada tema (secciones con `general` y `camino`, lista de verificación y fotos). Cada indicación lleva `fuente`; lo no confirmado lleva `"verificar": true`.
+- `assets/img/`: fotos ya comprimidas.
+- `tools/optimizar_imagenes.py`: compresión ligera de fotos (1600 px, JPEG calidad 82, sin EXIF ni GPS, omite duplicados):
+
+  ```
+  python tools/optimizar_imagenes.py <carpeta_origen> assets/img/<tema> <prefijo>
+  ```
+
+Para verlo en local: `npx live-server --port=5510`.
+
+## Fuentes principales
+
+- Instrucción General del Misal Romano (IGMR)
+- Ceremonial de los Obispos
+- Instrucción *Redemptionis Sacramentum* (2004)
+- Código de Derecho Canónico
+- Catecismo de la Iglesia Católica
+- Estatutos del Camino Neocatecumenal (aprobación definitiva, 2008)
+- Normas de la Conferencia Episcopal de Chile
+
+## Estado
+
+🚧 En construcción.

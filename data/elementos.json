@@ -1,0 +1,407 @@
+{
+  "nota": "Nivel básico: nombres de los elementos litúrgicos, qué son y para qué sirven. 'camino' indica lo propio del Camino Neocatecumenal (se muestra en los modos Ambos y Camino). 'dondeSeGuarda' queda vacío hasta definir las condiciones locales de la sacristía. 'imagen' se completará con fotos de la parroquia.",
+  "categorias": [
+    {
+      "id": "vasos",
+      "nombre": "Vasos sagrados",
+      "icono": "🏆",
+      "intro": "Recipientes que contienen el pan y el vino que se consagran. Se tratan con especial respeto."
+    },
+    {
+      "id": "lienzos",
+      "nombre": "Lienzos y paños",
+      "icono": "🧺",
+      "intro": "Telas blancas que se usan sobre el altar y con los vasos sagrados."
+    },
+    {
+      "id": "ofrendas",
+      "nombre": "Ofrendas y lavabo",
+      "icono": "🫗",
+      "intro": "Lo que se usa para presentar el vino y el agua, y para el lavado de las manos."
+    },
+    {
+      "id": "libros",
+      "nombre": "Libros litúrgicos",
+      "icono": "📖",
+      "intro": "Libros oficiales de la Iglesia con las oraciones y lecturas de la celebración."
+    },
+    {
+      "id": "lugares",
+      "nombre": "Lugares y mobiliario",
+      "icono": "⛪",
+      "intro": "Los espacios y muebles del presbiterio donde se celebra."
+    },
+    {
+      "id": "luz-incienso",
+      "nombre": "Luz, cruz, incienso y agua bendita",
+      "icono": "🕯️",
+      "intro": "Signos que acompañan la celebración."
+    },
+    {
+      "id": "vestiduras",
+      "nombre": "Vestiduras",
+      "icono": "🥻",
+      "intro": "Ropas litúrgicas que usan el sacerdote, el diácono y los ministros."
+    }
+  ],
+  "elementos": [
+    {
+      "id": "caliz",
+      "nombre": "Cáliz",
+      "categoria": "vasos",
+      "que": "Copa con pie, generalmente de metal dorado.",
+      "paraQue": "Contiene el vino (con un poco de agua) que se consagra y se convierte en la Sangre de Cristo.",
+      "fuente": "IGMR 327–332",
+      "imagen": "assets/img/elementos/caliz.jpg",
+      "imagenVerificar": true
+    },
+    {
+      "id": "patena",
+      "nombre": "Patena",
+      "categoria": "vasos",
+      "que": "Plato, normalmente de metal dorado o plateado.",
+      "paraQue": "Sostiene el pan (la hostia grande del sacerdote o el pan que se parte) que se consagra.",
+      "fuente": "IGMR 118; IGMR 331",
+      "camino": {
+        "texto": "En las comunidades se usa una patena grande para el pan ázimo de mayor tamaño que se parte y se distribuye.",
+        "verificar": true
+      },
+      "imagen": "assets/img/elementos/patena.jpg",
+      "imagenVerificar": true
+    },
+    {
+      "id": "copon",
+      "nombre": "Copón (píxide)",
+      "categoria": "vasos",
+      "que": "Vaso con tapa, parecido a un cáliz o a un tazón.",
+      "paraQue": "Contiene las hostias para la comunión de los fieles y para guardarlas en el sagrario.",
+      "fuente": "IGMR 118; IGMR 331",
+      "imagen": "assets/img/elementos/copon.jpg",
+      "imagenVerificar": true
+    },
+    {
+      "id": "custodia",
+      "nombre": "Custodia (ostensorio)",
+      "categoria": "vasos",
+      "que": "Pieza de metal, a menudo con forma de sol, con un vidrio al centro.",
+      "paraQue": "Muestra la Hostia consagrada para la adoración del Santísimo y en las procesiones."
+    },
+    {
+      "id": "corporal",
+      "nombre": "Corporal",
+      "categoria": "lienzos",
+      "que": "Lienzo blanco cuadrado que se dobla en nueve partes.",
+      "paraQue": "Se extiende sobre el altar para poner encima el cáliz, la patena y los copones. Recoge las partículas que pudieran caer.",
+      "fuente": "IGMR 118; IGMR 139"
+    },
+    {
+      "id": "purificador",
+      "nombre": "Purificador",
+      "categoria": "lienzos",
+      "que": "Paño blanco rectangular, alargado.",
+      "paraQue": "Sirve para limpiar el borde del cáliz y para secar los vasos sagrados después de purificarlos.",
+      "fuente": "IGMR 118",
+      "imagen": "assets/img/elementos/purificador.jpg",
+      "imagenVerificar": true
+    },
+    {
+      "id": "palia",
+      "nombre": "Palia",
+      "categoria": "lienzos",
+      "que": "Cartón cuadrado forrado con tela blanca.",
+      "paraQue": "Cubre el cáliz para que no caiga nada dentro. Su uso es opcional.",
+      "fuente": "IGMR 118; IGMR 142",
+      "imagen": "assets/img/elementos/palia.jpg",
+      "imagenVerificar": true
+    },
+    {
+      "id": "manutergio",
+      "nombre": "Manutergio",
+      "categoria": "lienzos",
+      "que": "Toalla pequeña.",
+      "paraQue": "Sirve para que el sacerdote se seque las manos en el lavabo.",
+      "imagen": "assets/img/elementos/manutergio.jpg",
+      "imagenVerificar": true
+    },
+    {
+      "id": "mantel",
+      "nombre": "Mantel del altar",
+      "categoria": "lienzos",
+      "que": "Tela blanca que cubre el altar.",
+      "paraQue": "Por respeto al altar, se pone al menos un mantel blanco para celebrar la Eucaristía.",
+      "fuente": "IGMR 117; IGMR 304",
+      "imagen": "assets/img/elementos/mantel.jpg",
+      "imagenVerificar": true
+    },
+    {
+      "id": "velo-caliz",
+      "nombre": "Velo del cáliz",
+      "categoria": "lienzos",
+      "que": "Tela del color litúrgico del día o blanca.",
+      "paraQue": "Cubre el cáliz en la credencia antes de llevarlo al altar. Su uso es opcional.",
+      "fuente": "IGMR 118"
+    },
+    {
+      "id": "mantel-credencia",
+      "nombre": "Mantel de la credencia",
+      "categoria": "lienzos",
+      "que": "Tela que cubre la credencia.",
+      "paraQue": "Por dignidad, la credencia se cubre con un mantel, sobre el que se dejan los objetos para la Misa.",
+      "verificar": true,
+      "imagen": "assets/img/elementos/mantel-credencia.jpg",
+      "imagenVerificar": true
+    },
+    {
+      "id": "vinajeras",
+      "nombre": "Vinajeras",
+      "categoria": "ofrendas",
+      "que": "Dos jarritas pequeñas, una con vino y otra con agua, normalmente sobre una bandeja.",
+      "paraQue": "Con ellas se presenta el vino y el agua que se ponen en el cáliz.",
+      "fuente": "IGMR 118",
+      "imagen": "assets/img/elementos/vinajeras.jpg",
+      "imagenVerificar": true
+    },
+    {
+      "id": "lavabo",
+      "nombre": "Lavabo (jarra y jofaina)",
+      "categoria": "ofrendas",
+      "que": "Una jarra con agua y un recipiente (jofaina o palangana) para recibirla.",
+      "paraQue": "Con ellos el sacerdote se lava las manos después de presentar las ofrendas.",
+      "fuente": "IGMR 118; IGMR 145",
+      "imagen": "assets/img/elementos/lavabo.jpg",
+      "imagenVerificar": true
+    },
+    {
+      "id": "bandeja-comunion",
+      "nombre": "Bandeja de la comunión",
+      "categoria": "ofrendas",
+      "que": "Platillo con mango.",
+      "paraQue": "Se pone bajo la barbilla de quien comulga para que no caiga ninguna partícula.",
+      "fuente": "IGMR 118",
+      "imagen": "assets/img/elementos/bandeja-comunion.jpg",
+      "imagenVerificar": true
+    },
+    {
+      "id": "pan",
+      "nombre": "Pan (hostias)",
+      "categoria": "ofrendas",
+      "que": "Pan de trigo, ázimo (sin levadura) y recién hecho.",
+      "paraQue": "Es la materia de la Eucaristía: se consagra y se convierte en el Cuerpo de Cristo.",
+      "fuente": "IGMR 320–321; Redemptionis Sacramentum 48",
+      "camino": {
+        "texto": "En las comunidades se usa un pan ázimo de mayor tamaño que se parte y se distribuye entre todos.",
+        "verificar": true
+      },
+      "imagen": "assets/img/elementos/pan.jpg",
+      "imagenVerificar": true
+    },
+    {
+      "id": "vino",
+      "nombre": "Vino",
+      "categoria": "ofrendas",
+      "que": "Vino natural de uva, puro, sin mezclas.",
+      "paraQue": "Es la materia de la Eucaristía: se consagra y se convierte en la Sangre de Cristo.",
+      "fuente": "IGMR 322; Redemptionis Sacramentum 50"
+    },
+    {
+      "id": "misal",
+      "nombre": "Misal Romano",
+      "categoria": "libros",
+      "que": "Libro grande con las oraciones de la Misa.",
+      "paraQue": "Lo usa el sacerdote en la sede y en el altar. El sacristán marca con las cintas las páginas del día.",
+      "fuente": "IGMR 118",
+      "imagen": "assets/img/elementos/misal.jpg",
+      "imagenVerificar": true
+    },
+    {
+      "id": "leccionario",
+      "nombre": "Leccionario",
+      "categoria": "libros",
+      "que": "Libro con las lecturas de la Biblia ordenadas para cada día.",
+      "paraQue": "Se pone en el ambón para proclamar las lecturas.",
+      "fuente": "IGMR 118",
+      "imagen": "assets/img/elementos/leccionario.jpg",
+      "imagenVerificar": true
+    },
+    {
+      "id": "evangeliario",
+      "nombre": "Evangeliario",
+      "categoria": "libros",
+      "que": "Libro solo con los Evangelios, a menudo con tapas adornadas.",
+      "paraQue": "Se lleva en la procesión de entrada y se deja sobre el altar hasta el Evangelio.",
+      "fuente": "IGMR 117; IGMR 120"
+    },
+    {
+      "id": "atril",
+      "nombre": "Atril (cojín)",
+      "categoria": "libros",
+      "que": "Soporte pequeño para apoyar el libro.",
+      "paraQue": "Sostiene el Misal sobre el altar.",
+      "imagen": "assets/img/elementos/atril.jpg",
+      "imagenVerificar": true
+    },
+    {
+      "id": "altar",
+      "nombre": "Altar",
+      "categoria": "lugares",
+      "que": "Mesa principal del presbiterio.",
+      "paraQue": "Es el centro de la celebración: sobre él se ofrece el sacrificio de Cristo.",
+      "fuente": "IGMR 296–308",
+      "camino": {
+        "texto": "En la celebración de la comunidad, la mesa y su disposición en la sala se completarán con las fotos y las indicaciones del equipo responsable.",
+        "verificar": true
+      },
+      "imagen": "assets/img/elementos/altar.jpg",
+      "imagenVerificar": true
+    },
+    {
+      "id": "credencia",
+      "nombre": "Credencia",
+      "categoria": "lugares",
+      "que": "Mesa auxiliar al lado del altar.",
+      "paraQue": "Allí se deja preparado lo que se necesita para la Misa: cáliz, copones, vinajeras, lavabo, etc.",
+      "fuente": "IGMR 118",
+      "imagen": "assets/img/elementos/credencia.jpg",
+      "imagenVerificar": true
+    },
+    {
+      "id": "ambon",
+      "nombre": "Ambón",
+      "categoria": "lugares",
+      "que": "Lugar elevado y fijo desde donde se lee.",
+      "paraQue": "Desde él se proclaman las lecturas, el salmo, el Evangelio y la oración de los fieles.",
+      "fuente": "IGMR 309",
+      "imagen": "assets/img/elementos/ambon.jpg",
+      "imagenVerificar": true
+    },
+    {
+      "id": "sede",
+      "nombre": "Sede",
+      "categoria": "lugares",
+      "que": "Silla del sacerdote que preside.",
+      "paraQue": "Desde ella el sacerdote preside la oración de la asamblea.",
+      "fuente": "IGMR 310"
+    },
+    {
+      "id": "sagrario",
+      "nombre": "Sagrario (tabernáculo)",
+      "categoria": "lugares",
+      "que": "Caja fija, sólida y cerrada con llave.",
+      "paraQue": "Guarda la Eucaristía (las hostias consagradas) para los enfermos y la adoración.",
+      "fuente": "IGMR 314; CIC c. 938"
+    },
+    {
+      "id": "lampara",
+      "nombre": "Lámpara del Santísimo",
+      "categoria": "luz-incienso",
+      "que": "Lámpara, normalmente roja, encendida junto al sagrario.",
+      "paraQue": "Indica y honra la presencia de Cristo en el sagrario. Debe estar siempre encendida.",
+      "fuente": "IGMR 316; CIC c. 940"
+    },
+    {
+      "id": "cirios",
+      "nombre": "Cirios y candeleros",
+      "categoria": "luz-incienso",
+      "que": "Velas sobre soportes.",
+      "paraQue": "Se encienden sobre el altar o cerca de él durante la celebración.",
+      "fuente": "IGMR 117; IGMR 307"
+    },
+    {
+      "id": "cruz",
+      "nombre": "Cruz del altar",
+      "categoria": "luz-incienso",
+      "que": "Cruz con la imagen de Cristo crucificado.",
+      "paraQue": "Se coloca sobre el altar o cerca de él, bien visible para todos.",
+      "fuente": "IGMR 117; IGMR 308",
+      "imagen": "assets/img/elementos/cruz.jpg",
+      "imagenVerificar": true
+    },
+    {
+      "id": "cirio-pascual",
+      "nombre": "Cirio pascual",
+      "categoria": "luz-incienso",
+      "que": "Vela grande, decorada, que se bendice en la Vigilia Pascual.",
+      "paraQue": "Signo de Cristo resucitado. Se enciende en el tiempo de Pascua, en los bautismos y en las exequias.",
+      "imagen": "assets/img/elementos/cirio-pascual.jpg",
+      "imagenVerificar": true
+    },
+    {
+      "id": "incensario",
+      "nombre": "Incensario",
+      "categoria": "luz-incienso",
+      "que": "Recipiente de metal con cadenas, donde se ponen carbones encendidos.",
+      "paraQue": "Sobre las brasas se echa incienso, cuyo humo es signo de oración y de respeto.",
+      "fuente": "IGMR 276"
+    },
+    {
+      "id": "naveta",
+      "nombre": "Naveta",
+      "categoria": "luz-incienso",
+      "que": "Recipiente pequeño con forma de barquito, con una cucharita.",
+      "paraQue": "Guarda los granos de incienso que se echan en el incensario."
+    },
+    {
+      "id": "acetre-hisopo",
+      "nombre": "Acetre e hisopo",
+      "categoria": "luz-incienso",
+      "que": "El acetre es un balde pequeño para el agua bendita; el hisopo, el instrumento para rociarla.",
+      "paraQue": "Se usan para la aspersión con agua bendita y en las bendiciones."
+    },
+    {
+      "id": "alba",
+      "nombre": "Alba",
+      "categoria": "vestiduras",
+      "que": "Túnica blanca larga.",
+      "paraQue": "Vestidura común a todos los ministros ordenados e instituidos.",
+      "fuente": "IGMR 336"
+    },
+    {
+      "id": "amito",
+      "nombre": "Amito",
+      "categoria": "vestiduras",
+      "que": "Paño blanco rectangular que se pone alrededor del cuello.",
+      "paraQue": "Cubre el cuello bajo el alba cuando esta no lo cubre del todo.",
+      "fuente": "IGMR 336"
+    },
+    {
+      "id": "cingulo",
+      "nombre": "Cíngulo",
+      "categoria": "vestiduras",
+      "que": "Cordón que se ata a la cintura.",
+      "paraQue": "Ajusta el alba al cuerpo, si es necesario.",
+      "fuente": "IGMR 336"
+    },
+    {
+      "id": "estola",
+      "nombre": "Estola",
+      "categoria": "vestiduras",
+      "que": "Banda larga de tela del color litúrgico.",
+      "paraQue": "El sacerdote la lleva alrededor del cuello y cayendo por delante; el diácono, cruzada sobre el hombro izquierdo.",
+      "fuente": "IGMR 340"
+    },
+    {
+      "id": "casulla",
+      "nombre": "Casulla",
+      "categoria": "vestiduras",
+      "que": "Vestidura exterior amplia, del color litúrgico.",
+      "paraQue": "Es la vestidura propia del sacerdote que celebra la Misa; se pone sobre el alba y la estola.",
+      "fuente": "IGMR 337"
+    },
+    {
+      "id": "dalmatica",
+      "nombre": "Dalmática",
+      "categoria": "vestiduras",
+      "que": "Vestidura con mangas, del color litúrgico.",
+      "paraQue": "Es la vestidura propia del diácono; se pone sobre el alba y la estola.",
+      "fuente": "IGMR 338"
+    },
+    {
+      "id": "capa-pluvial",
+      "nombre": "Capa pluvial",
+      "categoria": "vestiduras",
+      "que": "Capa larga abierta por delante.",
+      "paraQue": "La usa el sacerdote en procesiones, en la bendición con el Santísimo y en otras celebraciones fuera de la Misa.",
+      "fuente": "IGMR 341"
+    }
+  ]
+}

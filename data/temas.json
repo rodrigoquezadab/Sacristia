@@ -1,0 +1,230 @@
+{
+  "nota": "Cada tema tiene una sola base (norma general de la Iglesia) y, en el mismo lugar, lo propio de las comunidades del Camino Neocatecumenal. 'general' se muestra siempre; 'camino' son recuadros que se ven en los modos Ambos y Camino. Cada indicación concreta lleva su fuente; lo que no está verificado lleva verificar: true.",
+  "temas": [
+    {
+      "id": "eucaristia-dominical",
+      "titulo": "La Eucaristía dominical",
+      "resumen": "Qué preparar para la Misa: en la parroquia y en la celebración de la comunidad del Camino. Es la misma Eucaristía; cambian el espacio y algunos elementos.",
+      "icono": "🍷",
+      "estado": "en-construccion",
+      "secciones": [
+        {
+          "titulo": "Sentido de la preparación",
+          "general": [
+            {
+              "texto": "La celebración de la Misa es acción de Cristo y del pueblo de Dios. El sacristán prepara con cuidado lo necesario para que todo se desarrolle con dignidad y orden.",
+              "fuente": "IGMR 16; IGMR 105"
+            }
+          ],
+          "camino": [
+            {
+              "texto": "Las comunidades del Camino celebran la Eucaristía dominical en la pequeña comunidad, después de las primeras Vísperas del domingo, como parte de la vida parroquial y según las disposiciones del Obispo diocesano.",
+              "fuente": "Estatutos del Camino Neocatecumenal, art. 13 §3"
+            }
+          ]
+        },
+        {
+          "titulo": "En la credencia",
+          "general": [
+            {
+              "texto": "Se preparan: el cáliz cubierto con el velo (si se usa), el corporal, el purificador y la palia (si se usa); la patena y los copones si se necesitan; el pan para la comunión; las vinajeras con vino y agua; el plato para la comunión de los fieles; y lo necesario para lavarse las manos.",
+              "fuente": "IGMR 118"
+            }
+          ],
+          "camino": [
+            {
+              "texto": "Lo que se prepara en la mesa o credencia de la comunidad (pan, vino, vasos) se completará con las imágenes y las indicaciones del equipo de catequistas responsable.",
+              "verificar": true
+            }
+          ]
+        },
+        {
+          "titulo": "El altar o la mesa",
+          "general": [
+            {
+              "texto": "Sobre el altar se pone al menos un mantel blanco. Cerca del altar o sobre él se colocan los candeleros con velas encendidas y una cruz con la imagen de Cristo crucificado.",
+              "fuente": "IGMR 117; IGMR 304; IGMR 308"
+            },
+            {
+              "texto": "Sobre el altar se puede poner el Misal; el Evangeliario se coloca al inicio, si no se lleva en la procesión de entrada.",
+              "fuente": "IGMR 117; IGMR 306"
+            }
+          ],
+          "camino": [
+            {
+              "texto": "Disposición de la mesa y de la sala en la celebración de la comunidad: pendiente de las imágenes que se agregarán.",
+              "verificar": true
+            }
+          ]
+        },
+        {
+          "titulo": "El pan y el vino",
+          "general": [
+            {
+              "texto": "El pan debe ser solo de trigo, hecho recientemente y ázimo según la tradición latina. El vino debe ser natural, del fruto de la vid, puro y no alterado.",
+              "fuente": "IGMR 320; IGMR 322; Redemptionis Sacramentum 48 y 50"
+            },
+            {
+              "texto": "Es conveniente que el pan, aunque sea ázimo, se haga de tal forma que el sacerdote pueda partirlo y distribuirlo al menos a algunos fieles.",
+              "fuente": "IGMR 321"
+            }
+          ],
+          "camino": [
+            {
+              "texto": "En las comunidades se usa un pan ázimo de mayor tamaño, que se parte y se distribuye. Su elaboración y las cantidades deben confirmarse con el equipo responsable.",
+              "verificar": true
+            }
+          ]
+        },
+        {
+          "titulo": "La comunión",
+          "general": [
+            {
+              "texto": "La comunión bajo las dos especies es un signo más pleno; se regula según las normas del Misal y del Obispo diocesano.",
+              "fuente": "IGMR 281–283"
+            }
+          ],
+          "camino": [
+            {
+              "texto": "Forma de recibir la comunión en las comunidades: según las indicaciones de la Santa Sede al Camino y del Obispo diocesano. Detalle por confirmar.",
+              "verificar": true
+            }
+          ]
+        }
+      ],
+      "checklist": {
+        "general": [
+          "Mantel blanco en el altar",
+          "Velas y cruz",
+          "Misal marcado y Leccionario en el ambón",
+          "Cáliz, purificador, corporal y palia en la credencia",
+          "Patena y copones con las hostias necesarias",
+          "Vinajeras con vino y agua",
+          "Jarra, jofaina y manutergio para el lavabo"
+        ],
+        "camino": [
+          "Elementos propios de la mesa de la comunidad (por completar con las imágenes)"
+        ]
+      },
+      "imagenes": [
+        {
+          "src": "assets/img/credencia/credencia-20250524-183915.jpg",
+          "pie": "Panes ázimos grandes sobre patenas, con purificadores y recipientes para el lavabo.",
+          "modo": "camino",
+          "verificar": true
+        },
+        {
+          "src": "assets/img/credencia/credencia-20250524-183920.jpg",
+          "pie": "Detalle del purificador o lienzo junto a la patena.",
+          "modo": "camino",
+          "verificar": true
+        },
+        {
+          "src": "assets/img/credencia/credencia-20250524-183925.jpg",
+          "pie": "Dos patenas con pan ázimo grande, purificadores y recipiente.",
+          "modo": "camino",
+          "verificar": true
+        },
+        {
+          "src": "assets/img/credencia/credencia-20260320-173102.jpg",
+          "pie": "Credencia completa: cáliz cubierto, copón, vinajeras, lavabo y toalla.",
+          "modo": "general",
+          "verificar": true
+        },
+        {
+          "src": "assets/img/credencia/credencia-20260320-173108.jpg",
+          "pie": "Credencia vista de frente: cáliz cubierto con la palia y los purificadores, copón y vinajeras.",
+          "modo": "general",
+          "verificar": true
+        },
+        {
+          "src": "assets/img/credencia/credencia-20260320-173116.jpg",
+          "pie": "Detalle del cáliz con purificador y palia sobre el corporal bordado.",
+          "modo": "general",
+          "verificar": true
+        },
+        {
+          "src": "assets/img/credencia/credencia-20260320-173122.jpg",
+          "pie": "La credencia junto al presbiterio, con la cruz y las flores al fondo.",
+          "modo": "general",
+          "verificar": true
+        },
+        {
+          "src": "assets/img/credencia/credencia-20260320-173127.jpg",
+          "pie": "Credencia en vertical: lavabo, cáliz, vinajeras y plato para la comunión.",
+          "modo": "general",
+          "verificar": true
+        },
+        {
+          "src": "assets/img/credencia/credencia-20260501-181354.jpg",
+          "pie": "Vista superior: vinajeras sobre bandeja y cáliz cubierto.",
+          "modo": "general",
+          "verificar": true
+        },
+        {
+          "src": "assets/img/credencia/credencia-20260501-181622.jpg",
+          "pie": "Credencia con cáliz, purificadores, lavabo, vaso de agua y recipiente.",
+          "modo": "general",
+          "verificar": true
+        },
+        {
+          "src": "assets/img/credencia/credencia-20260501-181624.jpg",
+          "pie": "Altar con mantel blanco, el Misal sobre el atril y otro libro litúrgico.",
+          "modo": "general",
+          "verificar": true
+        },
+        {
+          "src": "assets/img/credencia/credencia-20260501-181628.jpg",
+          "pie": "Ambón cubierto con paño blanco y el Leccionario.",
+          "modo": "general",
+          "verificar": true
+        },
+        {
+          "src": "assets/img/credencia/credencia-20260501-181920.jpg",
+          "pie": "Credencia preparada: cáliz con palia, copón con hostias, vinajeras, lavabo y recipiente.",
+          "modo": "general",
+          "verificar": true
+        }
+      ]
+    },
+    {
+      "id": "celebracion-de-la-palabra",
+      "titulo": "La celebración de la Palabra",
+      "resumen": "Preparación del ambón y de los libros. En el Camino, la celebración semanal de la Palabra en la comunidad.",
+      "icono": "📖",
+      "estado": "pendiente",
+      "secciones": [],
+      "checklist": {
+        "general": [],
+        "camino": []
+      },
+      "imagenes": []
+    },
+    {
+      "id": "vigilia-pascual",
+      "titulo": "La Vigilia Pascual",
+      "resumen": "La madre de todas las vigilias: fuego, cirio, Palabra, bautismo y Eucaristía, en la parroquia y en las comunidades.",
+      "icono": "🕯️",
+      "estado": "pendiente",
+      "secciones": [],
+      "checklist": {
+        "general": [],
+        "camino": []
+      },
+      "imagenes": []
+    },
+    {
+      "id": "laudes-y-penitenciales",
+      "titulo": "Laudes y celebraciones penitenciales",
+      "resumen": "Liturgia de las Horas y celebraciones de la reconciliación.",
+      "icono": "🙏",
+      "estado": "pendiente",
+      "secciones": [],
+      "checklist": {
+        "general": [],
+        "camino": []
+      },
+      "imagenes": []
+    }
+  ]
+}

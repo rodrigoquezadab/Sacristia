@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sacristía · Tema</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { liturgia: '#1E3A5F', camino: '#9A3412', pergamino: '#FAF7F0' } } } }</script>
+</head>
+<body class="bg-pergamino text-gray-800 min-h-screen flex flex-col">
+
+<header class="bg-liturgia text-white">
+  <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+    <!-- El logo y el nombre recargan el sitio -->
+    <a href="index.html" class="flex items-center gap-3" title="Ir al inicio">
+      <span class="text-3xl" aria-hidden="true">✝️</span>
+      <span>
+        <span class="block text-xl font-bold leading-tight">Sacristía</span>
+        <span class="block text-xs text-blue-100">Cómo preparar la celebración</span>
+      </span>
+    </a>
+    <div id="selector-modo" class="bg-white/95 rounded-full p-1 flex gap-1"></div>
+  </div>
+</header>
+
+<main class="flex-1 max-w-5xl mx-auto px-4 py-8 w-full">
+  <a href="index.html" class="text-sm text-liturgia hover:underline">← Todas las preparaciones</a>
+  <div id="tema" class="mt-4"><p class="text-gray-500">Cargando…</p></div>
+</main>
+
+<!-- Visor de fotos -->
+<div id="visor" class="hidden fixed inset-0 z-50 bg-black/90 flex flex-col items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button id="visor-cerrar" class="absolute top-3 right-4 text-white text-3xl leading-none" aria-label="Cerrar">&times;</button>
+  <img id="visor-img" class="max-h-[80vh] max-w-full rounded" alt="">
+  <p id="visor-pie" class="text-white text-sm mt-3 text-center max-w-2xl"></p>
+</div>
+
+<script src="assets/js/app.js"></script>
+<script>
+  const selector = document.getElementById('selector-modo');
+  renderSelectorModo(selector);
+  const id = new URLSearchParams(location.search).get('id');
+  let tema = null;
+
+  function fuente(item) {
+    const f = el('div', 'text-xs mt-1');
+    if (item.fuente) f.appendChild(el('span', 'text-gray-500', 'Fuente: ' + item.fuente));
+    if (item.verificar) f.appendChild(el('span', 'ml-2 inline-block bg-amber-100 text-amber-800 px-1.5 rounded', '⚠️ Por verificar'));
+    return f;
+  }
+
+  function bloqueGeneral(items, atenuado) {
+    const box = el('div', 'space-y-3' + (atenuado ? ' opacity-60' : ''));
+    items.forEach(it => {
+      const p = el('div', 'pl-3 border-l-4 border-liturgia/40');
+      p.appendChild(el('p', 'leading-relaxed', it.texto));
+      p.appendChild(fuente(it));
+      box.appendChild(p);
+    });
+    return box;
+  }
+
+  function bloqueCamino(items) {
+    const box = el('div', 'mt-3 rounded-lg border border-orange-200 bg-orange-50 p-4');
+    box.appendChild(el('p', 'text-xs font-bold uppercase tracking-wide text-camino mb-2', 'En las comunidades del Camino Neocatecumenal'));
+    items.forEach(it => {
+      const p = el('div', 'mb-2 last:mb-0');
+      p.appendChild(el('p', 'leading-relaxed', it.texto));
+      p.appendChild(fuente(it));
+      box.appendChild(p);
+    });
+    return box;
+  }
+
+  function checklist(titulo, items, clase) {
+    const box = el('div', 'bg-white rounded-xl border p-4 ' + clase);
+    box.appendChild(el('h3', 'font-semibold mb-2', titulo));
+    items.forEach((txt, i) => {
+      const clave = `check-${tema.id}-${titulo}-${i}`;
+      const lab = el('label', 'flex items-start gap-2 py-1 cursor-pointer');
+      const cb = el('input', 'mt-1');
+      cb.type = 'checkbox';
+      cb.checked = sessionStorage.getItem(clave) === '1';
+      cb.addEventListener('change', () => sessionStorage.setItem(clave, cb.checked ? '1' : '0'));
+      lab.appendChild(cb);
+      lab.appendChild(el('span', '', txt));
+      box.appendChild(lab);
+    });
+    return box;
+  }
+
+  function render() {
+    const modo = getModo();
+    const cont = document.getElementById('tema');
+    cont.innerHTML = '';
+    if (!tema) { cont.appendChild(el('p', 'text-red-700', 'No se encontró este tema.')); return; }
+    document.title = 'Sacristía · ' + tema.titulo;
+
+    cont.appendChild(el('h1', 'text-2xl md:text-3xl font-bold text-liturgia', `${tema.icono || ''} ${tema.titulo}`.trim()));
+    cont.appendChild(el('p', 'mt-2 text-gray-600 max-w-3xl', tema.resumen));
+
+    if (!tema.secciones.length) {
+      cont.appendChild(el('p', 'mt-6 bg-white border rounded-xl p-5 text-gray-600', 'Este tema todavía no tiene contenido. Se irá completando con las fotos y las indicaciones de la parroquia.'));
+    }
+
+    tema.secciones.forEach(s => {
+      const sec = el('section', 'mt-8');
+      sec.appendChild(el('h2', 'text-xl font-bold text-liturgia mb-3', s.titulo));
+      // La norma general siempre se muestra; en modo Camino queda como base, algo atenuada.
+      sec.appendChild(bloqueGeneral(s.general || [], modo === 'camino'));
+      if (modo !== 'general' && s.camino && s.camino.length) sec.appendChild(bloqueCamino(s.camino));
+      cont.appendChild(sec);
+    });
+
+    const ck = tema.checklist || {};
+    if ((ck.general || []).length || (ck.camino || []).length) {
+      const sec = el('section', 'mt-10');
+      sec.appendChild(el('h2', 'text-xl font-bold text-liturgia mb-3', 'Lista de verificación'));
+      const grid = el('div', 'grid gap-4 md:grid-cols-2');
+      if (ck.general && ck.general.length) grid.appendChild(checklist('Para toda Misa', ck.general, 'border-gray-200'));
+      if (modo !== 'general' && ck.camino && ck.camino.length) grid.appendChild(checklist('Además, en la comunidad del Camino', ck.camino, 'border-orange-200'));
+      sec.appendChild(grid);
+      cont.appendChild(sec);
+    }
+
+    const fotos = (tema.imagenes || []).filter(f => modo === 'ambos' || f.modo === modo || f.modo === 'ambos');
+    if ((tema.imagenes || []).length) {
+      const sec = el('section', 'mt-10');
+      sec.appendChild(el('h2', 'text-xl font-bold text-liturgia mb-1', 'Fotos de referencia'));
+      sec.appendChild(el('p', 'text-sm text-gray-500 mb-3', fotos.length ? 'Toca una foto para ampliarla.' : 'No hay fotos para este modo.'));
+      const grid = el('div', 'grid gap-3 grid-cols-2 md:grid-cols-3');
+      fotos.forEach(f => {
+        const fig = el('figure', 'bg-white rounded-lg overflow-hidden border ' + (f.modo === 'camino' ? 'border-orange-300' : 'border-gray-200'));
+        const img = el('img', 'w-full aspect-[4/3] object-cover cursor-zoom-in');
+        img.src = f.src; img.alt = f.pie; img.loading = 'lazy';
+        img.addEventListener('click', () => abrirVisor(f));
+        fig.appendChild(img);
+        const cap = el('figcaption', 'p-2 text-xs text-gray-600');
+        if (f.modo === 'camino') cap.appendChild(el('span', 'block font-semibold text-camino', 'Camino Neocatecumenal'));
+        cap.appendChild(document.createTextNode(f.pie));
+        if (f.verificar) cap.appendChild(el('span', 'block text-amber-700 mt-1', '⚠️ Descripción por confirmar'));
+        fig.appendChild(cap);
+        grid.appendChild(fig);
+      });
+      sec.appendChild(grid);
+      cont.appendChild(sec);
+    }
+  }
+
+  function abrirVisor(f) {
+    document.getElementById('visor-img').src = f.src;
+    document.getElementById('visor-img').alt = f.pie;
+    document.getElementById('visor-pie').textContent = f.pie;
+    document.getElementById('visor').classList.remove('hidden');
+  }
+  function cerrarVisor() { document.getElementById('visor').classList.add('hidden'); }
+  document.getElementById('visor-cerrar').addEventListener('click', cerrarVisor);
+  document.getElementById('visor').addEventListener('click', e => { if (e.target.id === 'visor') cerrarVisor(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarVisor(); });
+
+  document.addEventListener('modo-cambiado', render);
+  cargarTemas().then(temas => { tema = temas.find(t => t.id === id) || null; render(); })
+    .catch(err => { document.getElementById('tema').innerHTML = '<p class="text-red-700">No se pudo cargar el contenido.</p>'; console.error(err); });
+</script>
+</body>
+</html>

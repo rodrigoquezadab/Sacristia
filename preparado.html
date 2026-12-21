@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sacristía · Así debe quedar</title>
+  <meta name="description" content="Cómo debe quedar preparada la credencia, el altar y el ambón. Toca cada número para conocer el elemento.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { liturgia: '#1E3A5F', camino: '#9A3412', pergamino: '#FAF7F0' } } } }</script>
+</head>
+<body class="bg-pergamino text-gray-800 min-h-screen flex flex-col">
+
+<header class="bg-liturgia text-white">
+  <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+    <!-- El logo y el nombre recargan el sitio -->
+    <a href="index.html" class="flex items-center gap-3" title="Ir al inicio">
+      <span class="text-3xl" aria-hidden="true">✝️</span>
+      <span>
+        <span class="block text-xl font-bold leading-tight">Sacristía</span>
+        <span class="block text-xs text-blue-100">Curso básico para sacristanes y acólitos</span>
+      </span>
+    </a>
+    <div id="selector-modo" class="bg-white/95 rounded-full p-1 flex gap-1"></div>
+  </div>
+  <nav class="max-w-5xl mx-auto px-4 pb-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+    <a href="index.html" class="text-blue-100 hover:text-white">Inicio</a>
+    <a href="preparado.html" class="font-semibold underline underline-offset-4">1 · Así debe quedar</a>
+    <a href="elementos.html" class="text-blue-100 hover:text-white">2 · Los elementos</a>
+    <a href="practica.html" class="text-blue-100 hover:text-white">3 · Practicar</a>
+  </nav>
+</header>
+
+<main class="flex-1 max-w-5xl mx-auto px-4 py-8 w-full">
+  <h1 class="text-2xl md:text-3xl font-bold text-liturgia">Así debe quedar</h1>
+  <p class="mt-2 max-w-3xl text-gray-600">Empezamos por el final: cómo se ve todo ya preparado para la Misa. <strong>Toca cada número</strong> para saber cómo se llama ese elemento y para qué sirve.</p>
+  <div id="escenas" class="mt-8 space-y-14"><p class="text-gray-500">Cargando…</p></div>
+</main>
+
+<footer class="text-center text-xs text-gray-500 py-6">
+  Fotos de nuestra parroquia. Lo marcado «Por confirmar» aún debe revisarse.
+</footer>
+
+<script src="assets/js/app.js"></script>
+<script>
+  renderSelectorModo(document.getElementById('selector-modo'));
+  let escenas = [], elementos = {};
+
+  function escena(s) {
+    const sec = el('section');
+    const cab = el('div', 'flex flex-wrap items-baseline gap-2');
+    cab.appendChild(el('h2', 'text-xl font-bold ' + (s.modo === 'camino' ? 'text-camino' : 'text-liturgia'), s.titulo));
+    if (s.modo === 'camino') cab.appendChild(el('span', 'text-xs font-bold uppercase tracking-wide bg-orange-100 text-camino px-2 py-0.5 rounded-full', 'Camino Neocatecumenal'));
+    if (s.verificar) cab.appendChild(el('span', 'text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full', '⚠️ Por confirmar'));
+    sec.appendChild(cab);
+    sec.appendChild(el('p', 'text-sm text-gray-600 mt-1 mb-3', s.intro));
+
+    const grid = el('div', 'grid gap-4 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] items-start');
+    const marco = el('div', 'relative rounded-xl overflow-hidden border ' + (s.modo === 'camino' ? 'border-orange-300' : 'border-gray-200'));
+    const img = el('img', 'w-full block'); img.src = s.imagen; img.alt = s.titulo; img.loading = 'lazy';
+    marco.appendChild(img);
+
+    const panel = el('div', 'bg-white rounded-xl border border-gray-200 p-4 md:sticky md:top-4');
+    const lista = el('ol', 'mt-3 space-y-1 text-sm');
+    const marcadores = [];
+
+    function mostrar(k) {
+      const p = s.puntos[k], e = elementos[p.elemento];
+      marcadores.forEach((m, j) => m.classList.toggle('ring-4', j === k));
+      [...lista.children].forEach((li, j) => li.firstChild.classList.toggle('font-bold', j === k));
+      ficha.innerHTML = '';
+      if (!e) { ficha.appendChild(el('p', 'text-gray-500', 'Elemento por definir.')); return; }
+      ficha.appendChild(el('p', 'text-xs text-gray-500', `Número ${k + 1}`));
+      ficha.appendChild(el('h3', 'text-lg font-bold text-liturgia', e.nombre));
+      const q = el('p', 'mt-1 text-sm'); q.appendChild(el('strong', '', 'Qué es: ')); q.appendChild(document.createTextNode(e.que)); ficha.appendChild(q);
+      const pq = el('p', 'mt-1 text-sm'); pq.appendChild(el('strong', '', 'Para qué sirve: ')); pq.appendChild(document.createTextNode(e.paraQue)); ficha.appendChild(pq);
+      if (e.camino && getModo() !== 'general') {
+        const box = el('div', 'mt-2 rounded-lg border border-orange-200 bg-orange-50 p-2 text-sm');
+        box.appendChild(el('p', 'text-xs font-bold uppercase text-camino', 'En el Camino Neocatecumenal'));
+        box.appendChild(el('p', '', e.camino.texto));
+        ficha.appendChild(box);
+      }
+      const a = el('a', 'inline-block mt-2 text-sm text-liturgia underline', 'Ver ficha completa →'); a.href = 'elementos.html#' + e.id;
+      ficha.appendChild(a);
+    }
+
+    s.puntos.forEach((p, k) => {
+      const b = el('button', 'absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full text-white text-sm font-bold shadow-lg border-2 border-white ring-yellow-300 hover:scale-110 transition ' + (s.modo === 'camino' ? 'bg-camino' : 'bg-liturgia'), String(k + 1));
+      b.type = 'button';
+      b.style.left = p.x + '%'; b.style.top = p.y + '%';
+      const nombre = elementos[p.elemento] ? elementos[p.elemento].nombre : p.elemento;
+      b.setAttribute('aria-label', `${k + 1}: ${nombre}`);
+      b.addEventListener('click', () => mostrar(k));
+      marco.appendChild(b); marcadores.push(b);
+
+      const li = el('li');
+      const lb = el('button', 'text-left hover:underline', `${k + 1}. ${nombre}`); lb.type = 'button';
+      lb.addEventListener('click', () => mostrar(k));
+      li.appendChild(lb); lista.appendChild(li);
+    });
+
+    const ficha = el('div', 'min-h-[8rem]');
+    ficha.appendChild(el('p', 'text-gray-500 text-sm', 'Toca un número en la foto o un nombre de la lista.'));
+    panel.appendChild(ficha);
+    panel.appendChild(el('hr', 'my-3'));
+    panel.appendChild(el('p', 'text-xs font-semibold text-gray-600', 'En esta foto:'));
+    panel.appendChild(lista);
+
+    grid.appendChild(marco); grid.appendChild(panel);
+    sec.appendChild(grid);
+    return sec;
+  }
+
+  function render() {
+    const modo = getModo();
+    const cont = document.getElementById('escenas');
+    cont.innerHTML = '';
+    escenas.filter(s => modo === 'ambos' || s.modo === modo || modo === 'camino' && s.modo === 'general')
+      .forEach(s => cont.appendChild(escena(s)));
+  }
+
+  document.addEventListener('modo-cambiado', render);
+  Promise.all([
+    fetch('data/escenas.json?v=' + Date.now()).then(r => r.json()),
+    fetch('data/elementos.json?v=' + Date.now()).then(r => r.json())
+  ]).then(([es, el_]) => {
+    escenas = es.escenas;
+    el_.elementos.forEach(e => elementos[e.id] = e);
+    render();
+  }).catch(err => { document.getElementById('escenas').innerHTML = '<p class="text-red-700">No se pudieron cargar las escenas.</p>'; console.error(err); });
+</script>
+</body>
+</html>

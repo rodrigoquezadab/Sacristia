@@ -1,0 +1,170 @@
+{
+  "nota": "Escenas de la preparación final. Cada punto (x, y en % de la foto) señala un elemento de data/elementos.json. 'verificar' indica que falta la confirmación de la parroquia.",
+  "escenas": [
+    {
+      "id": "credencia",
+      "titulo": "La credencia lista para la Misa",
+      "modo": "general",
+      "intro": "Así queda la credencia antes de comenzar: todo lo que se llevará al altar está a mano y en orden.",
+      "imagen": "assets/img/credencia/credencia-20260320-173108.jpg",
+      "verificar": true,
+      "puntos": [
+        {
+          "elemento": "vinajeras",
+          "x": 14.4,
+          "y": 54.2
+        },
+        {
+          "elemento": "lavabo",
+          "x": 43.8,
+          "y": 49.2
+        },
+        {
+          "elemento": "caliz",
+          "x": 55.6,
+          "y": 58.3
+        },
+        {
+          "elemento": "purificador",
+          "x": 55.3,
+          "y": 28.3
+        },
+        {
+          "elemento": "copon",
+          "x": 81.9,
+          "y": 56.7
+        },
+        {
+          "elemento": "mantel-credencia",
+          "x": 26.2,
+          "y": 88.3
+        }
+      ]
+    },
+    {
+      "id": "presbiterio",
+      "titulo": "La credencia en el presbiterio",
+      "modo": "general",
+      "intro": "La credencia se ubica a un lado, cerca del altar, con la cruz bien visible.",
+      "imagen": "assets/img/credencia/credencia-20260320-173122.jpg",
+      "verificar": true,
+      "puntos": [
+        {
+          "elemento": "cruz",
+          "x": 50.0,
+          "y": 27.5
+        },
+        {
+          "elemento": "lavabo",
+          "x": 14.4,
+          "y": 82.5
+        },
+        {
+          "elemento": "manutergio",
+          "x": 16.9,
+          "y": 71.7
+        },
+        {
+          "elemento": "caliz",
+          "x": 40.6,
+          "y": 75.0
+        },
+        {
+          "elemento": "vinajeras",
+          "x": 55.0,
+          "y": 85.0
+        },
+        {
+          "elemento": "bandeja-comunion",
+          "x": 42.5,
+          "y": 88.8
+        }
+      ]
+    },
+    {
+      "id": "altar",
+      "titulo": "El altar",
+      "modo": "general",
+      "intro": "El altar con su mantel blanco, la cruz y el Misal preparado sobre el atril.",
+      "imagen": "assets/img/credencia/credencia-20260501-181624.jpg",
+      "verificar": true,
+      "puntos": [
+        {
+          "elemento": "mantel",
+          "x": 43.8,
+          "y": 75.0
+        },
+        {
+          "elemento": "misal",
+          "x": 25.6,
+          "y": 36.7
+        },
+        {
+          "elemento": "atril",
+          "x": 31.2,
+          "y": 41.7
+        },
+        {
+          "elemento": "cruz",
+          "x": 39.1,
+          "y": 30.8
+        },
+        {
+          "elemento": "cirio-pascual",
+          "x": 97.2,
+          "y": 31.7
+        }
+      ]
+    },
+    {
+      "id": "ambon",
+      "titulo": "El ambón",
+      "modo": "general",
+      "intro": "El ambón cubierto con su paño y el libro de las lecturas abierto o listo en la página del día.",
+      "imagen": "assets/img/credencia/credencia-20260501-181628.jpg",
+      "verificar": true,
+      "puntos": [
+        {
+          "elemento": "ambon",
+          "x": 46.7,
+          "y": 62.5
+        },
+        {
+          "elemento": "leccionario",
+          "x": 46.7,
+          "y": 35.0
+        }
+      ]
+    },
+    {
+      "id": "patenas-camino",
+      "titulo": "Las patenas con el pan ázimo",
+      "modo": "camino",
+      "intro": "En la celebración de la comunidad se prepara el pan ázimo grande sobre patenas, con los purificadores al lado.",
+      "imagen": "assets/img/credencia/credencia-20250524-183915.jpg",
+      "verificar": true,
+      "puntos": [
+        {
+          "elemento": "pan",
+          "x": 45.0,
+          "y": 71.9
+        },
+        {
+          "elemento": "patena",
+          "x": 25.0,
+          "y": 83.8
+        },
+        {
+          "elemento": "purificador",
+          "x": 66.7,
+          "y": 33.8
+        },
+        {
+          "elemento": "lavabo",
+          "x": 40.0,
+          "y": 30.0
+        }
+      ]
+    }
+  ]
+}

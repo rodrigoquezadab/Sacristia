@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sacristía · Practicar los nombres</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { liturgia: '#1E3A5F', camino: '#9A3412', pergamino: '#FAF7F0' } } } }</script>
+</head>
+<body class="bg-pergamino text-gray-800 min-h-screen flex flex-col">
+
+<header class="bg-liturgia text-white">
+  <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+    <!-- El logo y el nombre recargan el sitio -->
+    <a href="index.html" class="flex items-center gap-3" title="Ir al inicio">
+      <span class="text-3xl" aria-hidden="true">✝️</span>
+      <span>
+        <span class="block text-xl font-bold leading-tight">Sacristía</span>
+        <span class="block text-xs text-blue-100">Curso básico para sacristanes y acólitos</span>
+      </span>
+    </a>
+  </div>
+  <nav class="max-w-5xl mx-auto px-4 pb-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+    <a href="index.html" class="text-blue-100 hover:text-white">Inicio</a>
+    <a href="preparado.html" class="text-blue-100 hover:text-white">1 · Así debe quedar</a>
+    <a href="elementos.html" class="text-blue-100 hover:text-white">2 · Los elementos</a>
+    <a href="practica.html" class="font-semibold underline underline-offset-4">3 · Practicar</a>
+  </nav>
+</header>
+
+<main class="flex-1 max-w-2xl mx-auto px-4 py-8 w-full">
+  <h1 class="text-2xl md:text-3xl font-bold text-liturgia">¿Cómo se llama?</h1>
+  <p class="mt-2 text-gray-600">Mira la foto y elige el nombre correcto.</p>
+
+  <div class="mt-4 flex flex-wrap items-center gap-2 text-sm">
+    <label for="categoria" class="text-gray-600">Practicar:</label>
+    <select id="categoria" class="border rounded-lg px-2 py-1 bg-white"><option value="todas">Todos los elementos</option></select>
+    <span id="marcador" class="ml-auto font-semibold text-liturgia"></span>
+  </div>
+
+  <div id="juego" class="mt-6"><p class="text-gray-500">Cargando…</p></div>
+</main>
+
+<script src="assets/js/app.js"></script>
+<script>
+  const RONDA = 10;
+  let datos = null, preguntas = [], i = 0, aciertos = 0, falladas = [];
+
+  const mezclar = a => { a = [...a]; for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+
+  function nuevaRonda() {
+    const cat = document.getElementById('categoria').value;
+    // Las preguntas se apoyan en las fotos: solo entran los elementos que ya tienen foto
+    const pool = datos.elementos.filter(e => e.imagen && (cat === 'todas' || e.categoria === cat));
+    if (!pool.length) { document.getElementById('juego').innerHTML = '<p class="text-gray-500">Todavía no hay fotos de este grupo.</p>'; return; }
+    preguntas = mezclar(pool).slice(0, Math.min(RONDA, pool.length));
+    i = 0; aciertos = 0; falladas = [];
+    pregunta();
+  }
+
+  function opciones(correcto) {
+    // Distractores de la misma categoría primero, para que sea útil aprender a distinguirlos
+    const misma = mezclar(datos.elementos.filter(e => e.categoria === correcto.categoria && e.id !== correcto.id));
+    const otras = mezclar(datos.elementos.filter(e => e.categoria !== correcto.categoria));
+    return mezclar([correcto, ...[...misma, ...otras].slice(0, 3)]);
+  }
+
+  function pregunta() {
+    const juego = document.getElementById('juego');
+    juego.innerHTML = '';
+    document.getElementById('marcador').textContent = `${aciertos} / ${i} aciertos`;
+    if (i >= preguntas.length) return final();
+
+    const e = preguntas[i];
+    const card = el('div', 'bg-white rounded-xl border border-gray-200 p-5');
+    card.appendChild(el('p', 'text-xs text-gray-500', `Pregunta ${i + 1} de ${preguntas.length}`));
+    const img = el('img', 'mt-3 w-full max-h-80 object-contain rounded-lg bg-gray-50'); img.src = e.imagen; img.alt = 'Foto del elemento'; card.appendChild(img);
+    card.appendChild(el('p', 'mt-3 text-lg font-semibold', '¿Cómo se llama?'));
+    const explica = el('div', 'hidden mt-3 text-sm bg-gray-50 rounded-lg p-3');
+    const q = el('p'); q.appendChild(el('strong', '', 'Qué es: ')); q.appendChild(document.createTextNode(e.que)); explica.appendChild(q);
+    const pq = el('p', 'mt-1'); pq.appendChild(el('strong', '', 'Para qué sirve: ')); pq.appendChild(document.createTextNode(e.paraQue)); explica.appendChild(pq);
+
+    const ops = el('div', 'mt-5 grid gap-2 sm:grid-cols-2');
+    const fb = el('p', 'mt-4 font-semibold min-h-[1.5rem]');
+    opciones(e).forEach(o => {
+      const b = el('button', 'text-left border-2 border-gray-200 rounded-lg px-3 py-2 hover:border-liturgia transition', o.nombre);
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        [...ops.children].forEach(x => { x.disabled = true; x.classList.remove('hover:border-liturgia'); });
+        const ok = o.id === e.id;
+        if (ok) aciertos++; else falladas.push(e);
+        [...ops.children].forEach(x => {
+          if (x.textContent === e.nombre) x.classList.add('border-emerald-500', 'bg-emerald-50');
+          else if (x === b) x.classList.add('border-rose-500', 'bg-rose-50');
+        });
+        fb.textContent = ok ? '✅ ¡Correcto!' : `❌ Es: ${e.nombre}`;
+        fb.className = 'mt-4 font-semibold ' + (ok ? 'text-emerald-700' : 'text-rose-700');
+        explica.classList.remove('hidden');
+        document.getElementById('marcador').textContent = `${aciertos} / ${i + 1} aciertos`;
+        const sig = el('button', 'mt-3 bg-liturgia text-white px-4 py-2 rounded-lg hover:opacity-90', i + 1 < preguntas.length ? 'Siguiente →' : 'Ver resultado');
+        sig.type = 'button';
+        sig.addEventListener('click', () => { i++; pregunta(); });
+        card.appendChild(sig);
+        sig.focus();
+      });
+      ops.appendChild(b);
+    });
+    card.appendChild(ops);
+    card.appendChild(fb);
+    card.appendChild(explica);
+    juego.appendChild(card);
+  }
+
+  function final() {
+    const juego = document.getElementById('juego');
+    const card = el('div', 'bg-white rounded-xl border border-gray-200 p-6 text-center');
+    card.appendChild(el('p', 'text-4xl', aciertos === preguntas.length ? '🎉' : '📚'));
+    card.appendChild(el('p', 'mt-2 text-xl font-bold text-liturgia', `${aciertos} de ${preguntas.length} correctas`));
+    if (falladas.length) {
+      card.appendChild(el('p', 'mt-4 text-sm text-gray-600', 'Repasa estos elementos:'));
+      const ul = el('ul', 'mt-2 text-sm space-y-1');
+      falladas.forEach(f => { const li = el('li'); const a = el('a', 'text-liturgia underline', f.nombre); a.href = 'elementos.html#' + f.id; li.appendChild(a); ul.appendChild(li); });
+      card.appendChild(ul);
+    }
+    const otra = el('button', 'mt-5 bg-liturgia text-white px-4 py-2 rounded-lg hover:opacity-90', 'Otra ronda');
+    otra.type = 'button'; otra.addEventListener('click', nuevaRonda);
+    card.appendChild(otra);
+    juego.appendChild(card);
+  }
+
+  document.getElementById('categoria').addEventListener('change', nuevaRonda);
+  fetch('data/elementos.json?v=' + Date.now()).then(r => r.json()).then(d => {
+    datos = d;
+    const sel = document.getElementById('categoria');
+    d.categorias.forEach(c => { const o = el('option', '', `${c.icono} ${c.nombre}`); o.value = c.id; sel.appendChild(o); });
+    nuevaRonda();
+  }).catch(err => { document.getElementById('juego').innerHTML = '<p class="text-red-700">No se pudieron cargar los elementos.</p>'; console.error(err); });
+</script>
+</body>
+</html>

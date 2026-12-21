@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sacristía · Curso básico para sacristanes y acólitos</title>
+  <meta name="description" content="Guía para sacristanes: cómo preparar la Misa y las celebraciones, con la norma general de la Iglesia y lo propio de las comunidades del Camino Neocatecumenal.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { liturgia: '#1E3A5F', camino: '#9A3412', pergamino: '#FAF7F0' } } } }</script>
+</head>
+<body class="bg-pergamino text-gray-800 min-h-screen flex flex-col">
+
+<header class="bg-liturgia text-white">
+  <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+    <!-- El logo y el nombre recargan el sitio -->
+    <a href="index.html" onclick="location.reload(); return false;" class="flex items-center gap-3" title="Recargar el sitio">
+      <span class="text-3xl" aria-hidden="true">✝️</span>
+      <span>
+        <span class="block text-xl font-bold leading-tight">Sacristía</span>
+        <span class="block text-xs text-blue-100">Curso básico para sacristanes y acólitos</span>
+      </span>
+    </a>
+    <div id="selector-modo" class="bg-white/95 rounded-full p-1 flex gap-1"></div>
+  </div>
+  <nav class="max-w-5xl mx-auto px-4 pb-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+    <a href="index.html" class="font-semibold underline underline-offset-4">Inicio</a>
+    <a href="preparado.html" class="text-blue-100 hover:text-white">1 · Así debe quedar</a>
+    <a href="elementos.html" class="text-blue-100 hover:text-white">2 · Los elementos</a>
+    <a href="practica.html" class="text-blue-100 hover:text-white">3 · Practicar</a>
+  </nav>
+</header>
+
+<main class="flex-1 max-w-5xl mx-auto px-4 py-8 w-full">
+  <a href="preparado.html" class="block relative rounded-2xl overflow-hidden shadow-md mb-8 group">
+    <img src="assets/img/credencia/credencia-20260320-173108.jpg" alt="La credencia preparada para la Misa" class="w-full max-h-[420px] object-cover group-hover:scale-[1.02] transition">
+    <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-5 text-white">
+      <span class="block text-xs uppercase tracking-wide text-blue-100">Empieza por el final</span>
+      <span class="block text-xl md:text-2xl font-bold">Así debe quedar la credencia →</span>
+    </span>
+  </a>
+
+  <section class="mb-8">
+    <h1 class="text-2xl md:text-3xl font-bold text-liturgia mb-3">Bienvenido al servicio del altar</h1>
+    <p class="max-w-3xl leading-relaxed">
+      Este curso es para <strong>nuevos sacristanes y acólitos</strong>. Empieza por lo más básico:
+      ver <strong>cómo debe quedar</strong> todo preparado y, desde esa imagen, conocer el nombre de cada elemento,
+      qué es, para qué sirve y cómo se presenta.
+    </p>
+    <p class="max-w-3xl mt-3 leading-relaxed">
+      La base es la <strong>Misa universal de la Iglesia</strong>. Donde las comunidades del
+      <span class="text-camino font-semibold">Camino Neocatecumenal</span> tienen algo propio, aparece en el mismo lugar,
+      en un recuadro anaranjado: no es otra liturgia, es la misma celebración de la Iglesia.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="text-lg font-bold text-liturgia mb-4">Ruta del curso</h2>
+    <ol class="grid gap-4 sm:grid-cols-2">
+      <li class="sm:col-span-2"><a href="preparado.html" class="block h-full bg-white rounded-xl shadow-sm border-2 border-liturgia p-5 hover:shadow-md transition">
+        <span class="text-xs font-bold uppercase tracking-wide text-liturgia">Nivel 1 · Empieza aquí</span>
+        <span class="block text-lg font-semibold mt-1">📸 Así debe quedar</span>
+        <span class="block text-sm text-gray-600 mt-1">Fotos de la credencia, el altar y el ambón ya preparados. Toca cada número para conocer el elemento.</span>
+      </a></li>
+      <li><a href="elementos.html" class="block h-full bg-white rounded-xl shadow-sm border-2 border-liturgia p-5 hover:shadow-md transition">
+        <span class="text-xs font-bold uppercase tracking-wide text-liturgia">Nivel 1 · Básico</span>
+        <span class="block text-lg font-semibold mt-1">🏆 Los elementos litúrgicos</span>
+        <span class="block text-sm text-gray-600 mt-1">Nombres, qué son y para qué sirven: vasos sagrados, lienzos, libros, lugares, vestiduras…</span>
+      </a></li>
+      <li><a href="practica.html" class="block h-full bg-white rounded-xl shadow-sm border-2 border-liturgia p-5 hover:shadow-md transition">
+        <span class="text-xs font-bold uppercase tracking-wide text-liturgia">Nivel 1 · Básico</span>
+        <span class="block text-lg font-semibold mt-1">✏️ Practicar los nombres</span>
+        <span class="block text-sm text-gray-600 mt-1">Preguntas rápidas: lee la descripción y elige el nombre correcto.</span>
+      </a></li>
+      <li class="bg-white/60 rounded-xl border border-dashed border-gray-300 p-5">
+        <span class="text-xs font-bold uppercase tracking-wide text-gray-500">Nivel 2 · Próximamente</span>
+        <span class="block text-lg font-semibold mt-1 text-gray-600">📍 Nuestra sacristía</span>
+        <span class="block text-sm text-gray-500 mt-1">Dónde encontrar cada elemento en la sacristía de nuestra parroquia.</span>
+      </li>
+      <li class="bg-white/60 rounded-xl border border-dashed border-gray-300 p-5">
+        <span class="text-xs font-bold uppercase tracking-wide text-gray-500">Nivel 3 · Más adelante</span>
+        <span class="block text-lg font-semibold mt-1 text-gray-600">🍷 Preparar la celebración</span>
+        <span class="block text-sm text-gray-500 mt-1">Cómo se prepara cada celebración. Borradores:</span>
+        <span id="lista-temas" class="mt-2 flex flex-wrap gap-2 text-sm"></span>
+      </li>
+    </ol>
+  </section>
+</main>
+
+<footer class="text-center text-xs text-gray-500 py-6">
+  Contenido basado en la IGMR, <em>Redemptionis Sacramentum</em> y los Estatutos del Camino Neocatecumenal.
+  Lo marcado «Por verificar» aún debe confirmarse.
+</footer>
+
+<script src="assets/js/app.js"></script>
+<script>
+  renderSelectorModo(document.getElementById('selector-modo'));
+
+  cargarTemas().then(temas => {
+    const lista = document.getElementById('lista-temas');
+    temas.forEach(t => {
+      const a = el('a', 'px-2 py-0.5 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200', `${t.icono || ''} ${t.titulo}`.trim());
+      a.href = 'tema.html?id=' + encodeURIComponent(t.id);
+      lista.appendChild(a);
+    });
+  }).catch(err => console.error(err));
+</script>
+</body>
+</html>

@@ -257,6 +257,30 @@
       }
     },
     {
+      "id": "jarras-agua",
+      "nombre": "Jarras con agua",
+      "categoria": "ofrendas",
+      "modo": "camino",
+      "que": "Dos jarras con agua que se dejan en la credencia, una junto a la otra.",
+      "paraQue": "Una sirve para poner agua en el cáliz junto con el vino y la otra para el lavado de manos. Después, esa misma agua se usa para purificar los vasos sagrados.",
+      "fuente": "Purificación de los vasos con agua: IGMR 279. Uso de las dos jarras: práctica de las comunidades del Camino",
+      "compara": "vinajeras",
+      "camino": {
+        "texto": "En la celebración de la comunidad el agua se prepara en dos jarras, en lugar de la vinajera de agua y la jarra del lavabo. Al final, con esa agua se purifican los vasos sagrados.",
+        "verificar": true
+      },
+      "imagen": "assets/img/elementos/jarras-agua.jpg",
+      "imagenVerificar": true,
+      "latin": {
+        "termino": "urceus",
+        "explica": "jarra, cántaro"
+      },
+      "raizJudia": {
+        "texto": "En la mesa judía se lavan las manos antes de comer. La Iglesia conserva el lavado de manos en la Misa como signo del deseo de purificación interior.",
+        "cita": "Mc 7,3; IGMR 76"
+      }
+    },
+    {
       "id": "bandeja-comunion",
       "nombre": "Bandeja de la comunión",
       "categoria": "ofrendas",

@@ -188,8 +188,6 @@
       "que": "Tela blanca que cubre el altar.",
       "paraQue": "Por respeto al altar, se pone al menos un mantel blanco para celebrar la Eucaristía.",
       "fuente": "IGMR 117; IGMR 304",
-      "imagen": "assets/img/elementos/mantel.jpg",
-      "imagenVerificar": true,
       "latin": {
         "termino": "mappa",
         "explica": "mantel, paño"
@@ -327,8 +325,6 @@
       "que": "Libro grande con las oraciones de la Misa.",
       "paraQue": "Lo usa el sacerdote en la sede y en el altar. El sacristán marca con las cintas las páginas del día.",
       "fuente": "IGMR 118",
-      "imagen": "assets/img/elementos/misal.jpg",
-      "imagenVerificar": true,
       "latin": {
         "termino": "Missale Romanum",
         "explica": "libro de la Misa según el rito romano"
@@ -375,8 +371,6 @@
       "categoria": "libros",
       "que": "Soporte pequeño para apoyar el libro.",
       "paraQue": "Sostiene el Misal sobre el altar.",
-      "imagen": "assets/img/elementos/atril.jpg",
-      "imagenVerificar": true,
       "latin": {
         "termino": "legile / pulvinus",
         "explica": "soporte para leer; cojín"
@@ -393,8 +387,6 @@
         "texto": "En la celebración de la comunidad, la mesa y su disposición en la sala se completarán con las fotos y las indicaciones del equipo responsable.",
         "verificar": true
       },
-      "imagen": "assets/img/elementos/altar.jpg",
-      "imagenVerificar": true,
       "latin": {
         "termino": "altare",
         "explica": "lugar alto, donde se ofrece el sacrificio"
@@ -546,8 +538,6 @@
       "categoria": "luz-incienso",
       "que": "Vela grande, decorada, que se bendice en la Vigilia Pascual.",
       "paraQue": "Signo de Cristo resucitado. Se enciende en el tiempo de Pascua, en los bautismos y en las exequias.",
-      "imagen": "assets/img/elementos/cirio-pascual.jpg",
-      "imagenVerificar": true,
       "latin": {
         "termino": "cereus paschalis",
         "explica": "vela de cera de la Pascua"

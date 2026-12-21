@@ -132,41 +132,6 @@
       ]
     },
     {
-      "id": "altar",
-      "titulo": "El altar",
-      "modo": "general",
-      "intro": "El altar con su mantel blanco, la cruz y el Misal preparado sobre el atril.",
-      "imagen": "assets/img/credencia/credencia-20260501-181624.jpg",
-      "verificar": true,
-      "puntos": [
-        {
-          "elemento": "mantel",
-          "x": 43.8,
-          "y": 75.0
-        },
-        {
-          "elemento": "misal",
-          "x": 25.6,
-          "y": 36.7
-        },
-        {
-          "elemento": "atril",
-          "x": 31.2,
-          "y": 41.7
-        },
-        {
-          "elemento": "cruz",
-          "x": 39.1,
-          "y": 30.8
-        },
-        {
-          "elemento": "cirio-pascual",
-          "x": 97.2,
-          "y": 31.7
-        }
-      ]
-    },
-    {
       "id": "ambon",
       "titulo": "El ambón",
       "modo": "general",

@@ -136,7 +136,9 @@
         "termino": "εἰλητόν",
         "translit": "eilētón",
         "explica": "lienzo que se despliega sobre el altar en la liturgia griega"
-      }
+      },
+      "imagen": "assets/img/elementos/corporal.jpg",
+      "imagenVerificar": true
     },
     {
       "id": "purificador",

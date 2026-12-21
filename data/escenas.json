@@ -42,6 +42,56 @@
       ]
     },
     {
+      "id": "credencia-arriba",
+      "titulo": "La credencia vista desde arriba",
+      "modo": "general",
+      "intro": "Desde arriba se ve cómo se ordena todo: el cáliz al centro con el corporal doblado encima, y alrededor las vinajeras, el lavabo y el copón.",
+      "imagen": "assets/img/credencia/credencia-20260320-173102.jpg",
+      "verificar": true,
+      "puntos": [
+        {
+          "elemento": "corporal",
+          "x": 48.8,
+          "y": 27.5
+        },
+        {
+          "elemento": "caliz",
+          "x": 50.0,
+          "y": 43.3
+        },
+        {
+          "elemento": "vinajeras",
+          "x": 20.6,
+          "y": 40.0
+        },
+        {
+          "elemento": "bandeja-comunion",
+          "x": 26.2,
+          "y": 28.7
+        },
+        {
+          "elemento": "lavabo",
+          "x": 45.6,
+          "y": 14.2
+        },
+        {
+          "elemento": "manutergio",
+          "x": 60.0,
+          "y": 13.3
+        },
+        {
+          "elemento": "copon",
+          "x": 70.0,
+          "y": 41.7
+        },
+        {
+          "elemento": "mantel-credencia",
+          "x": 18.8,
+          "y": 79.2
+        }
+      ]
+    },
+    {
       "id": "presbiterio",
       "titulo": "La credencia en el presbiterio",
       "modo": "general",

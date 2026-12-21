@@ -251,6 +251,15 @@
       }
     },
     {
+      "id": "platillo-tapas",
+      "nombre": "Platillo para las tapas",
+      "categoria": "ofrendas",
+      "que": "Un platillo sencillo, de cocina, que se deja junto a las vinajeras. No es un objeto litúrgico.",
+      "paraQue": "Sirve para dejar las tapas de las vinajeras cuando se destapan, y así no manchar el mantel de la credencia.",
+      "fuente": "Práctica de nuestra sacristía (no es una norma litúrgica)",
+      "imagen": "assets/img/elementos/platillo-tapas.jpg"
+    },
+    {
       "id": "lavabo",
       "nombre": "Lavabo (jarra y jofaina)",
       "categoria": "ofrendas",

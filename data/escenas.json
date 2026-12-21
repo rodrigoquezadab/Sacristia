@@ -65,7 +65,7 @@
           "y": 40.0
         },
         {
-          "elemento": "bandeja-comunion",
+          "elemento": "platillo-tapas",
           "x": 26.2,
           "y": 28.7
         },
@@ -125,7 +125,7 @@
           "y": 85.0
         },
         {
-          "elemento": "bandeja-comunion",
+          "elemento": "platillo-tapas",
           "x": 42.5,
           "y": 88.8
         }

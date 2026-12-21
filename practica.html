@@ -66,7 +66,7 @@
       opciones: mezclar([e, ...distractores(e)]).map(o => ({ texto: o.nombre, ok: o.id === e.id }))
     },
     nombreFoto: e => e.imagen && {
-      enunciado: `¿Cuál es ${articulo(e)}?`, fotos: true,
+      enunciado: `${esPlural(e) ? '¿Cuáles son' : '¿Cuál es'} ${articulo(e)}?`, fotos: true,
       opciones: mezclar([e, ...distractores(e, o => o.imagen)]).map(o => ({ imagen: o.imagen, texto: o.nombre, ok: o.id === e.id }))
     },
     paraQue: e => ({
@@ -83,17 +83,19 @@
       const n = esc.puntos.findIndex(p => p.elemento === e.id) + 1;
       const otros = mezclar(esc.puntos.map((_, k) => k + 1).filter(k => k !== n)).slice(0, 3);
       return {
-        enunciado: `En la foto, ¿qué número es ${articulo(e)}?`, escena: esc,
+        enunciado: `En la foto, ¿qué número ${esPlural(e) ? 'son' : 'es'} ${articulo(e)}?`, escena: esc,
         opciones: [n, ...otros].sort((a, b) => a - b).map(k => ({ texto: String(k), ok: k === n }))
       };
     }
   };
 
+  const esPlural = e => /^(Vinajeras|Cirios|Jarras)/.test(e.nombre);
+
   function articulo(e) {
     const n = e.nombre.split(' (')[0];
     const fem = /^(Hostia|Patena|Palia|Credencia|Sede|Lámpara|Cruz|Naveta|Alba|Estola|Casulla|Dalmática|Capa)/.test(n);
-    const plural = /^(Vinajeras|Cirios)/.test(n);
-    return (plural ? (n.startsWith('Vinajeras') ? 'las ' : 'los ') : fem ? 'la ' : 'el ') + n.charAt(0).toLowerCase() + n.slice(1);
+    const plural = esPlural(e);
+    return (plural ? (/^(Vinajeras|Jarras)/.test(n) ? 'las ' : 'los ') : fem ? 'la ' : 'el ') + n.charAt(0).toLowerCase() + n.slice(1);
   }
 
   function nuevaRonda() {

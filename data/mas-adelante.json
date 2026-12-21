@@ -1,0 +1,69 @@
+{
+  "nota": "Temas que quedan fuera del curso básico y se verán más adelante. El sitio no carga este archivo.",
+  "categorias": [
+    {
+      "id": "libros",
+      "nombre": "Libros litúrgicos",
+      "icono": "📖",
+      "intro": "Libros oficiales de la Iglesia con las oraciones y lecturas de la celebración."
+    }
+  ],
+  "elementos": [
+    {
+      "id": "misal",
+      "nombre": "Misal Romano",
+      "categoria": "libros",
+      "que": "Libro grande con las oraciones de la Misa.",
+      "paraQue": "Lo usa el sacerdote en la sede y en el altar. El sacristán marca con las cintas las páginas del día.",
+      "fuente": "IGMR 118",
+      "latin": {
+        "termino": "Missale Romanum",
+        "explica": "libro de la Misa según el rito romano"
+      }
+    },
+    {
+      "id": "leccionario",
+      "nombre": "Leccionario",
+      "categoria": "libros",
+      "que": "Libro con las lecturas de la Biblia ordenadas para cada día.",
+      "paraQue": "Se pone en el ambón para proclamar las lecturas.",
+      "fuente": "IGMR 118",
+      "latin": {
+        "termino": "Lectionarium",
+        "explica": "libro de las lecturas"
+      },
+      "raizJudia": {
+        "texto": "En la sinagoga se leían la Ley y los Profetas. Jesús leyó a Isaías en Nazaret; la Iglesia lee el Antiguo y el Nuevo Testamento, que se cumplen en Cristo.",
+        "cita": "Lc 4,16–21"
+      }
+    },
+    {
+      "id": "evangeliario",
+      "nombre": "Evangeliario",
+      "categoria": "libros",
+      "que": "Libro solo con los Evangelios, a menudo con tapas adornadas.",
+      "paraQue": "Se lleva en la procesión de entrada y se deja sobre el altar hasta el Evangelio.",
+      "fuente": "IGMR 117; IGMR 120",
+      "latin": {
+        "termino": "Evangeliarium",
+        "explica": "libro de los Evangelios"
+      },
+      "griego": {
+        "termino": "Εὐαγγέλιον",
+        "translit": "Euangélion",
+        "explica": "buena noticia; libro de los Evangelios en la liturgia griega"
+      }
+    },
+    {
+      "id": "atril",
+      "nombre": "Atril (cojín)",
+      "categoria": "libros",
+      "que": "Soporte pequeño para apoyar el libro.",
+      "paraQue": "Sostiene el Misal sobre el altar.",
+      "latin": {
+        "termino": "legile / pulvinus",
+        "explica": "soporte para leer; cojín"
+      }
+    }
+  ]
+}

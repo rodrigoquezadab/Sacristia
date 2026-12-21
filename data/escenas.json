@@ -133,9 +133,9 @@
     },
     {
       "id": "patenas-camino",
-      "titulo": "Las patenas con el pan ázimo",
+      "titulo": "Las patenas con el pan ácimo",
       "modo": "camino",
-      "intro": "En la celebración de la comunidad se prepara el pan ázimo grande sobre patenas, con los purificadores al lado.",
+      "intro": "En la celebración de la comunidad se prepara el pan ácimo grande sobre patenas, con los purificadores al lado.",
       "imagen": "assets/img/credencia/credencia-20250524-183915.jpg",
       "verificar": true,
       "puntos": [

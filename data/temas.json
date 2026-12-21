@@ -61,17 +61,17 @@
           "titulo": "El pan y el vino",
           "general": [
             {
-              "texto": "El pan debe ser solo de trigo, hecho recientemente y ázimo según la tradición latina. El vino debe ser natural, del fruto de la vid, puro y no alterado.",
+              "texto": "El pan debe ser solo de trigo, hecho recientemente y ácimo según la tradición latina. El vino debe ser natural, del fruto de la vid, puro y no alterado.",
               "fuente": "IGMR 320; IGMR 322; Redemptionis Sacramentum 48 y 50"
             },
             {
-              "texto": "Es conveniente que el pan, aunque sea ázimo, se haga de tal forma que el sacerdote pueda partirlo y distribuirlo al menos a algunos fieles.",
+              "texto": "Es conveniente que el pan, aunque sea ácimo, se haga de tal forma que el sacerdote pueda partirlo y distribuirlo al menos a algunos fieles.",
               "fuente": "IGMR 321"
             }
           ],
           "camino": [
             {
-              "texto": "En las comunidades se usa un pan ázimo de mayor tamaño, que se parte y se distribuye. Su elaboración y las cantidades deben confirmarse con el equipo responsable.",
+              "texto": "En las comunidades se usa un pan ácimo de mayor tamaño, que se parte y se distribuye. Su elaboración y las cantidades deben confirmarse con el equipo responsable.",
               "verificar": true
             }
           ]
@@ -109,7 +109,7 @@
       "imagenes": [
         {
           "src": "assets/img/credencia/credencia-20250524-183915.jpg",
-          "pie": "Panes ázimos grandes sobre patenas, con purificadores y recipientes para el lavabo.",
+          "pie": "Panes ácimos grandes sobre patenas, con purificadores y recipientes para el lavabo.",
           "modo": "camino",
           "verificar": true
         },
@@ -121,7 +121,7 @@
         },
         {
           "src": "assets/img/credencia/credencia-20250524-183925.jpg",
-          "pie": "Dos patenas con pan ázimo grande, purificadores y recipiente.",
+          "pie": "Dos patenas con pan ácimo grande, purificadores y recipiente.",
           "modo": "camino",
           "verificar": true
         },

@@ -76,7 +76,7 @@
       "paraQue": "Sostiene el pan (la hostia grande del sacerdote o el pan que se parte) que se consagra.",
       "fuente": "IGMR 118; IGMR 331",
       "camino": {
-        "texto": "En las comunidades se usa una patena grande para el pan ázimo de mayor tamaño que se parte y se distribuye.",
+        "texto": "En las comunidades se usa una patena grande para el pan ácimo de mayor tamaño que se parte y se distribuye.",
         "verificar": true
       },
       "imagen": "assets/img/elementos/patena.jpg",
@@ -274,11 +274,11 @@
       "id": "pan",
       "nombre": "Pan (hostias)",
       "categoria": "ofrendas",
-      "que": "Pan de trigo, ázimo (sin levadura) y recién hecho.",
+      "que": "Pan de trigo, ácimo (sin levadura) y recién hecho.",
       "paraQue": "Es la materia de la Eucaristía: se consagra y se convierte en el Cuerpo de Cristo.",
       "fuente": "IGMR 320–321; Redemptionis Sacramentum 48",
       "camino": {
-        "texto": "En las comunidades se usa un pan ázimo de mayor tamaño que se parte y se distribuye entre todos.",
+        "texto": "En las comunidades se usa un pan ácimo de mayor tamaño que se parte y se distribuye entre todos.",
         "verificar": true
       },
       "imagen": "assets/img/elementos/pan.jpg",
@@ -290,10 +290,10 @@
       "griego": {
         "termino": "ἄζυμος",
         "translit": "ázymos",
-        "explica": "sin levadura; de ahí viene «ázimo»"
+        "explica": "sin levadura; de ahí viene «ácimo» (también se escribe «ázimo»)"
       },
       "raizJudia": {
-        "texto": "Israel come pan ázimo en la Pascua, recuerdo de la salida de Egipto. Jesús lo tomó en la Última Cena; en la Iglesia es su Cuerpo entregado.",
+        "texto": "Israel come pan ácimo en la Pascua, recuerdo de la salida de Egipto. Jesús lo tomó en la Última Cena; en la Iglesia es su Cuerpo entregado.",
         "cita": "Ex 12,15–20; Lc 22,19"
       }
     },

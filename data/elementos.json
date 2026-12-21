@@ -69,6 +69,20 @@
       }
     },
     {
+      "id": "caliz-preparado",
+      "nombre": "Cáliz preparado",
+      "categoria": "vasos",
+      "que": "El cáliz listo en la credencia, con todo lo necesario encima. De abajo hacia arriba: el cáliz, la patena con la hostia grande, la palia y, sobre todo, el corporal doblado.",
+      "paraQue": "Así se lleva todo junto al altar en la preparación de los dones: primero se extiende el corporal, luego se dejan la patena y el cáliz.",
+      "fuente": "IGMR 118 (en la credencia: cáliz, corporal, purificador, palia y patena); IGMR 139",
+      "imagen": "assets/img/elementos/caliz-preparado.jpg",
+      "imagenVerificar": true,
+      "latin": {
+        "termino": "calix paratus",
+        "explica": "cáliz preparado"
+      }
+    },
+    {
       "id": "patena",
       "nombre": "Patena",
       "categoria": "vasos",
@@ -136,9 +150,7 @@
         "termino": "εἰλητόν",
         "translit": "eilētón",
         "explica": "lienzo que se despliega sobre el altar en la liturgia griega"
-      },
-      "imagen": "assets/img/elementos/corporal.jpg",
-      "imagenVerificar": true
+      }
     },
     {
       "id": "purificador",

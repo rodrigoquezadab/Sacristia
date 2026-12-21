@@ -45,7 +45,7 @@
       "id": "credencia-arriba",
       "titulo": "La credencia vista desde arriba",
       "modo": "general",
-      "intro": "Desde arriba se ve cómo se ordena todo: el cáliz al centro con el corporal doblado encima, y alrededor las vinajeras, el lavabo y el copón.",
+      "intro": "Desde arriba se ve cómo se ordena todo: al centro el cáliz preparado, con la patena con la hostia grande, la palia y, encima de todo, el corporal doblado. Alrededor, las vinajeras, el lavabo y el copón.",
       "imagen": "assets/img/credencia/credencia-20260320-173102.jpg",
       "verificar": true,
       "puntos": [
@@ -55,7 +55,7 @@
           "y": 27.5
         },
         {
-          "elemento": "caliz",
+          "elemento": "caliz-preparado",
           "x": 50.0,
           "y": 43.3
         },

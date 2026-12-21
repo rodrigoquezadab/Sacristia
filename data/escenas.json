@@ -95,15 +95,10 @@
       "id": "presbiterio",
       "titulo": "La credencia en el presbiterio",
       "modo": "general",
-      "intro": "La credencia se ubica a un lado, cerca del altar, con la cruz bien visible.",
+      "intro": "La credencia se ubica a un lado, cerca del altar, con todo a mano para la celebración.",
       "imagen": "assets/img/credencia/credencia-20260320-173122.jpg",
       "verificar": true,
       "puntos": [
-        {
-          "elemento": "cruz",
-          "x": 50.0,
-          "y": 27.5
-        },
         {
           "elemento": "lavabo",
           "x": 14.4,

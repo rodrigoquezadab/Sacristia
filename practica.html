@@ -3,107 +3,170 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sacristía · Practicar los nombres</title>
+  <title>Sacristía · Quiz</title>
+  <meta name="description" content="Quiz para practicar los nombres de los elementos litúrgicos a partir de fotos.">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { theme: { extend: { colors: { liturgia: '#1E3A5F', camino: '#9A3412', pergamino: '#FAF7F0' } } } }</script>
 </head>
 <body class="bg-pergamino text-gray-800 min-h-screen flex flex-col">
 
 <header class="bg-liturgia text-white">
-  <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+  <div class="max-w-5xl mx-auto px-4 py-2 sm:py-4 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
     <!-- El logo y el nombre recargan el sitio -->
     <a href="index.html" class="flex items-center gap-3" title="Ir al inicio">
-      <span class="text-3xl" aria-hidden="true">✝️</span>
+      <span class="text-2xl sm:text-3xl" aria-hidden="true">✝️</span>
       <span>
-        <span class="block text-xl font-bold leading-tight">Sacristía</span>
-        <span class="block text-xs text-blue-100">Curso básico para sacristanes y acólitos</span>
+        <span class="block text-lg sm:text-xl font-bold leading-tight">Sacristía</span>
+        <span class="hidden sm:block text-xs text-blue-100">Curso básico para sacristanes y acólitos</span>
       </span>
     </a>
   </div>
-  <nav class="max-w-5xl mx-auto px-4 pb-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+  <nav class="max-w-5xl mx-auto px-4 pb-2 flex gap-4 overflow-x-auto whitespace-nowrap text-sm">
     <a href="index.html" class="text-blue-100 hover:text-white">Inicio</a>
     <a href="preparado.html" class="text-blue-100 hover:text-white">1 · Así debe quedar</a>
     <a href="elementos.html" class="text-blue-100 hover:text-white">2 · Los elementos</a>
-    <a href="practica.html" class="font-semibold underline underline-offset-4">3 · Practicar</a>
+    <a href="practica.html" class="font-semibold underline underline-offset-4">3 · Quiz</a>
   </nav>
 </header>
 
-<main class="flex-1 max-w-2xl mx-auto px-4 py-8 w-full">
-  <h1 class="text-2xl md:text-3xl font-bold text-liturgia">¿Cómo se llama?</h1>
-  <p class="mt-2 text-gray-600">Mira la foto y elige el nombre correcto.</p>
-
-  <div class="mt-4 flex flex-wrap items-center gap-2 text-sm">
-    <label for="categoria" class="text-gray-600">Practicar:</label>
-    <select id="categoria" class="border rounded-lg px-2 py-1 bg-white"><option value="todas">Todos los elementos</option></select>
-    <span id="marcador" class="ml-auto font-semibold text-liturgia"></span>
+<main class="flex-1 max-w-2xl mx-auto px-4 py-5 sm:py-8 w-full">
+  <div class="flex items-center gap-3">
+    <h1 class="text-xl sm:text-2xl font-bold text-liturgia">Quiz</h1>
+    <select id="categoria" class="ml-auto border rounded-lg px-2 py-1.5 bg-white text-sm max-w-[55%]" aria-label="Grupo de elementos">
+      <option value="todas">Todos los elementos</option>
+    </select>
   </div>
 
-  <div id="juego" class="mt-6"><p class="text-gray-500">Cargando…</p></div>
+  <div class="mt-3 flex items-center gap-3 text-sm">
+    <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden" aria-hidden="true"><div id="barra" class="h-full bg-liturgia transition-all" style="width:0%"></div></div>
+    <span id="marcador" class="font-semibold text-liturgia whitespace-nowrap"></span>
+  </div>
+
+  <div id="juego" class="mt-4"><p class="text-gray-500">Cargando…</p></div>
 </main>
 
 <script src="assets/js/app.js"></script>
 <script>
   const RONDA = 10;
-  let datos = null, preguntas = [], i = 0, aciertos = 0, falladas = [];
+  let datos = null, escenas = [], preguntas = [], i = 0, aciertos = 0, falladas = [];
 
   const mezclar = a => { a = [...a]; for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
 
+  // Tres alternativas más, primero del mismo grupo, para aprender a distinguir elementos parecidos
+  function distractores(correcto, filtro = () => true) {
+    const misma = mezclar(datos.elementos.filter(e => e.id !== correcto.id && e.categoria === correcto.categoria && filtro(e)));
+    const otras = mezclar(datos.elementos.filter(e => e.id !== correcto.id && e.categoria !== correcto.categoria && filtro(e)));
+    return [...misma, ...otras].slice(0, 3);
+  }
+
+  // Tipos de pregunta. Cada uno devuelve null si no se puede armar con ese elemento.
+  const TIPOS = {
+    fotoNombre: e => e.imagen && {
+      enunciado: '¿Cómo se llama?', imagen: e.imagen,
+      opciones: mezclar([e, ...distractores(e)]).map(o => ({ texto: o.nombre, ok: o.id === e.id }))
+    },
+    nombreFoto: e => e.imagen && {
+      enunciado: `¿Cuál es ${articulo(e)}?`, fotos: true,
+      opciones: mezclar([e, ...distractores(e, o => o.imagen)]).map(o => ({ imagen: o.imagen, texto: o.nombre, ok: o.id === e.id }))
+    },
+    paraQue: e => ({
+      enunciado: 'Sirve para esto. ¿Qué es?', cita: e.paraQue,
+      opciones: mezclar([e, ...distractores(e)]).map(o => ({ texto: o.nombre, ok: o.id === e.id }))
+    }),
+    latin: e => e.latin && {
+      enunciado: 'En latín se llama así. ¿Cuál es su nombre en castellano?', cita: e.latin.termino, citaClase: 'italic text-2xl',
+      opciones: mezclar([e, ...distractores(e, o => o.latin)]).map(o => ({ texto: o.nombre, ok: o.id === e.id }))
+    },
+    escena: e => {
+      const esc = mezclar(escenas.filter(s => s.puntos.some(p => p.elemento === e.id)))[0];
+      if (!esc || esc.puntos.length < 3) return null;
+      const n = esc.puntos.findIndex(p => p.elemento === e.id) + 1;
+      const otros = mezclar(esc.puntos.map((_, k) => k + 1).filter(k => k !== n)).slice(0, 3);
+      return {
+        enunciado: `En la foto, ¿qué número es ${articulo(e)}?`, escena: esc,
+        opciones: [n, ...otros].sort((a, b) => a - b).map(k => ({ texto: String(k), ok: k === n }))
+      };
+    }
+  };
+
+  function articulo(e) {
+    const n = e.nombre.split(' (')[0];
+    const fem = /^(Patena|Custodia|Palia|Bandeja|Credencia|Sede|Lámpara|Cruz|Naveta|Alba|Estola|Casulla|Dalmática|Capa)/.test(n);
+    const plural = /^(Vinajeras|Cirios)/.test(n);
+    return (plural ? (n.startsWith('Vinajeras') ? 'las ' : 'los ') : fem ? 'la ' : 'el ') + n.charAt(0).toLowerCase() + n.slice(1);
+  }
+
   function nuevaRonda() {
     const cat = document.getElementById('categoria').value;
-    // Las preguntas se apoyan en las fotos: solo entran los elementos que ya tienen foto
-    const pool = datos.elementos.filter(e => e.imagen && (cat === 'todas' || e.categoria === cat));
-    if (!pool.length) { document.getElementById('juego').innerHTML = '<p class="text-gray-500">Todavía no hay fotos de este grupo.</p>'; return; }
-    preguntas = mezclar(pool).slice(0, Math.min(RONDA, pool.length));
+    const pool = mezclar(datos.elementos.filter(e => e.imagen && (cat === 'todas' || e.categoria === cat)));
+    preguntas = [];
+    const tipos = Object.keys(TIPOS);
+    for (let k = 0; k < pool.length && preguntas.length < RONDA; k++) {
+      const e = pool[k];
+      // Se prueba un tipo al azar; si no aplica a este elemento, se usa otro
+      for (const t of mezclar(tipos)) { const q = TIPOS[t](e); if (q) { preguntas.push({ ...q, tipo: t, elemento: e }); break; } }
+    }
     i = 0; aciertos = 0; falladas = [];
+    if (!preguntas.length) { document.getElementById('juego').innerHTML = '<p class="text-gray-500">Todavía no hay fotos de este grupo.</p>'; return; }
     pregunta();
   }
 
-  function opciones(correcto) {
-    // Distractores de la misma categoría primero, para que sea útil aprender a distinguirlos
-    const misma = mezclar(datos.elementos.filter(e => e.categoria === correcto.categoria && e.id !== correcto.id));
-    const otras = mezclar(datos.elementos.filter(e => e.categoria !== correcto.categoria));
-    return mezclar([correcto, ...[...misma, ...otras].slice(0, 3)]);
+  function progreso(respondidas) {
+    document.getElementById('marcador').textContent = `${aciertos} / ${respondidas}`;
+    document.getElementById('barra').style.width = (respondidas / preguntas.length * 100) + '%';
+  }
+
+  function vistaEscena(esc) {
+    const marco = el('div', 'relative mt-3 rounded-lg overflow-hidden');
+    const img = el('img', 'w-full block'); img.src = esc.imagen; img.alt = esc.titulo; marco.appendChild(img);
+    esc.puntos.forEach((p, k) => {
+      const m = el('span', 'absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-liturgia text-white text-xs font-bold flex items-center justify-center border-2 border-white shadow', String(k + 1));
+      m.style.left = p.x + '%'; m.style.top = p.y + '%';
+      marco.appendChild(m);
+    });
+    return marco;
   }
 
   function pregunta() {
     const juego = document.getElementById('juego');
     juego.innerHTML = '';
-    document.getElementById('marcador').textContent = `${aciertos} / ${i} aciertos`;
+    progreso(i);
     if (i >= preguntas.length) return final();
+    const q = preguntas[i], e = q.elemento;
 
-    const e = preguntas[i];
-    const card = el('div', 'bg-white rounded-xl border border-gray-200 p-5');
+    const card = el('div', 'bg-white rounded-xl border border-gray-200 p-4 sm:p-5');
     card.appendChild(el('p', 'text-xs text-gray-500', `Pregunta ${i + 1} de ${preguntas.length}`));
-    const img = el('img', 'mt-3 w-full max-h-80 object-contain rounded-lg bg-gray-50'); img.src = e.imagen; img.alt = 'Foto del elemento'; card.appendChild(img);
-    card.appendChild(el('p', 'mt-3 text-lg font-semibold', '¿Cómo se llama?'));
+    card.appendChild(el('p', 'mt-1 text-lg font-semibold', q.enunciado));
+    if (q.imagen) { const img = el('img', 'mt-3 w-full max-h-72 object-contain rounded-lg bg-gray-50'); img.src = q.imagen; img.alt = 'Foto del elemento'; card.appendChild(img); }
+    if (q.cita) card.appendChild(el('p', 'mt-3 p-3 rounded-lg bg-gray-50 ' + (q.citaClase || 'text-base'), q.cita));
+    if (q.escena) card.appendChild(vistaEscena(q.escena));
+
+    const ops = el('div', 'mt-4 grid gap-2 ' + (q.fotos ? 'grid-cols-2' : q.escena ? 'grid-cols-4' : 'sm:grid-cols-2'));
+    const fb = el('p', 'mt-3 font-semibold min-h-[1.5rem]', '');
     const explica = el('div', 'hidden mt-3 text-sm bg-gray-50 rounded-lg p-3');
+    explica.appendChild(el('p', 'font-bold text-liturgia', e.nombre));
     explica.appendChild(bloqueLenguas(e));
-    const q = el('p'); q.appendChild(el('strong', '', 'Qué es: ')); q.appendChild(document.createTextNode(e.que)); explica.appendChild(q);
     const pq = el('p', 'mt-1'); pq.appendChild(el('strong', '', 'Para qué sirve: ')); pq.appendChild(document.createTextNode(e.paraQue)); explica.appendChild(pq);
     const raiz = bloqueRaiz(e); if (raiz) explica.appendChild(raiz);
 
-    const ops = el('div', 'mt-5 grid gap-2 sm:grid-cols-2');
-    const fb = el('p', 'mt-4 font-semibold min-h-[1.5rem]');
-    opciones(e).forEach(o => {
-      const b = el('button', 'text-left border-2 border-gray-200 rounded-lg px-3 py-2 hover:border-liturgia transition', o.nombre);
+    q.opciones.forEach(o => {
+      const b = el('button', 'min-h-[44px] border-2 border-gray-200 rounded-lg transition hover:border-liturgia ' + (q.fotos ? 'p-1' : q.escena ? 'text-lg font-bold py-2' : 'text-left px-3 py-2'));
       b.type = 'button';
+      if (q.fotos) { const im = el('img', 'w-full aspect-square object-cover rounded'); im.src = o.imagen; im.alt = 'Opción'; b.appendChild(im); b.setAttribute('aria-label', 'Opción de foto'); }
+      else b.textContent = o.texto;
+      b.dataset.ok = o.ok ? '1' : '';
       b.addEventListener('click', () => {
-        [...ops.children].forEach(x => { x.disabled = true; x.classList.remove('hover:border-liturgia'); });
-        const ok = o.id === e.id;
-        if (ok) aciertos++; else falladas.push(e);
-        [...ops.children].forEach(x => {
-          if (x.textContent === e.nombre) x.classList.add('border-emerald-500', 'bg-emerald-50');
-          else if (x === b) x.classList.add('border-rose-500', 'bg-rose-50');
-        });
-        fb.textContent = ok ? '✅ ¡Correcto!' : `❌ Es: ${e.nombre}`;
-        fb.className = 'mt-4 font-semibold ' + (ok ? 'text-emerald-700' : 'text-rose-700');
+        [...ops.children].forEach(x => { x.disabled = true; x.classList.remove('hover:border-liturgia'); if (x.dataset.ok) x.classList.add('border-emerald-500', 'bg-emerald-50'); });
+        if (o.ok) aciertos++; else { falladas.push(e); b.classList.add('border-rose-500', 'bg-rose-50'); }
+        fb.textContent = o.ok ? '✅ ¡Correcto!' : `❌ Era: ${e.nombre}`;
+        fb.className = 'mt-3 font-semibold ' + (o.ok ? 'text-emerald-700' : 'text-rose-700');
         explica.classList.remove('hidden');
-        document.getElementById('marcador').textContent = `${aciertos} / ${i + 1} aciertos`;
-        const sig = el('button', 'mt-3 bg-liturgia text-white px-4 py-2 rounded-lg hover:opacity-90', i + 1 < preguntas.length ? 'Siguiente →' : 'Ver resultado');
+        progreso(i + 1);
+        const sig = el('button', 'mt-4 w-full sm:w-auto bg-liturgia text-white px-5 py-3 rounded-lg font-semibold hover:opacity-90', i + 1 < preguntas.length ? 'Siguiente →' : 'Ver resultado');
         sig.type = 'button';
-        sig.addEventListener('click', () => { i++; pregunta(); });
+        sig.addEventListener('click', () => { i++; pregunta(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
         card.appendChild(sig);
-        sig.focus();
+        sig.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
       ops.appendChild(b);
     });
@@ -116,27 +179,38 @@
   function final() {
     const juego = document.getElementById('juego');
     const card = el('div', 'bg-white rounded-xl border border-gray-200 p-6 text-center');
-    card.appendChild(el('p', 'text-4xl', aciertos === preguntas.length ? '🎉' : '📚'));
-    card.appendChild(el('p', 'mt-2 text-xl font-bold text-liturgia', `${aciertos} de ${preguntas.length} correctas`));
-    if (falladas.length) {
-      card.appendChild(el('p', 'mt-4 text-sm text-gray-600', 'Repasa estos elementos:'));
-      const ul = el('ul', 'mt-2 text-sm space-y-1');
-      falladas.forEach(f => { const li = el('li'); const a = el('a', 'text-liturgia underline', f.nombre); a.href = 'elementos.html#' + f.id; li.appendChild(a); ul.appendChild(li); });
-      card.appendChild(ul);
+    const pct = aciertos / preguntas.length;
+    card.appendChild(el('p', 'text-5xl', pct === 1 ? '🎉' : pct >= 0.7 ? '👏' : '📚'));
+    card.appendChild(el('p', 'mt-2 text-2xl font-bold text-liturgia', `${aciertos} de ${preguntas.length}`));
+    card.appendChild(el('p', 'text-gray-600', pct === 1 ? '¡Perfecto! Ya conoces estos elementos.' : pct >= 0.7 ? 'Muy bien. Repasa los que fallaste.' : 'Sigue practicando: mira de nuevo las fotos.'));
+    const unicas = [...new Map(falladas.map(f => [f.id, f])).values()];
+    if (unicas.length) {
+      card.appendChild(el('p', 'mt-5 text-sm font-semibold text-gray-700', 'Para repasar:'));
+      const grid = el('div', 'mt-2 grid grid-cols-3 gap-2');
+      unicas.forEach(f => {
+        const a = el('a', 'block text-xs text-liturgia'); a.href = 'elementos.html#' + f.id;
+        if (f.imagen) { const im = el('img', 'w-full aspect-square object-cover rounded-lg'); im.src = f.imagen; im.alt = ''; a.appendChild(im); }
+        a.appendChild(el('span', 'block mt-1 underline', f.nombre));
+        grid.appendChild(a);
+      });
+      card.appendChild(grid);
     }
-    const otra = el('button', 'mt-5 bg-liturgia text-white px-4 py-2 rounded-lg hover:opacity-90', 'Otra ronda');
+    const otra = el('button', 'mt-6 w-full sm:w-auto bg-liturgia text-white px-5 py-3 rounded-lg font-semibold hover:opacity-90', 'Otra ronda');
     otra.type = 'button'; otra.addEventListener('click', nuevaRonda);
     card.appendChild(otra);
     juego.appendChild(card);
   }
 
   document.getElementById('categoria').addEventListener('change', nuevaRonda);
-  fetch('data/elementos.json?v=' + Date.now()).then(r => r.json()).then(d => {
-    datos = d;
+  Promise.all([
+    fetch('data/elementos.json?v=' + Date.now()).then(r => r.json()),
+    fetch('data/escenas.json?v=' + Date.now()).then(r => r.json())
+  ]).then(([d, es]) => {
+    datos = d; escenas = es.escenas;
     const sel = document.getElementById('categoria');
-    d.categorias.forEach(c => { const o = el('option', '', `${c.icono} ${c.nombre}`); o.value = c.id; sel.appendChild(o); });
+    d.categorias.forEach(c => { if (d.elementos.some(e => e.categoria === c.id && e.imagen)) { const o = el('option', '', `${c.icono} ${c.nombre}`); o.value = c.id; sel.appendChild(o); } });
     nuevaRonda();
-  }).catch(err => { document.getElementById('juego').innerHTML = '<p class="text-red-700">No se pudieron cargar los elementos.</p>'; console.error(err); });
+  }).catch(err => { document.getElementById('juego').innerHTML = '<p class="text-red-700">No se pudo cargar el quiz.</p>'; console.error(err); });
 </script>
 </body>
 </html>

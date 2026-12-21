@@ -132,26 +132,6 @@
       ]
     },
     {
-      "id": "ambon",
-      "titulo": "El ambón",
-      "modo": "general",
-      "intro": "El ambón cubierto con su paño y el libro de las lecturas abierto o listo en la página del día.",
-      "imagen": "assets/img/credencia/credencia-20260501-181628.jpg",
-      "verificar": true,
-      "puntos": [
-        {
-          "elemento": "ambon",
-          "x": 46.7,
-          "y": 62.5
-        },
-        {
-          "elemento": "leccionario",
-          "x": 46.7,
-          "y": 35.0
-        }
-      ]
-    },
-    {
       "id": "patenas-camino",
       "titulo": "Las patenas con el pan ázimo",
       "modo": "camino",

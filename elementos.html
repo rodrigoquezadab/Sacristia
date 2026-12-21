@@ -11,22 +11,22 @@
 <body class="bg-pergamino text-gray-800 min-h-screen flex flex-col">
 
 <header class="bg-liturgia text-white">
-  <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+  <div class="max-w-5xl mx-auto px-4 py-2 sm:py-4 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
     <!-- El logo y el nombre recargan el sitio -->
     <a href="index.html" class="flex items-center gap-3" title="Ir al inicio">
-      <span class="text-3xl" aria-hidden="true">✝️</span>
+      <span class="text-2xl sm:text-3xl" aria-hidden="true">✝️</span>
       <span>
-        <span class="block text-xl font-bold leading-tight">Sacristía</span>
-        <span class="block text-xs text-blue-100">Curso básico para sacristanes y acólitos</span>
+        <span class="block text-lg sm:text-xl font-bold leading-tight">Sacristía</span>
+        <span class="hidden sm:block text-xs text-blue-100">Curso básico para sacristanes y acólitos</span>
       </span>
     </a>
-    <div id="selector-modo" class="bg-white/95 rounded-full p-1 flex gap-1"></div>
+    <div id="selector-modo" class="w-full sm:w-auto bg-white/95 rounded-full p-1 grid grid-cols-3 sm:flex gap-1"></div>
   </div>
-  <nav class="max-w-5xl mx-auto px-4 pb-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+  <nav class="max-w-5xl mx-auto px-4 pb-2 flex gap-4 overflow-x-auto whitespace-nowrap text-sm">
     <a href="index.html" class="text-blue-100 hover:text-white">Inicio</a>
     <a href="preparado.html" class="text-blue-100 hover:text-white">1 · Así debe quedar</a>
     <a href="elementos.html" class="font-semibold underline underline-offset-4">2 · Los elementos</a>
-    <a href="practica.html" class="text-blue-100 hover:text-white">3 · Practicar</a>
+    <a href="practica.html" class="text-blue-100 hover:text-white">3 · Quiz</a>
   </nav>
 </header>
 
@@ -38,13 +38,13 @@
     <input id="buscar" type="search" placeholder="Buscar un elemento…" class="border rounded-lg px-3 py-2 w-full sm:w-64 bg-white" aria-label="Buscar un elemento">
     <span id="contador" class="text-sm text-gray-500"></span>
   </div>
-  <div id="categorias" class="mt-3 flex flex-wrap gap-2"></div>
+  <div id="categorias" class="mt-3 -mx-4 px-4 sm:mx-0 sm:px-0 flex sm:flex-wrap gap-2 overflow-x-auto pb-1"></div>
 
   <div id="lista" class="mt-6 space-y-10"><p class="text-gray-500">Cargando…</p></div>
 
   <div class="mt-12 bg-white border border-gray-200 rounded-xl p-5 text-center">
     <p class="font-semibold text-liturgia">¿Ya los conoces?</p>
-    <a href="practica.html" class="inline-block mt-2 bg-liturgia text-white px-4 py-2 rounded-lg hover:opacity-90">Practicar los nombres →</a>
+    <a href="practica.html" class="inline-block mt-2 bg-liturgia text-white px-4 py-2 rounded-lg hover:opacity-90">Hacer el quiz →</a>
   </div>
 </main>
 
@@ -61,7 +61,7 @@
   function chip(id, texto) {
     const b = el('button', '', texto);
     b.type = 'button';
-    b.className = 'px-3 py-1 rounded-full text-sm border transition ' + (categoria === id
+    b.className = 'shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-sm border transition ' + (categoria === id
       ? 'bg-liturgia text-white border-liturgia' : 'bg-white text-gray-700 border-gray-300 hover:border-liturgia');
     b.setAttribute('aria-pressed', categoria === id);
     b.addEventListener('click', () => { categoria = id; render(); });

@@ -337,8 +337,6 @@
       "que": "Libro con las lecturas de la Biblia ordenadas para cada día.",
       "paraQue": "Se pone en el ambón para proclamar las lecturas.",
       "fuente": "IGMR 118",
-      "imagen": "assets/img/elementos/leccionario.jpg",
-      "imagenVerificar": true,
       "latin": {
         "termino": "Lectionarium",
         "explica": "libro de las lecturas"
@@ -422,8 +420,6 @@
       "que": "Lugar elevado y fijo desde donde se lee.",
       "paraQue": "Desde él se proclaman las lecturas, el salmo, el Evangelio y la oración de los fieles.",
       "fuente": "IGMR 309",
-      "imagen": "assets/img/elementos/ambon.jpg",
-      "imagenVerificar": true,
       "latin": {
         "termino": "ambo",
         "explica": "ambón"

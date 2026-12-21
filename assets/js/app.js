@@ -3,9 +3,9 @@
 // La base es siempre la misma: la norma general de la Iglesia. El modo solo decide qué se destaca.
 
 const MODOS = {
-  ambos:   { etiqueta: 'Ambos' },
-  general: { etiqueta: 'Misa universal' },
-  camino:  { etiqueta: 'Camino Neocatecumenal' }
+  ambos:   { etiqueta: 'Ambos', corta: 'Ambos' },
+  general: { etiqueta: 'Misa universal', corta: 'Misa universal' },
+  camino:  { etiqueta: 'Camino Neocatecumenal', corta: 'Camino' }
 };
 
 function getModo() {
@@ -23,13 +23,16 @@ function renderSelectorModo(contenedor) {
   contenedor.innerHTML = '';
   contenedor.setAttribute('role', 'radiogroup');
   contenedor.setAttribute('aria-label', 'Modo de vista');
-  Object.entries(MODOS).forEach(([clave, { etiqueta }]) => {
+  Object.entries(MODOS).forEach(([clave, { etiqueta, corta }]) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.textContent = etiqueta;
+    // En el teléfono se usa la etiqueta corta para que quepa en una línea
+    b.appendChild(el('span', 'sm:hidden', corta));
+    b.appendChild(el('span', 'hidden sm:inline', etiqueta));
+    b.setAttribute('aria-label', etiqueta);
     b.setAttribute('role', 'radio');
     b.setAttribute('aria-checked', clave === actual);
-    b.className = 'px-3 py-1.5 text-sm rounded-full transition ' + (clave === actual
+    b.className = 'px-2 sm:px-3 py-1.5 text-xs sm:text-sm whitespace-nowrap rounded-full transition ' + (clave === actual
       ? (clave === 'camino' ? 'bg-camino text-white' : 'bg-liturgia text-white')
       : 'text-gray-700 hover:bg-gray-200');
     b.addEventListener('click', () => { setModo(clave); renderSelectorModo(contenedor); });

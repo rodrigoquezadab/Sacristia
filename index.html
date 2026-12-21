@@ -11,22 +11,22 @@
 <body class="bg-pergamino text-gray-800 min-h-screen flex flex-col">
 
 <header class="bg-liturgia text-white">
-  <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+  <div class="max-w-5xl mx-auto px-4 py-2 sm:py-4 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
     <!-- El logo y el nombre recargan el sitio -->
     <a href="index.html" onclick="location.reload(); return false;" class="flex items-center gap-3" title="Recargar el sitio">
-      <span class="text-3xl" aria-hidden="true">✝️</span>
+      <span class="text-2xl sm:text-3xl" aria-hidden="true">✝️</span>
       <span>
-        <span class="block text-xl font-bold leading-tight">Sacristía</span>
-        <span class="block text-xs text-blue-100">Curso básico para sacristanes y acólitos</span>
+        <span class="block text-lg sm:text-xl font-bold leading-tight">Sacristía</span>
+        <span class="hidden sm:block text-xs text-blue-100">Curso básico para sacristanes y acólitos</span>
       </span>
     </a>
-    <div id="selector-modo" class="bg-white/95 rounded-full p-1 flex gap-1"></div>
+    <div id="selector-modo" class="w-full sm:w-auto bg-white/95 rounded-full p-1 grid grid-cols-3 sm:flex gap-1"></div>
   </div>
-  <nav class="max-w-5xl mx-auto px-4 pb-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+  <nav class="max-w-5xl mx-auto px-4 pb-2 flex gap-4 overflow-x-auto whitespace-nowrap text-sm">
     <a href="index.html" class="font-semibold underline underline-offset-4">Inicio</a>
     <a href="preparado.html" class="text-blue-100 hover:text-white">1 · Así debe quedar</a>
     <a href="elementos.html" class="text-blue-100 hover:text-white">2 · Los elementos</a>
-    <a href="practica.html" class="text-blue-100 hover:text-white">3 · Practicar</a>
+    <a href="practica.html" class="text-blue-100 hover:text-white">3 · Quiz</a>
   </nav>
 </header>
 
@@ -59,7 +59,7 @@
       <li class="sm:col-span-2"><a href="preparado.html" class="block h-full bg-white rounded-xl shadow-sm border-2 border-liturgia p-5 hover:shadow-md transition">
         <span class="text-xs font-bold uppercase tracking-wide text-liturgia">Nivel 1 · Empieza aquí</span>
         <span class="block text-lg font-semibold mt-1">📸 Así debe quedar</span>
-        <span class="block text-sm text-gray-600 mt-1">Fotos de la credencia y el ambón ya preparados. Toca cada número para conocer el elemento.</span>
+        <span class="block text-sm text-gray-600 mt-1">Fotos de la credencia ya preparada. Toca cada número para conocer el elemento.</span>
       </a></li>
       <li><a href="elementos.html" class="block h-full bg-white rounded-xl shadow-sm border-2 border-liturgia p-5 hover:shadow-md transition">
         <span class="text-xs font-bold uppercase tracking-wide text-liturgia">Nivel 1 · Básico</span>
@@ -68,8 +68,8 @@
       </a></li>
       <li><a href="practica.html" class="block h-full bg-white rounded-xl shadow-sm border-2 border-liturgia p-5 hover:shadow-md transition">
         <span class="text-xs font-bold uppercase tracking-wide text-liturgia">Nivel 1 · Básico</span>
-        <span class="block text-lg font-semibold mt-1">✏️ Practicar los nombres</span>
-        <span class="block text-sm text-gray-600 mt-1">Preguntas rápidas: lee la descripción y elige el nombre correcto.</span>
+        <span class="block text-lg font-semibold mt-1">✏️ Quiz</span>
+        <span class="block text-sm text-gray-600 mt-1">10 preguntas con fotos: nombres, para qué sirve, latín y ubicación en la foto final.</span>
       </a></li>
       <li class="bg-white/60 rounded-xl border border-dashed border-gray-300 p-5">
         <span class="text-xs font-bold uppercase tracking-wide text-gray-500">Nivel 2 · Próximamente</span>

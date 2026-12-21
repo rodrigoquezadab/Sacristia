@@ -139,9 +139,9 @@
       "id": "corporal",
       "nombre": "Corporal",
       "categoria": "lienzos",
-      "que": "Lienzo blanco cuadrado que se dobla en nueve partes.",
-      "paraQue": "Se extiende sobre el altar para poner encima el cáliz, la patena y los copones. Recoge las partículas que pudieran caer.",
-      "fuente": "IGMR 118; IGMR 139",
+      "que": "Lienzo blanco cuadrado que se dobla en nueve partes. Es el lienzo más importante del altar, porque sobre él está el Cuerpo y la Sangre de Cristo.",
+      "paraQue": "Se extiende en el centro del altar y sobre él se ponen el cáliz, la patena y los copones. Su función principal es recoger y contener las partículas (pequeños fragmentos) del Cuerpo de Cristo y las gotas de su Sangre que pudieran caer, para que nada se pierda. Por eso se dobla hacia adentro, guardando lo que haya quedado en él, y antes de lavarlo como ropa común se enjuaga a mano: esa primera agua se vierte en el sacrario o en la tierra, nunca en un desagüe común.",
+      "fuente": "IGMR 118; 139; 163; 278; Redemptionis Sacramentum 120",
       "latin": {
         "termino": "corporale",
         "explica": "del cuerpo: sobre él descansa el Cuerpo de Cristo"

@@ -6,6 +6,12 @@
       "nombre": "Libros litúrgicos",
       "icono": "📖",
       "intro": "Libros oficiales de la Iglesia con las oraciones y lecturas de la celebración."
+    },
+    {
+      "id": "lugares",
+      "nombre": "Lugares y mobiliario",
+      "icono": "⛪",
+      "intro": "Los espacios y muebles del presbiterio donde se celebra."
     }
   ],
   "elementos": [
@@ -63,6 +69,102 @@
       "latin": {
         "termino": "legile / pulvinus",
         "explica": "soporte para leer; cojín"
+      }
+    },
+    {
+      "id": "mantel",
+      "nombre": "Mantel del altar",
+      "categoria": "lienzos",
+      "que": "Tela blanca que cubre el altar.",
+      "paraQue": "Por respeto al altar, se pone al menos un mantel blanco para celebrar la Eucaristía.",
+      "fuente": "IGMR 117; IGMR 304",
+      "latin": {
+        "termino": "mappa",
+        "explica": "mantel, paño"
+      }
+    },
+    {
+      "id": "altar",
+      "nombre": "Altar",
+      "categoria": "lugares",
+      "que": "Mesa principal del presbiterio.",
+      "paraQue": "Es el centro de la celebración: sobre él se ofrece el sacrificio de Cristo.",
+      "fuente": "IGMR 296–308",
+      "camino": {
+        "texto": "En la celebración de la comunidad, la mesa y su disposición en la sala se completarán con las fotos y las indicaciones del equipo responsable.",
+        "verificar": true
+      },
+      "latin": {
+        "termino": "altare",
+        "explica": "lugar alto, donde se ofrece el sacrificio"
+      },
+      "griego": {
+        "termino": "θυσιαστήριον",
+        "translit": "thysiastḗrion",
+        "explica": "lugar del sacrificio"
+      },
+      "raizJudia": {
+        "texto": "En el Templo de Jerusalén se ofrecían los sacrificios sobre el altar. En la Iglesia, el altar es Cristo, que se ofreció una vez para siempre.",
+        "cita": "Ex 27,1–8; Heb 13,10"
+      }
+    },
+    {
+      "id": "ambon",
+      "nombre": "Ambón",
+      "categoria": "lugares",
+      "que": "Lugar elevado y fijo desde donde se lee.",
+      "paraQue": "Desde él se proclaman las lecturas, el salmo, el Evangelio y la oración de los fieles.",
+      "fuente": "IGMR 309",
+      "latin": {
+        "termino": "ambo",
+        "explica": "ambón"
+      },
+      "griego": {
+        "termino": "ἄμβων",
+        "translit": "ámbōn",
+        "explica": "lugar elevado; de ahí viene «ambón»"
+      },
+      "raizJudia": {
+        "texto": "El escriba Esdras leyó la Ley al pueblo desde una tribuna de madera. Desde el ambón, la Iglesia proclama la Palabra de Dios.",
+        "cita": "Neh 8,4"
+      }
+    },
+    {
+      "id": "sede",
+      "nombre": "Sede",
+      "categoria": "lugares",
+      "que": "Silla del sacerdote que preside.",
+      "paraQue": "Desde ella el sacerdote preside la oración de la asamblea.",
+      "fuente": "IGMR 310",
+      "latin": {
+        "termino": "sedes",
+        "explica": "asiento"
+      },
+      "griego": {
+        "termino": "καθέδρα",
+        "translit": "kathédra",
+        "explica": "asiento; de ahí viene «cátedra»"
+      }
+    },
+    {
+      "id": "sagrario",
+      "nombre": "Sagrario (tabernáculo)",
+      "categoria": "lugares",
+      "que": "Caja fija, sólida y cerrada con llave.",
+      "paraQue": "Guarda la Eucaristía (las hostias consagradas) para los enfermos y la adoración.",
+      "fuente": "IGMR 314; CIC c. 938",
+      "latin": {
+        "termino": "tabernaculum",
+        "explica": "tienda, morada"
+      },
+      "griego": {
+        "termino": "ἀρτοφόριον",
+        "translit": "artophórion",
+        "explica": "lo que guarda el pan; sagrario en la liturgia griega"
+      },
+      "raizJudia": {
+        "texto": "Dios habitaba en medio de su pueblo en la Tienda del Encuentro (tabernáculo). En el sagrario, Cristo permanece presente en la Eucaristía.",
+        "cita": "Ex 25,8–9; Jn 1,14"
       }
     }
   ]

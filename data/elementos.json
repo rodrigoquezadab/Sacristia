@@ -302,18 +302,6 @@
       }
     },
     {
-      "id": "bandeja-comunion",
-      "nombre": "Bandeja de la comunión",
-      "categoria": "ofrendas",
-      "que": "Platillo con mango.",
-      "paraQue": "Se pone bajo la barbilla de quien comulga para que no caiga ninguna partícula.",
-      "fuente": "IGMR 118",
-      "latin": {
-        "termino": "patina pro communione",
-        "explica": "bandeja para la comunión"
-      }
-    },
-    {
       "id": "hostia",
       "nombre": "Hostia (pan de la Misa)",
       "categoria": "ofrendas",

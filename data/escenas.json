@@ -352,5 +352,42 @@
         "texto": "Cubre la mesa en los dos casos."
       }
     ]
-  }
+  },
+  "masFotos": [
+    {
+      "modo": "camino",
+      "src": "assets/img/credencia/credencia-20250524-183925.jpg",
+      "pie": "Las patenas con el pan, los purificadores y la jofaina, desde arriba"
+    },
+    {
+      "modo": "camino",
+      "src": "assets/img/credencia/credencia-20250524-183920.jpg",
+      "pie": "Un purificador doblado, de cerca"
+    },
+    {
+      "modo": "general",
+      "src": "assets/img/credencia/credencia-20260320-173116.jpg",
+      "pie": "El cáliz preparado, de lado"
+    },
+    {
+      "modo": "general",
+      "src": "assets/img/credencia/credencia-20260320-173127.jpg",
+      "pie": "La credencia en el presbiterio, de cerca"
+    },
+    {
+      "modo": "general",
+      "src": "assets/img/credencia/credencia-20260501-181622.jpg",
+      "pie": "Cáliz preparado, copón cubierto con la palia, jofaina y vaso con agua"
+    },
+    {
+      "modo": "general",
+      "src": "assets/img/credencia/credencia-20260501-181920.jpg",
+      "pie": "El copón con las hostias, al levantar la palia"
+    },
+    {
+      "modo": "general",
+      "src": "assets/img/credencia/credencia-20260501-181354.jpg",
+      "pie": "Otra credencia: las vinajeras en su bandeja y un vaso dorado cubierto con un lienzo"
+    }
+  ]
 }

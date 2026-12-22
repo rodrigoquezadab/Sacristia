@@ -53,7 +53,7 @@
 <script src="assets/js/app.js"></script>
 <script>
   renderSelectorModo(document.getElementById('selector-modo'));
-  let escenas = [], elementos = {}, comparacion = null, sacristia = null;
+  let escenas = [], elementos = {}, comparacion = null, sacristia = null, masFotos = [];
 
   // Pasos para llegar a la foto final, esquema de la mesa y lista de lo necesario
   function preparacion(pr) {
@@ -217,6 +217,22 @@
     return sec;
   }
 
+  // Las demás fotos, para ver todo de cerca
+  function galeria(fotos) {
+    const sec = el('section', 'scroll-mt-4'); sec.id = 'mas-fotos';
+    sec.appendChild(el('h2', 'text-xl font-bold text-liturgia', 'Más fotos'));
+    sec.appendChild(el('p', 'text-sm text-gray-600 mt-1 mb-3', 'Toca una foto para verla en grande.'));
+    const g = el('div', 'grid grid-cols-2 md:grid-cols-3 gap-3');
+    fotos.forEach(f => {
+      const a = el('a', 'block bg-white rounded-xl border border-gray-200 overflow-hidden'); a.href = f.src; a.target = '_blank'; a.rel = 'noopener';
+      const im = el('img', 'w-full aspect-square object-cover'); im.src = f.src; im.alt = f.pie; im.loading = 'lazy'; a.appendChild(im);
+      const c = el('span', 'block p-2 text-xs text-gray-600'); c.appendChild(etiquetaModo(f.modo)); c.appendChild(el('span', 'block mt-1', f.pie)); a.appendChild(c);
+      g.appendChild(a);
+    });
+    sec.appendChild(g);
+    return sec;
+  }
+
   function render() {
     const modo = getModo();
     const cont = document.getElementById('escenas');
@@ -228,6 +244,8 @@
       : [escenas[0], ...escenas.filter(s => s.modo === 'camino'), ...escenas.slice(1).filter(s => s.modo === 'general')];
     orden.forEach(s => cont.appendChild(escena(s)));
     if (modo !== 'general') cont.appendChild(comparar(comparacion));
+    const mas = masFotos.filter(f => modo === 'ambos' || f.modo === modo);
+    if (mas.length) cont.appendChild(galeria(mas));
   }
 
   const hoja = document.getElementById('hoja');
@@ -244,7 +262,7 @@
     fetch('data/sacristia.json?v=' + Date.now()).then(r => r.json())
   ]).then(([es, el_, sa]) => {
     sacristia = sa;
-    escenas = es.escenas; comparacion = es.comparacion;
+    escenas = es.escenas; comparacion = es.comparacion; masFotos = es.masFotos || [];
     el_.elementos.forEach(e => elementos[e.id] = e);
     render();
   }).catch(err => { document.getElementById('escenas').innerHTML = '<p class="text-red-700">No se pudieron cargar las escenas.</p>'; console.error(err); });

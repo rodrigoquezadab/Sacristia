@@ -246,11 +246,92 @@
       ]
     },
     {
-      "id": "armario",
+      "id": "armario-completo",
       "titulo": "El armario",
       "modo": "camino",
+      "imagen": "assets/img/sacristia/armario-completo.jpg",
+      "intro": "El armario abierto, con sus dos niveles.",
+      "puntos": [
+        {
+          "x": 45,
+          "y": 59,
+          "nombre": "Cáliz del sacerdote, en su bolsa crema",
+          "texto": "El cáliz del sacerdote va acostado, en la bolsa crema con cordón.",
+          "elementos": [
+            "caliz"
+          ],
+          "fotos": [
+            {
+              "src": "assets/img/elementos/caliz-sacerdote.jpg",
+              "pie": "Cáliz del sacerdote, al sacarlo de su bolsa crema"
+            }
+          ],
+          "verificar": false,
+          "de": "todas",
+          "elementosFicha": []
+        },
+        {
+          "x": 36,
+          "y": 81,
+          "nombre": "Bolsa color crema grande",
+          "texto": "Todavía no hay foto de lo que guarda.",
+          "elementos": [],
+          "fotos": [],
+          "verificar": true
+        },
+        {
+          "x": 75,
+          "y": 75,
+          "nombre": "Caja con manilla",
+          "texto": "Caja gris y café. Falta anotar qué guarda.",
+          "elementos": [],
+          "fotos": [],
+          "verificar": true
+        },
+        {
+          "x": 65,
+          "y": 62,
+          "nombre": "Pieza plateada",
+          "texto": "Está junto al cáliz del sacerdote. Falta anotar qué es.",
+          "elementos": [],
+          "fotos": [],
+          "verificar": true
+        },
+        {
+          "x": 63,
+          "y": 18,
+          "nombre": "Recipiente plateado con asa",
+          "texto": "Parece un acetre con su hisopo, para el agua bendita.",
+          "elementos": [],
+          "fotos": [],
+          "verificar": true
+        },
+        {
+          "x": 43,
+          "y": 19,
+          "nombre": "Estuches",
+          "texto": "Estuches grandes, en el nivel de arriba. Falta anotar qué guardan.",
+          "elementos": [],
+          "fotos": [],
+          "verificar": true
+        },
+        {
+          "x": 79,
+          "y": 30.5,
+          "nombre": "Pieza dorada",
+          "texto": "Parece un candelero pequeño.",
+          "elementos": [],
+          "fotos": [],
+          "verificar": true
+        }
+      ]
+    },
+    {
+      "id": "armario",
+      "titulo": "El armario, de cerca",
+      "modo": "camino",
       "imagen": "assets/img/sacristia/armario.jpg",
-      "intro": "En el armario se guardan otros vasos, también en bolsas de tela.",
+      "intro": "La parte de abajo del armario, con el cáliz del sacerdote fuera de su bolsa.",
       "puntos": [
         {
           "x": 61,
@@ -280,6 +361,51 @@
           "y": 66,
           "nombre": "Bolsa color crema grande",
           "texto": "Todavía no hay foto de lo que guarda.",
+          "elementos": [],
+          "fotos": [],
+          "verificar": true
+        }
+      ]
+    },
+    {
+      "id": "repisa-candelabro",
+      "titulo": "La repisa del candelabro",
+      "modo": "camino",
+      "imagen": "assets/img/sacristia/repisa-candelabro.jpg",
+      "intro": "Otra parte de la sacristía, con el candelabro y dos cajas.",
+      "puntos": [
+        {
+          "x": 53,
+          "y": 36,
+          "nombre": "Candelabro de nueve brazos",
+          "texto": "Se guarda en la repisa, entre las dos cajas.",
+          "elementos": [],
+          "fotos": [],
+          "verificar": false
+        },
+        {
+          "x": 26,
+          "y": 76,
+          "nombre": "Caja café",
+          "texto": "Falta anotar qué guarda.",
+          "elementos": [],
+          "fotos": [],
+          "verificar": true
+        },
+        {
+          "x": 88,
+          "y": 64,
+          "nombre": "Caja café y burdeo",
+          "texto": "Falta anotar qué guarda.",
+          "elementos": [],
+          "fotos": [],
+          "verificar": true
+        },
+        {
+          "x": 57,
+          "y": 84,
+          "nombre": "Vasos de vidrio",
+          "texto": "Dos vasos de vidrio. Falta anotar para qué se usan.",
           "elementos": [],
           "fotos": [],
           "verificar": true

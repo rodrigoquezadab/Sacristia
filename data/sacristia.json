@@ -12,10 +12,9 @@
           "x": 14,
           "y": 62,
           "nombre": "Las dos bolsas azules",
-          "texto": "Están una sobre otra. Cada una guarda una copa plateada; la de abajo se ve dorada por dentro.",
+          "texto": "Están una sobre otra. Cada una guarda un cáliz plateado; el de abajo se ve dorado por dentro.",
           "elementos": [
-            "caliz",
-            "copon"
+            "caliz"
           ],
           "fotos": [
             {
@@ -31,7 +30,7 @@
               "pie": "Bolsa de abajo"
             }
           ],
-          "verificar": true
+          "verificar": false
         },
         {
           "x": 30,
@@ -53,18 +52,17 @@
           "x": 42,
           "y": 62,
           "nombre": "Bolsa azul de cotelé",
-          "texto": "Guarda otra copa plateada, dorada por dentro. La bolsa lleva cosido «3ª Com.».",
+          "texto": "Guarda otro cáliz plateado, dorado por dentro. La bolsa lleva cosido «3ª Com.».",
           "elementos": [
-            "caliz",
-            "copon"
+            "caliz"
           ],
           "fotos": [
             {
               "src": "assets/img/sacristia/copa-1.jpg",
-              "pie": "La copa dentro de la bolsa"
+              "pie": "El cáliz dentro de la bolsa"
             }
           ],
-          "verificar": true
+          "verificar": false
         },
         {
           "x": 66,
@@ -246,19 +244,18 @@
         {
           "x": 61,
           "y": 42,
-          "nombre": "Copa en bolsa color crema",
-          "texto": "Una copa plateada, dorada por dentro. Se guarda acostada, en una bolsa con cordón.",
+          "nombre": "Cáliz en bolsa color crema",
+          "texto": "Un cáliz plateado, dorado por dentro. Se guarda acostado, en una bolsa con cordón.",
           "elementos": [
-            "caliz",
-            "copon"
+            "caliz"
           ],
           "fotos": [
             {
               "src": "assets/img/sacristia/armario-cerrado.jpg",
-              "pie": "La copa ya guardada en su bolsa"
+              "pie": "El cáliz ya guardado en su bolsa"
             }
           ],
-          "verificar": true
+          "verificar": false
         },
         {
           "x": 28,

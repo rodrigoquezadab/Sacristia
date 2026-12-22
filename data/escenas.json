@@ -130,7 +130,7 @@
       "id": "patenas-camino",
       "titulo": "Las patenas con el pan ácimo",
       "modo": "camino",
-      "intro": "En la celebración de la comunidad se prepara el pan ácimo grande sobre patenas, con los purificadores al lado. Arriba, sobre el lavabo, está el copón con su palia y el corporal encima; a la derecha, las dos jarras con agua (una para el cáliz y otra para el lavado de manos), tapadas por el manutergio.",
+      "intro": "En la celebración de la comunidad se prepara el pan ácimo grande sobre patenas, con los purificadores al lado. Arriba, sobre el lavabo, está el cáliz con su palia y el corporal encima; a la derecha, las dos jarras con agua (una para el cáliz y otra para el lavado de manos), tapadas por el manutergio.",
       "imagen": "assets/img/credencia/credencia-20250524-183915.jpg",
       "verificar": true,
       "puntos": [
@@ -160,7 +160,7 @@
           "y": 17.0
         },
         {
-          "elemento": "copon",
+          "elemento": "caliz",
           "x": 34.0,
           "y": 21.0
         },

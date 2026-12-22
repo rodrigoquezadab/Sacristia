@@ -50,9 +50,9 @@
         "cita": "Lc 22,20; 1 Cor 10,16"
       },
       "dondeSeGuarda": {
-        "texto": "en la repisa o en el armario, en bolsas de tela",
+        "texto": "en la repisa y en el armario, cada uno en su bolsa de tela",
         "lugar": "repisa",
-        "verificar": true
+        "verificar": false
       },
       "camino": {
         "texto": "Se preparan dos cálices sobre el corporal: uno ancho y otro de menor diámetro, que es el que usa el sacerdote. Cada uno va con su purificador.",
@@ -119,11 +119,6 @@
         "termino": "πυξίς",
         "translit": "pyxís",
         "explica": "cajita de madera de boj; de ahí viene «píxide»"
-      },
-      "dondeSeGuarda": {
-        "texto": "en la repisa o en el armario, en bolsas de tela",
-        "lugar": "repisa",
-        "verificar": true
       }
     },
     {

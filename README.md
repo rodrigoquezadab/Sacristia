@@ -77,4 +77,4 @@ Para verlo en local: `npx live-server --port=5510`.
 
 ## Estado
 
-🚧 En construcción.
+✅ Curso básico completo.

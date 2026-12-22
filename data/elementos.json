@@ -529,7 +529,7 @@
       "fuente": "IGMR 320; IGMR 321 (el pan debe parecer verdadero alimento y poder partirse); Redemptionis Sacramentum 48. Forma del pan: práctica de las comunidades del Camino",
       "compara": "hostia",
       "camino": {
-        "texto": "Se ponen dos panes, cada uno en su patena. Uno de ellos debe partirse en 28 o 36 pedazos. Cómo se hace el pan se tratará más adelante.",
+        "texto": "Se ponen dos panes, cada uno en su patena. Uno de ellos debe partirse en 28 o 36 pedazos.",
         "verificar": false
       },
       "imagenVerificar": true,

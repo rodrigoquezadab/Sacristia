@@ -59,6 +59,7 @@
   function preparacion(pr) {
     const caja = el('div', 'mt-8'); caja.id = 'paso-a-paso';
     caja.appendChild(el('h3', 'text-lg font-bold text-camino', pr.titulo));
+    if (pr.nota) caja.appendChild(el('p', 'mt-2 text-sm rounded-lg border border-orange-200 bg-orange-50 p-3', pr.nota));
     const ol = el('ol', 'mt-3 space-y-3');
     pr.pasos.forEach((p, k) => {
       const li = el('li', 'bg-white rounded-xl border border-gray-200 p-4 flex gap-3');

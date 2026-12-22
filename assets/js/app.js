@@ -120,13 +120,22 @@ function bloqueFotos(fotos, clase = '') {
   return g;
 }
 
+// De quién es lo guardado: de todas las comunidades, de una, o por confirmar
+function etiquetaDe(de) {
+  if (!de) return null;
+  const [t, c] = de === 'todas' ? ['Compartido por todas las comunidades', 'bg-emerald-100 text-emerald-800']
+    : de === 'pendiente' ? ['Falta saber de qué comunidad es', 'bg-amber-100 text-amber-800']
+    : ['De la ' + de, 'bg-orange-100 text-camino'];
+  return el('span', 'inline-block mt-0.5 mr-1 text-xs px-1.5 rounded ' + c, t);
+}
+
 // Fotos de detalle de un elemento guardado en la sacristía del Camino.
 // Salen de data/sacristia.json; las ya confirmadas van primero.
 function detallesDe(sacristia, id) {
   const r = [];
   ((sacristia && sacristia.lugares) || []).forEach(l => l.puntos.forEach(p => {
     if (!(p.elementosFicha || p.elementos).includes(id)) return;
-    [...(p.fotosFicha || []), ...p.fotos].forEach(f => r.push({ ...f, lugar: l.id, verificar: p.verificar }));
+    [...(p.fotosFicha || []), ...p.fotos].forEach(f => r.push({ ...f, lugar: l.id, verificar: p.verificar, de: p.de }));
   }));
   return r.sort((a, b) => a.verificar - b.verificar);
 }
@@ -135,11 +144,13 @@ function bloqueDetalles(fotos) {
   if (!fotos.length || getModo() === 'general') return null;
   const box = el('div', 'mt-3 rounded-lg border border-orange-200 p-2');
   box.appendChild(el('p', 'text-xs font-bold uppercase tracking-wide text-camino mb-2', 'Guardado en la sacristía del Camino'));
+  if (fotos[0].de) box.appendChild(el('p', 'text-xs text-gray-600 mb-2', fotos[0].de === 'todas' ? 'Compartidos por todas las comunidades.' : 'Cada comunidad tiene los suyos: usen los de su caja.'));
   const g = el('div', 'grid grid-cols-2 gap-2');
   fotos.forEach(f => {
     const a = el('a', 'block min-w-0'); a.href = f.src; a.target = '_blank'; a.rel = 'noopener'; a.title = 'Ver la foto en grande';
     const im = el('img', 'w-full aspect-[4/3] object-cover rounded'); im.src = f.src; im.alt = f.pie; im.loading = 'lazy';
     a.appendChild(im); a.appendChild(el('span', 'block mt-1 text-xs text-gray-600', f.pie));
+    if (f.de && f.de !== 'todas' && f.de !== 'pendiente') a.appendChild(etiquetaDe(f.de));
     if (f.verificar) a.appendChild(el('span', 'inline-block mt-0.5 text-xs bg-amber-100 text-amber-800 px-1.5 rounded', '⚠️ Por confirmar'));
     g.appendChild(a);
   });

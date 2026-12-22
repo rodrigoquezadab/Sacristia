@@ -49,7 +49,7 @@
         "cita": "Lc 22,20; 1 Cor 10,16"
       },
       "dondeSeGuarda": {
-        "texto": "en la repisa y en el armario, cada uno en su bolsa de tela",
+        "texto": "en la repisa y en el armario, cada uno en su bolsa de tela; son compartidos por todas las comunidades",
         "lugar": "repisa",
         "verificar": false
       },
@@ -113,7 +113,7 @@
         "explica": "disco, plato; nombre en la liturgia griega"
       },
       "dondeSeGuarda": {
-        "texto": "en la repisa, cada una en su bolsa de tela",
+        "texto": "en la repisa, cada una en su bolsa de tela; son compartidas por todas las comunidades",
         "lugar": "repisa",
         "verificar": false
       },
@@ -174,9 +174,9 @@
       },
       "pista": "Se extiende en el centro del altar, debajo del cáliz y la patena, para recoger las partículas del Cuerpo de Cristo que pudieran caer.",
       "dondeSeGuarda": {
-        "texto": "en la repisa, en las cajas de los lienzos",
+        "texto": "en la repisa, en la caja de cada comunidad",
         "lugar": "cajas",
-        "verificar": true
+        "verificar": false
       },
       "camino": {
         "texto": "Se usan dos: uno se extiende sobre el mantel de la credencia, debajo de las patenas y los cálices; el otro se pone sobre el altar en la presentación de los dones.",
@@ -208,7 +208,7 @@
         "explica": "lo que sirve para purificar"
       },
       "dondeSeGuarda": {
-        "texto": "en la repisa, en la caja «Purificadores» y en la de la 4ª Comunidad",
+        "texto": "en la repisa, en la caja de cada comunidad",
         "lugar": "cajas",
         "verificar": false
       },
@@ -261,9 +261,9 @@
         "explica": "para secar las manos (manus, mano; tergere, secar)"
       },
       "dondeSeGuarda": {
-        "texto": "en la repisa, en la caja de cuadritos",
+        "texto": "en la repisa, en la caja de cada comunidad",
         "lugar": "cajas",
-        "verificar": true
+        "verificar": false
       },
       "camino": {
         "texto": "Se pone uno, fuera del corporal, junto a la jofaina y las jarras con agua.",
@@ -398,7 +398,12 @@
           "pie": "Jofaina plateada"
         }
       ],
-      "pista": "Recibe el agua que el ministro vierte sobre las manos del sacerdote, después de presentar las ofrendas."
+      "pista": "Recibe el agua que el ministro vierte sobre las manos del sacerdote, después de presentar las ofrendas.",
+      "dondeSeGuarda": {
+        "texto": "falta registrar el lugar",
+        "lugar": "pendientes",
+        "verificar": true
+      }
     },
     {
       "id": "jarras-agua",
@@ -428,7 +433,12 @@
           "src": "assets/img/elementos/jarras-agua.jpg",
           "pie": "Las dos jarras, tapadas por el manutergio"
         }
-      ]
+      ],
+      "dondeSeGuarda": {
+        "texto": "en sus cajas; falta la foto y el lugar",
+        "lugar": "pendientes",
+        "verificar": true
+      }
     },
     {
       "id": "hostia",

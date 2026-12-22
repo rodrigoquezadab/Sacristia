@@ -61,6 +61,7 @@
     ficha.innerHTML = '';
     ficha.appendChild(el('p', 'text-xs text-gray-500', `Número ${k + 1}`));
     ficha.appendChild(el('h3', 'text-lg font-bold text-camino pr-8', p.nombre));
+    if (p.de) ficha.appendChild(etiquetaDe(p.de));
     if (p.verificar) ficha.appendChild(porConfirmar());
     ficha.appendChild(el('p', 'mt-1 text-sm', p.texto));
     p.fotos.forEach(f => {
@@ -111,13 +112,45 @@
     return sec;
   }
 
+  // Qué es de cada comunidad y qué es compartido
+  function aviso(r) {
+    const box = el('section', 'bg-white rounded-xl border-2 border-camino p-4 max-w-3xl'); box.id = 'de-quien-es';
+    box.appendChild(el('h2', 'text-lg font-bold text-camino', '¿De quién es cada cosa?'));
+    [['Propio de cada comunidad', r.propio], ['Compartido', r.compartido]].forEach(([t, x]) => {
+      const p = el('p', 'mt-2 text-sm'); p.appendChild(el('strong', '', t + ': ')); p.appendChild(document.createTextNode(x)); box.appendChild(p);
+    });
+    box.appendChild(el('p', 'mt-3 text-sm rounded-lg border border-amber-300 bg-amber-50 p-2', '💡 ' + r.consejo));
+    box.appendChild(el('p', 'mt-2 text-xs text-gray-500', 'Fuente: ' + r.fuente));
+    return box;
+  }
+
+  // Lo que todavía no tiene foto ni lugar anotado
+  function porDocumentar() {
+    const sec = el('section', 'scroll-mt-4'); sec.id = 'pendientes';
+    sec.appendChild(el('h2', 'text-xl font-bold text-camino', 'Falta por documentar'));
+    const g = el('div', 'mt-3 grid gap-4 sm:grid-cols-2');
+    pendientes.forEach(p => {
+      const c = el('article', 'bg-white rounded-xl border border-dashed border-gray-400 p-4');
+      c.appendChild(el('h3', 'font-bold', '📷 ' + p.nombre));
+      c.appendChild(el('p', 'mt-1 text-sm', p.texto));
+      const e = elementos[p.elemento];
+      if (e) { const a = el('a', 'inline-block mt-2 text-sm text-liturgia underline', 'Ver la ficha: ' + corto(e)); a.href = 'elementos.html#' + e.id; c.appendChild(a); }
+      g.appendChild(c);
+    });
+    sec.appendChild(g);
+    return sec;
+  }
+
   function render() {
     const cont = document.getElementById('escenas'); cont.innerHTML = ''; cerrarHoja();
     const ver = lugares.filter(s => !(s.modo === 'camino' && getModo() === 'general'));
     if (!ver.length) cont.appendChild(el('p', 'bg-white border border-gray-200 rounded-xl p-4 text-gray-600', 'Las fotos que tenemos son de la sacristía del Camino Neocatecumenal. Elige «Ambos» o «Camino» arriba para verlas. La sacristía para la Misa universal está por agregar.'));
+    else cont.appendChild(aviso(regla));
     ver.forEach(s => cont.appendChild(lugar(s)));
+    if (ver.length && pendientes.length) cont.appendChild(porDocumentar());
   }
 
+  let regla = null, pendientes = [];
   const hoja = document.getElementById('hoja'), hojaContenido = document.getElementById('hoja-contenido');
   function abrirHoja() { hoja.classList.remove('translate-y-full'); hoja.setAttribute('aria-hidden', 'false'); }
   function cerrarHoja() { hoja.classList.add('translate-y-full'); hoja.setAttribute('aria-hidden', 'true'); }
@@ -126,7 +159,7 @@
   document.addEventListener('modo-cambiado', render);
 
   Promise.all(['sacristia', 'elementos'].map(n => fetch(`data/${n}.json?v=` + Date.now()).then(r => r.json()))).then(([s, d]) => {
-    lugares = s.lugares; d.elementos.forEach(e => elementos[e.id] = e); render();
+    lugares = s.lugares; regla = s.regla; pendientes = s.pendientes || []; d.elementos.forEach(e => elementos[e.id] = e); render();
     const destino = location.hash && document.getElementById(location.hash.slice(1));
     if (destino) destino.scrollIntoView();
   }).catch(err => { document.getElementById('escenas').innerHTML = '<p class="text-red-700">No se pudieron cargar las fotos.</p>'; console.error(err); });

@@ -66,6 +66,7 @@
       li.appendChild(el('span', 'shrink-0 w-8 h-8 rounded-full bg-camino text-white font-bold flex items-center justify-center', String(k + 1)));
       const c = el('div', 'min-w-0');
       c.appendChild(el('h4', 'font-bold', p.titulo));
+      if (p.fundamental) { li.classList.replace('border-gray-200', 'border-camino'); li.classList.add('border-2'); c.appendChild(el('span', 'inline-block text-xs font-bold uppercase tracking-wide bg-camino text-white px-2 py-0.5 rounded-full', 'Paso fundamental')); }
       c.appendChild(el('p', 'text-sm mt-0.5', p.texto));
       if (p.aviso) c.appendChild(el('p', 'mt-2 text-sm rounded-lg border border-amber-300 bg-amber-50 p-2', '💡 ' + p.aviso));
       if (p.imagen) { const im = el('img', 'mt-2 w-40 rounded-lg'); im.src = p.imagen; im.alt = p.pie; im.loading = 'lazy'; c.appendChild(im); c.appendChild(el('p', 'text-xs text-gray-500 mt-1', p.pie)); }
@@ -90,7 +91,9 @@
     cor.appendChild(el('p', 'text-xs font-bold text-camino mb-2', 'Corporal extendido'));
     const sobre = el('div', 'grid grid-cols-2 gap-2');
     pr.sobreCorporal.forEach(x => sobre.appendChild(el('span', 'text-xs text-center rounded-lg bg-orange-100 border border-orange-300 p-3 flex items-center justify-center', x)));
+    if (pr.enPatena) sobre.appendChild(el('span', 'col-span-2 text-xs text-center rounded-lg bg-orange-50 border border-orange-300 p-2', pr.enPatena));
     cor.appendChild(sobre); mesa.appendChild(fuera); mesa.appendChild(cor); if (pr.paraElAltar) mesa.appendChild(el('p', 'mt-3 text-xs text-center font-semibold rounded-lg bg-white border-2 border-camino text-camino p-3', pr.paraElAltar + ' → se lleva al altar en la presentación de los dones')); esq.appendChild(mesa);
+    if (pr.juntoMesa) esq.appendChild(el('p', 'mt-2 text-xs text-center font-semibold rounded-lg bg-rose-50 border-2 border-rose-800 text-rose-900 p-3', '🍷 ' + pr.juntoMesa));
     esq.appendChild(el('p', 'mt-1 text-xs text-gray-500', 'El esquema muestra qué va dentro y qué va fuera del corporal, no el lugar exacto de cada cosa.'));
     dos.appendChild(esq);
 

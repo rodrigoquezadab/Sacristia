@@ -205,15 +205,20 @@
             "fuente": "Práctica de nuestra comunidad"
           },
           {
-            "titulo": "Las dos patenas con el pan",
-            "texto": "Sobre el corporal se ponen dos patenas, cada una con su pan. Uno de los panes debe partirse en 28 o 36 pedazos.",
+            "titulo": "Las dos patenas con el pan y las hostias",
+            "texto": "Sobre el corporal se ponen dos patenas, cada una con su pan. Uno de los panes debe partirse en 28 o 36 pedazos. En la patena, junto al pan, dejen hostias suficientes para quienes no pueden comer el pan, por ejemplo por problemas dentales.",
             "elementos": [
               "patena",
-              "pan-camino"
+              "pan-camino",
+              "hostia"
             ],
             "fuente": "Práctica de nuestra comunidad",
             "aviso": "Si el pan está caliente, pongan una toalla de papel entre el pan y la patena. Así el pan no se humedece ni se pega.",
             "fotos": [
+              {
+                "src": "assets/img/elementos/hostia.jpg",
+                "pie": "Hostias, para quienes no pueden comer el pan"
+              },
               {
                 "src": "assets/img/sacristia/patena-1.jpg",
                 "pie": "Patena en su bolsa azul"
@@ -264,6 +269,16 @@
               "corporal"
             ],
             "fuente": "IGMR 139 (el corporal se pone sobre el altar al preparar los dones); práctica de nuestra comunidad"
+          },
+          {
+            "titulo": "El vino, ya descorchado",
+            "fundamental": true,
+            "texto": "Dejen el vino junto a la mesa de la credencia; generalmente se usan dos botellas. Descórchenlas antes de que empiece la liturgia, para poder verter el vino en los cálices en el momento adecuado.",
+            "aviso": "Tengan el descorchador a mano y úsenlo antes de la liturgia, no durante la celebración.",
+            "elementos": [
+              "vino"
+            ],
+            "fuente": "Práctica de nuestra comunidad"
           }
         ],
         "sobreCorporal": [
@@ -283,15 +298,20 @@
           "2 corporales: uno extendido en la credencia y otro doblado, para llevar al altar",
           "2 patenas",
           "2 panes",
+          "Hostias suficientes para quienes no pueden comer el pan",
           "2 cálices: el del sacerdote y el ancho de los ministros de comunión",
           "2 purificadores",
           "2 jarras con agua",
           "1 jofaina",
           "1 manutergio",
+          "2 botellas de vino, descorchadas antes de la liturgia",
+          "1 descorchador",
           "Toallas de papel, por si el pan está caliente"
         ],
         "nota": "Los corporales, purificadores y manutergios son de cada comunidad: usen los de la suya. Los cálices y las patenas son compartidos por todas.",
-        "paraElAltar": "Corporal para el altar, doblado"
+        "paraElAltar": "Corporal para el altar, doblado",
+        "enPatena": "En la patena, junto al pan: hostias para quienes no pueden comer el pan",
+        "juntoMesa": "Junto a la mesa: dos botellas de vino, ya descorchadas"
       }
     }
   ],
@@ -316,7 +336,13 @@
         "titulo": "El pan",
         "general": "hostia",
         "camino": "pan-camino",
-        "texto": "En la Misa, hostias. En el Camino, dos panes ácimos grandes."
+        "texto": "En la Misa, hostias. En el Camino, dos panes ácimos grandes, y algunas hostias para quienes no pueden comer el pan."
+      },
+      {
+        "titulo": "El vino",
+        "general": "vino",
+        "camino": "vino",
+        "texto": "En la Misa va en una vinajera. En el Camino, generalmente en dos botellas, ya descorchadas, junto a la mesa."
       },
       {
         "titulo": "La patena",

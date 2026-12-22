@@ -47,7 +47,7 @@
               "pie": "Las botellas, detrás de las bolsas"
             }
           ],
-          "verificar": true
+          "verificar": false
         },
         {
           "x": 42,

@@ -99,7 +99,7 @@
       "paraQue": "Sostiene el pan (la hostia grande del sacerdote o el pan que se parte) que se consagra.",
       "fuente": "IGMR 118; IGMR 331",
       "camino": {
-        "texto": "Se ponen dos patenas grandes, cada una con su pan, sobre el corporal. Si el pan está caliente, se pone una toalla de papel entre el pan y la patena para que no se humedezca ni se pegue.",
+        "texto": "Se ponen dos patenas grandes, cada una con su pan, sobre el corporal. Si el pan está caliente, se pone una toalla de papel entre el pan y la patena para que no se humedezca ni se pegue. Junto al pan se dejan hostias para quienes no pueden comerlo.",
         "verificar": false
       },
       "imagenVerificar": true,
@@ -467,7 +467,11 @@
           "src": "assets/img/elementos/hostia.jpg",
           "pie": "Hostias dentro del copón"
         }
-      ]
+      ],
+      "camino": {
+        "texto": "Se dejan hostias suficientes en la patena, junto al pan, para quienes no pueden comer el pan, por ejemplo por problemas dentales.",
+        "verificar": false
+      }
     },
     {
       "id": "pan-camino",
@@ -555,7 +559,11 @@
           "src": "assets/img/elementos/vino-camino.jpg",
           "pie": "Las botellas, guardadas en la sacristía"
         }
-      ]
+      ],
+      "camino": {
+        "texto": "Generalmente se usan dos botellas, que se dejan junto a la mesa de la credencia. Se descorchan antes de la liturgia, para poder verter el vino en los cálices en el momento adecuado. Hay que tener un descorchador a mano.",
+        "verificar": false
+      }
     },
     {
       "id": "credencia",

@@ -67,14 +67,14 @@
   const JUNTOS = {
     'caliz': ['purificador', 'corporal', 'palia', 'patena', 'velo-caliz'],
     'caliz-preparado': ['purificador', 'corporal', 'palia', 'patena', 'velo-caliz'],
-    'corporal': ['palia', 'velo-caliz', 'patena', 'manutergio', 'jarras-agua'],
+    'corporal': ['palia', 'velo-caliz', 'patena', 'manutergio', 'jarras-agua', 'purificador'],
     'patena': ['pan-camino', 'hostia', 'purificador'],
     'manutergio': ['lavabo', 'jarras-agua'],
     'mantel-credencia': ['corporal', 'purificador', 'patena'],
     'vino': ['vinajeras'],
     'platillo-tapas': ['vinajeras', 'mantel-credencia'],
     'copon': ['corporal', 'palia', 'hostia'],
-    'palia': ['hostia']
+    'palia': ['hostia', 'patena', 'purificador']
   };
   const juntos = (a, b) => (JUNTOS[a.id] || []).includes(b.id) || (JUNTOS[b.id] || []).includes(a.id);
   // La foto de la credencia muestra todos los objetos a la vez: no sirve para preguntar por uno solo

@@ -56,21 +56,22 @@
   let escenas = [], elementos = {}, comparacion = null, sacristia = null, masFotos = [];
 
   // Pasos para llegar a la foto final, esquema de la mesa y lista de lo necesario
-  function preparacion(pr) {
-    const caja = el('div', 'mt-8'); caja.id = 'paso-a-paso';
-    caja.appendChild(el('h3', 'text-lg font-bold text-camino', pr.titulo));
+  function preparacion(pr, modo) {
+    const cam = modo === 'camino', txt = cam ? 'text-camino' : 'text-liturgia', fondo = cam ? 'bg-camino' : 'bg-liturgia';
+    const caja = el('div', 'mt-8 scroll-mt-4'); caja.id = cam ? 'paso-a-paso' : 'preparar-caliz';
+    caja.appendChild(el('h3', 'text-lg font-bold ' + txt, pr.titulo));
     if (pr.nota) caja.appendChild(el('p', 'mt-2 text-sm rounded-lg border border-orange-200 bg-orange-50 p-3', pr.nota));
     const ol = el('ol', 'mt-3 space-y-3');
     pr.pasos.forEach((p, k) => {
       const li = el('li', 'bg-white rounded-xl border border-gray-200 p-4 flex gap-3');
-      li.appendChild(el('span', 'shrink-0 w-8 h-8 rounded-full bg-camino text-white font-bold flex items-center justify-center', String(k + 1)));
+      li.appendChild(el('span', 'shrink-0 w-8 h-8 rounded-full text-white font-bold flex items-center justify-center ' + fondo, String(k + 1)));
       const c = el('div', 'min-w-0');
       c.appendChild(el('h4', 'font-bold', p.titulo));
       if (p.fundamental) { li.classList.replace('border-gray-200', 'border-camino'); li.classList.add('border-2'); c.appendChild(el('span', 'inline-block text-xs font-bold uppercase tracking-wide bg-camino text-white px-2 py-0.5 rounded-full', 'Paso fundamental')); }
       c.appendChild(el('p', 'text-sm mt-0.5', p.texto));
       if (p.aviso) c.appendChild(el('p', 'mt-2 text-sm rounded-lg border border-amber-300 bg-amber-50 p-2', '💡 ' + p.aviso));
       if (p.imagen) { const im = el('img', 'mt-2 w-40 rounded-lg'); im.src = p.imagen; im.alt = p.pie; im.loading = 'lazy'; c.appendChild(im); c.appendChild(el('p', 'text-xs text-gray-500 mt-1', p.pie)); }
-      const fp = p.elementos.map(id => elementos[id]).filter(Boolean).map(e => (e.fotos || []).find(f => f.modo === 'camino')).filter(f => f && !p.imagen).concat(p.fotos || []);
+      const fp = p.elementos.map(id => elementos[id]).filter(Boolean).map(e => (e.fotos || []).find(f => f.modo === modo)).filter(f => f && !p.imagen).concat(p.fotos || []);
       if (fp.length) { const g = el('div', 'mt-2 flex flex-wrap gap-2'); fp.forEach(f => { const fg = el('figure', 'w-24'), im = el('img', 'w-24 h-24 object-cover rounded-lg'); im.src = f.src; im.alt = f.pie; im.loading = 'lazy'; fg.appendChild(im); if ((p.fotos || []).includes(f)) fg.appendChild(el('figcaption', 'mt-1 text-xs text-gray-600', f.pie)); g.appendChild(fg); }); c.appendChild(g); }
       const pie = el('p', 'mt-2 text-xs text-gray-500');
       p.elementos.filter(id => elementos[id]).forEach(id => { const a = el('a', 'text-liturgia underline mr-3', elementos[id].nombre.split(' (')[0]); a.href = 'elementos.html#' + id; pie.appendChild(a); });
@@ -82,6 +83,12 @@
 
     const dos = el('div', 'mt-6 grid gap-5 md:grid-cols-2 items-start');
     const esq = el('div');
+    if (pr.capas) {
+      esq.appendChild(el('h4', 'font-bold ' + txt, 'Así queda, de arriba hacia abajo'));
+      const pila = el('div', 'mt-2 rounded-xl border-2 border-gray-300 bg-gray-100 p-3 space-y-1.5');
+      pr.capas.forEach((x, k) => pila.appendChild(el('p', 'text-sm text-center font-semibold rounded-lg border p-2.5 ' + (k === pr.capas.length - 1 ? 'bg-amber-100 border-amber-400' : 'bg-white border-gray-300'), x)));
+      esq.appendChild(pila);
+    } else {
     esq.appendChild(el('h4', 'font-bold text-camino', 'Qué va sobre el corporal y qué va fuera'));
     const mesa = el('div', 'mt-2 rounded-xl border-2 border-gray-300 bg-gray-100 p-3');
     mesa.appendChild(el('p', 'text-xs text-gray-600 mb-2', 'Mesa con mantel'));
@@ -95,10 +102,11 @@
     cor.appendChild(sobre); mesa.appendChild(fuera); mesa.appendChild(cor); if (pr.paraElAltar) mesa.appendChild(el('p', 'mt-3 text-xs text-center font-semibold rounded-lg bg-white border-2 border-camino text-camino p-3', pr.paraElAltar + ' → se lleva al altar en la presentación de los dones')); esq.appendChild(mesa);
     if (pr.juntoMesa) esq.appendChild(el('p', 'mt-2 text-xs text-center font-semibold rounded-lg bg-rose-50 border-2 border-rose-800 text-rose-900 p-3', '🍷 ' + pr.juntoMesa));
     esq.appendChild(el('p', 'mt-1 text-xs text-gray-500', 'El esquema muestra qué va dentro y qué va fuera del corporal, no el lugar exacto de cada cosa.'));
+    }
     dos.appendChild(esq);
 
     const lis = el('div');
-    lis.appendChild(el('h4', 'font-bold text-camino', 'Antes de empezar, revisen que esté todo'));
+    lis.appendChild(el('h4', 'font-bold ' + txt, pr.tituloLista || 'Antes de empezar, revisen que esté todo'));
     const ul = el('ul', 'mt-2 bg-white rounded-xl border border-gray-200 p-4 space-y-2 text-sm');
     pr.lista.forEach(x => {
       const li = el('li'), lab = el('label', 'flex gap-2 items-start cursor-pointer'), ch = el('input', 'mt-0.5 w-4 h-4 shrink-0'); ch.type = 'checkbox';
@@ -182,7 +190,7 @@
 
     grid.appendChild(marco); grid.appendChild(panel);
     sec.appendChild(grid);
-    if (s.preparacion) sec.appendChild(preparacion(s.preparacion));
+    if (s.preparacion) sec.appendChild(preparacion(s.preparacion, s.modo));
     return sec;
   }
 
@@ -212,7 +220,7 @@
     c.pares.forEach(p => {
       const card = el('article', 'bg-white rounded-xl border border-gray-200 overflow-hidden');
       card.appendChild(el('h3', 'px-3 pt-3 pb-2 font-bold text-liturgia', p.titulo));
-      card.appendChild(bloqueFotos(['general', 'camino'].map(m => elementos[p[m]].fotos.find(f => f.modo === m))));
+      card.appendChild(bloqueFotos(['general', 'camino'].map(m => elementos[p[m]].fotos.find(f => f.modo === m)).filter(Boolean)));
       card.appendChild(el('p', 'px-3 pb-3 pt-1 text-sm', p.texto));
       g.appendChild(card);
     });

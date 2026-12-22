@@ -20,14 +20,29 @@
           "y": 49.2
         },
         {
+          "elemento": "corporal",
+          "x": 44.5,
+          "y": 27.5
+        },
+        {
+          "elemento": "palia",
+          "x": 66.5,
+          "y": 29
+        },
+        {
+          "elemento": "patena",
+          "x": 55.3,
+          "y": 31.5
+        },
+        {
           "elemento": "caliz",
           "x": 55.6,
-          "y": 58.3
+          "y": 61
         },
         {
           "elemento": "purificador",
           "x": 55.3,
-          "y": 28.3
+          "y": 45
         },
         {
           "elemento": "copon",
@@ -42,6 +57,106 @@
       ]
     },
     {
+      "id": "caliz-preparado",
+      "titulo": "El cáliz preparado, capa por capa",
+      "modo": "general",
+      "imagen": "assets/img/credencia/credencia-20260320-173116.jpg",
+      "intro": "De lado se distingue cada capa: el cáliz, el purificador, la patena, la palia y, encima de todo, el corporal doblado.",
+      "puntos": [
+        {
+          "elemento": "corporal",
+          "x": 47,
+          "y": 12
+        },
+        {
+          "elemento": "palia",
+          "x": 64,
+          "y": 20
+        },
+        {
+          "elemento": "patena",
+          "x": 39,
+          "y": 22.5
+        },
+        {
+          "elemento": "purificador",
+          "x": 57,
+          "y": 40
+        },
+        {
+          "elemento": "caliz",
+          "x": 42,
+          "y": 61
+        }
+      ],
+      "preparacion": {
+        "titulo": "Cómo se prepara el cáliz, de abajo hacia arriba",
+        "pasos": [
+          {
+            "titulo": "El cáliz",
+            "texto": "Se pone limpio y vacío. El vino y el agua van aparte, en las vinajeras.",
+            "elementos": [
+              "caliz"
+            ],
+            "fuente": "IGMR 118; orden según la práctica de nuestra parroquia"
+          },
+          {
+            "titulo": "El purificador",
+            "texto": "Doblado a lo largo, se pone sobre la copa y cuelga a los dos lados.",
+            "elementos": [
+              "purificador"
+            ],
+            "fuente": "IGMR 118; orden según la práctica de nuestra parroquia"
+          },
+          {
+            "titulo": "La patena con la hostia grande",
+            "texto": "Se apoya sobre el purificador, encima de la copa.",
+            "elementos": [
+              "patena"
+            ],
+            "fuente": "IGMR 118; orden según la práctica de nuestra parroquia"
+          },
+          {
+            "titulo": "La palia",
+            "texto": "Cubre la patena. Como es rígida, protege lo que hay debajo y sostiene el corporal para que no se hunda. La IGMR la pide «según las circunstancias».",
+            "elementos": [
+              "palia"
+            ],
+            "fuente": "IGMR 118; orden según la práctica de nuestra parroquia"
+          },
+          {
+            "titulo": "El corporal, doblado",
+            "texto": "Va encima de todo. Al llegar al altar es lo primero que se extiende.",
+            "elementos": [
+              "corporal"
+            ],
+            "fuente": "IGMR 118; 139; orden según la práctica de nuestra parroquia",
+            "aviso": "Es loable cubrir el cáliz con un velo, del color del día o blanco (IGMR 118)."
+          }
+        ],
+        "capas": [
+          "Corporal doblado",
+          "Palia",
+          "Patena con la hostia grande",
+          "Purificador",
+          "Cáliz"
+        ],
+        "tituloLista": "Revisen que esté todo en la credencia",
+        "lista": [
+          "Mantel de la credencia",
+          "1 cáliz",
+          "1 purificador",
+          "1 patena con la hostia grande",
+          "1 palia",
+          "1 corporal",
+          "Copón con las hostias necesarias",
+          "Vinajeras con el vino y el agua",
+          "Platillo para las tapas de las vinajeras",
+          "Jarra con agua, jofaina y manutergio"
+        ]
+      }
+    },
+    {
       "id": "credencia-arriba",
       "titulo": "La credencia vista desde arriba",
       "modo": "general",
@@ -53,6 +168,11 @@
           "elemento": "corporal",
           "x": 48.8,
           "y": 27.5
+        },
+        {
+          "elemento": "palia",
+          "x": 39.5,
+          "y": 37
         },
         {
           "elemento": "caliz-preparado",
@@ -110,6 +230,16 @@
           "y": 71.7
         },
         {
+          "elemento": "corporal",
+          "x": 36.5,
+          "y": 63
+        },
+        {
+          "elemento": "palia",
+          "x": 46.5,
+          "y": 64.5
+        },
+        {
           "elemento": "caliz",
           "x": 40.6,
           "y": 75.0
@@ -130,7 +260,7 @@
       "id": "patenas-camino",
       "titulo": "Las patenas con el pan ácimo",
       "modo": "camino",
-      "intro": "En la celebración de la comunidad se prepara el pan ácimo grande sobre patenas, con los purificadores al lado. Arriba, sobre la jofaina, está el cáliz con su palia y el corporal encima; a la derecha, las dos jarras con agua (una para el cáliz y otra para el lavado de manos), tapadas por el manutergio.",
+      "intro": "En la celebración de la comunidad se prepara el pan ácimo grande sobre patenas, con los purificadores al lado. Arriba, detrás de la jofaina, está el cáliz ancho. En esta foto tiene el corporal encima, pero es mejor dejarlo doblado sobre la mesa, para que no se hunda en el cáliz; a la derecha, las dos jarras con agua (una para el cáliz y otra para el lavado de manos), tapadas por el manutergio.",
       "imagen": "assets/img/credencia/credencia-20250524-183915.jpg",
       "verificar": true,
       "puntos": [
@@ -206,7 +336,7 @@
           },
           {
             "titulo": "Las dos patenas con el pan y las hostias",
-            "texto": "Sobre el corporal se ponen dos patenas, cada una con su pan. Uno de los panes debe partirse en 28 o 36 pedazos. En la patena, junto al pan, dejen hostias suficientes para quienes no pueden comer el pan, por ejemplo por problemas dentales.",
+            "texto": "Sobre el corporal se ponen dos patenas, cada una con su pan. Uno de los panes debe partirse en 28 o 36 pedazos. En una sola de las patenas, junto al pan, dejen hostias suficientes para quienes no pueden comer el pan, por ejemplo por problemas dentales.",
             "elementos": [
               "patena",
               "pan-camino",
@@ -268,7 +398,8 @@
             "elementos": [
               "corporal"
             ],
-            "fuente": "IGMR 139 (el corporal se pone sobre el altar al preparar los dones); práctica de nuestra comunidad"
+            "fuente": "IGMR 139 (el corporal se pone sobre el altar al preparar los dones); práctica de nuestra comunidad",
+            "aviso": "No lo dejen sobre el cáliz ancho: es grande y no hay una palia de ese tamaño que lo sostenga, así que el corporal se hunde."
           },
           {
             "titulo": "El vino, ya descorchado",
@@ -298,7 +429,7 @@
           "2 corporales: uno extendido en la credencia y otro doblado, para llevar al altar",
           "2 patenas",
           "2 panes",
-          "Hostias suficientes para quienes no pueden comer el pan",
+          "Hostias suficientes, en una sola patena, para quienes no pueden comer el pan",
           "2 cálices: el del sacerdote y el ancho de los ministros de comunión",
           "2 purificadores",
           "2 jarras con agua",
@@ -309,8 +440,8 @@
           "Toallas de papel, por si el pan está caliente"
         ],
         "nota": "Los corporales, purificadores y manutergios son de cada comunidad: usen los de la suya. Los cálices y las patenas son compartidos por todas.",
-        "paraElAltar": "Corporal para el altar, doblado",
-        "enPatena": "En la patena, junto al pan: hostias para quienes no pueden comer el pan",
+        "paraElAltar": "Corporal para el altar, doblado sobre la mesa (no sobre el cáliz)",
+        "enPatena": "En una sola patena, junto al pan: hostias para quienes no pueden comer el pan",
         "juntoMesa": "Junto a la mesa: dos botellas de vino, ya descorchadas"
       }
     }
@@ -363,10 +494,16 @@
         "texto": "En la Misa cuelga del cáliz. En el Camino, uno por cada cáliz."
       },
       {
+        "titulo": "La palia",
+        "general": "palia",
+        "camino": "palia",
+        "texto": "En la Misa cubre la patena y el cáliz, y sostiene el corporal. En el Camino no hay una palia del tamaño del cáliz ancho; por eso el corporal se deja sobre la mesa."
+      },
+      {
         "titulo": "El corporal",
         "general": "corporal",
         "camino": "corporal",
-        "texto": "En el Camino se usan dos: uno en la credencia y otro para el altar."
+        "texto": "En la Misa va doblado sobre la palia, encima del cáliz. En el Camino se usan dos: uno extendido en la credencia y otro doblado sobre la mesa, para el altar."
       },
       {
         "titulo": "El agua",
@@ -404,11 +541,6 @@
       "modo": "camino",
       "src": "assets/img/credencia/credencia-20250524-183920.jpg",
       "pie": "Un purificador doblado, de cerca"
-    },
-    {
-      "modo": "general",
-      "src": "assets/img/credencia/credencia-20260320-173116.jpg",
-      "pie": "El cáliz preparado, de lado"
     },
     {
       "modo": "general",

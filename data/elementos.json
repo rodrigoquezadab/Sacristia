@@ -61,12 +61,12 @@
         {
           "modo": "general",
           "src": "assets/img/elementos/caliz.jpg",
-          "pie": "Cáliz dorado, con el purificador, la patena y los lienzos encima"
+          "pie": "Cáliz dorado, con el purificador, la patena, la palia y el corporal encima"
         },
         {
           "modo": "camino",
           "src": "assets/img/elementos/caliz-camino.jpg",
-          "pie": "Cáliz ancho, el que usan los ministros de comunión, con los lienzos encima"
+          "pie": "Cáliz ancho, el que usan los ministros de comunión"
         }
       ]
     },
@@ -74,7 +74,7 @@
       "id": "caliz-preparado",
       "nombre": "Cáliz preparado",
       "categoria": "vasos",
-      "que": "El cáliz listo en la credencia, con todo lo necesario encima. De abajo hacia arriba: el cáliz, la patena con la hostia grande, la palia y, sobre todo, el corporal doblado.",
+      "que": "El cáliz listo en la credencia, con todo lo necesario encima. De abajo hacia arriba: el cáliz, el purificador, la patena con la hostia grande, la palia y, sobre todo, el corporal doblado.",
       "paraQue": "Así se lleva todo junto al altar en la preparación de los dones: primero se extiende el corporal, luego se dejan la patena y el cáliz.",
       "fuente": "IGMR 118 (en la credencia: cáliz, corporal, purificador, palia y patena); IGMR 139",
       "imagenVerificar": true,
@@ -99,7 +99,7 @@
       "paraQue": "Sostiene el pan (la hostia grande del sacerdote o el pan que se parte) que se consagra.",
       "fuente": "IGMR 118; IGMR 331",
       "camino": {
-        "texto": "Se ponen dos patenas grandes, cada una con su pan, sobre el corporal. Si el pan está caliente, se pone una toalla de papel entre el pan y la patena para que no se humedezca ni se pegue. Junto al pan se dejan hostias para quienes no pueden comerlo.",
+        "texto": "Se ponen dos patenas grandes, cada una con su pan, sobre el corporal. Si el pan está caliente, se pone una toalla de papel entre el pan y la patena para que no se humedezca ni se pegue. En una sola de ellas, junto al pan, se dejan hostias para quienes no pueden comerlo.",
         "verificar": false
       },
       "imagenVerificar": true,
@@ -121,7 +121,7 @@
         {
           "modo": "general",
           "src": "assets/img/elementos/patena-misa.jpg",
-          "pie": "Patena dorada sobre el cáliz, debajo de los lienzos",
+          "pie": "Patena dorada sobre el cáliz, debajo de la palia y el corporal",
           "quiz": false
         },
         {
@@ -179,19 +179,19 @@
         "verificar": false
       },
       "camino": {
-        "texto": "Se usan dos: uno se extiende sobre el mantel de la credencia, debajo de las patenas y los cálices; el otro se deja doblado sobre la mesa, para llevarlo al altar en la presentación de los dones.",
+        "texto": "Se usan dos: uno se extiende sobre el mantel de la credencia, debajo de las patenas y los cálices; el otro se deja doblado sobre la mesa, para llevarlo al altar en la presentación de los dones. No se deja sobre el cáliz ancho, porque se hundiría.",
         "verificar": false
       },
       "fotos": [
         {
           "modo": "general",
           "src": "assets/img/elementos/corporal-misa.jpg",
-          "pie": "Doblado sobre el cáliz, con una cruz bordada"
+          "pie": "Doblado sobre la palia, encima del cáliz"
         },
         {
           "modo": "camino",
           "src": "assets/img/elementos/corporal-camino.jpg",
-          "pie": "Doblado sobre el cáliz ancho"
+          "pie": "Corporal doblado; es mejor dejarlo sobre la mesa que sobre el cáliz"
         }
       ]
     },
@@ -233,8 +233,8 @@
       "id": "palia",
       "nombre": "Palia",
       "categoria": "lienzos",
-      "que": "Cartón cuadrado forrado con tela blanca.",
-      "paraQue": "Cubre el cáliz para que no caiga nada dentro. Su uso es opcional.",
+      "que": "Cartón cuadrado y rígido, forrado con tela blanca.",
+      "paraQue": "Cubre el cáliz para que no caiga nada dentro. Al preparar la credencia va sobre la patena y sostiene el corporal doblado. Su uso es opcional.",
       "fuente": "IGMR 118; IGMR 142",
       "imagenVerificar": true,
       "latin": {
@@ -247,7 +247,12 @@
           "src": "assets/img/elementos/palia.jpg",
           "pie": "Palia con encaje y bordado"
         }
-      ]
+      ],
+      "pista": "Es rígida y cubre el cáliz para que no caiga nada dentro.",
+      "camino": {
+        "texto": "El cáliz de los ministros de comunión es grande y no hay una palia de ese tamaño. Por eso el corporal no se deja encima del cáliz, donde se hundiría, sino doblado sobre la mesa.",
+        "verificar": false
+      }
     },
     {
       "id": "manutergio",
@@ -469,7 +474,7 @@
         }
       ],
       "camino": {
-        "texto": "Se dejan hostias suficientes en la patena, junto al pan, para quienes no pueden comer el pan, por ejemplo por problemas dentales.",
+        "texto": "Se dejan hostias suficientes en una sola de las patenas, junto al pan, para quienes no pueden comer el pan, por ejemplo por problemas dentales.",
         "verificar": false
       }
     },

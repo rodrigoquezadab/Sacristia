@@ -33,7 +33,10 @@
 
 <main class="flex-1 max-w-5xl mx-auto px-4 py-8 w-full">
   <a href="preparado.html" class="block relative rounded-2xl overflow-hidden shadow-md mb-8 group">
-    <img src="assets/img/credencia/credencia-20260320-173108.jpg" alt="La credencia preparada para la Misa" class="w-full max-h-[420px] object-cover group-hover:scale-[1.02] transition">
+    <span id="portada" class="grid grid-cols-2 gap-1">
+      <span data-foto="general" class="relative block"><img src="assets/img/credencia/credencia-20260320-173108.jpg" alt="La credencia preparada para la Misa universal" class="w-full h-72 md:h-[420px] object-cover"><span class="absolute top-2 left-2 text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-100 text-liturgia">Misa universal</span></span>
+      <span data-foto="camino" class="relative block"><img src="assets/img/credencia/credencia-20250524-183915.jpg" alt="La mesa preparada en el Camino Neocatecumenal" class="w-full h-72 md:h-[420px] object-cover"><span class="absolute top-2 left-2 text-xs font-semibold px-2 py-0.5 rounded-full bg-orange-100 text-camino">Camino</span></span>
+    </span>
     <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-5 text-white">
       <span class="block text-xs uppercase tracking-wide text-blue-100">Empieza por el final</span>
       <span class="block text-xl md:text-2xl font-bold">Así debe quedar la credencia →</span>
@@ -100,6 +103,13 @@
 <script src="assets/js/app.js"></script>
 <script>
   renderSelectorModo(document.getElementById('selector-modo'));
+
+  function portada() {
+    const modo = getModo(), g = document.getElementById('portada');
+    g.classList.toggle('grid-cols-2', modo === 'ambos');
+    g.querySelectorAll('[data-foto]').forEach(s => s.classList.toggle('hidden', modo !== 'ambos' && s.dataset.foto !== modo));
+  }
+  portada(); document.addEventListener('modo-cambiado', portada);
 
   cargarTemas().then(temas => {
     const lista = document.getElementById('lista-temas');

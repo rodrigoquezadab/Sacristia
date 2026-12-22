@@ -73,10 +73,9 @@
     const modo = getModo();
     const c = el('article', 'bg-white rounded-xl border border-gray-200 overflow-hidden flex flex-col');
     c.id = e.id;
-    if (e.imagen) {
-      const img = el('img', 'w-full aspect-[4/3] object-cover');
-      img.src = e.imagen; img.alt = e.nombre; img.loading = 'lazy';
-      c.appendChild(img);
+    const fotos = fotosDe(e);
+    if (fotos.length) {
+      c.appendChild(bloqueFotos(fotos));
     } else {
       c.appendChild(el('div', 'w-full aspect-[4/3] bg-gray-100 flex flex-col items-center justify-center text-gray-400 text-sm', '📷 Foto pendiente'));
     }
@@ -113,6 +112,8 @@
       cmp.appendChild(el('p', 'text-xs font-bold uppercase tracking-wide text-gray-600 mb-1', 'Para comparar'));
       const a = el('a', 'font-semibold text-liturgia underline', otro.nombre + ' →'); a.href = '#' + otro.id;
       cmp.appendChild(a);
+      const fo = (otro.fotos || [])[0];
+      if (fo) { const im = el('img', 'mt-2 w-full aspect-[4/3] object-cover rounded'); im.src = fo.src; im.alt = otro.nombre; im.loading = 'lazy'; cmp.appendChild(im); const t = el('p', 'mt-1'); t.appendChild(etiquetaModo(fo.modo)); cmp.appendChild(t); }
       cmp.appendChild(el('p', 'mt-1 text-gray-600', otro.que));
       cuerpo.appendChild(cmp);
     }

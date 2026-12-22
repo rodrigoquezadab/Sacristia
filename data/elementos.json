@@ -15,7 +15,7 @@
     },
     {
       "id": "ofrendas",
-      "nombre": "Ofrendas y lavabo",
+      "nombre": "Ofrendas y lavabo (jofaina)",
       "icono": "🫗",
       "intro": "Lo que se usa para presentar el vino y el agua, y para el lavado de las manos."
     },
@@ -34,7 +34,6 @@
       "que": "Copa con pie, generalmente de metal dorado.",
       "paraQue": "Contiene el vino (con un poco de agua) que se consagra y se convierte en la Sangre de Cristo.",
       "fuente": "IGMR 327–332",
-      "imagen": "assets/img/elementos/caliz.jpg",
       "imagenVerificar": true,
       "latin": {
         "termino": "calix",
@@ -57,7 +56,19 @@
       "camino": {
         "texto": "Se preparan dos cálices sobre el corporal: uno ancho y otro de menor diámetro, que es el que usa el sacerdote. Cada uno va con su purificador.",
         "verificar": false
-      }
+      },
+      "fotos": [
+        {
+          "modo": "general",
+          "src": "assets/img/elementos/caliz.jpg",
+          "pie": "Cáliz dorado, con el purificador, la patena y los lienzos encima"
+        },
+        {
+          "modo": "camino",
+          "src": "assets/img/elementos/caliz-camino.jpg",
+          "pie": "Cáliz ancho plateado, con los lienzos encima"
+        }
+      ]
     },
     {
       "id": "caliz-preparado",
@@ -66,13 +77,19 @@
       "que": "El cáliz listo en la credencia, con todo lo necesario encima. De abajo hacia arriba: el cáliz, la patena con la hostia grande, la palia y, sobre todo, el corporal doblado.",
       "paraQue": "Así se lleva todo junto al altar en la preparación de los dones: primero se extiende el corporal, luego se dejan la patena y el cáliz.",
       "fuente": "IGMR 118 (en la credencia: cáliz, corporal, purificador, palia y patena); IGMR 139",
-      "imagen": "assets/img/elementos/caliz-preparado.jpg",
       "imagenVerificar": true,
       "latin": {
         "termino": "calix paratus",
         "explica": "cáliz preparado"
       },
-      "pista": "Así se lleva todo junto al altar: con la patena, la palia y el corporal encima."
+      "pista": "Así se lleva todo junto al altar: con la patena, la palia y el corporal encima.",
+      "fotos": [
+        {
+          "modo": "general",
+          "src": "assets/img/elementos/caliz-preparado.jpg",
+          "pie": "El cáliz ya vestido"
+        }
+      ]
     },
     {
       "id": "patena",
@@ -85,7 +102,6 @@
         "texto": "Se ponen dos patenas grandes, cada una con su pan, sobre el corporal. Si el pan está caliente, se pone una toalla de papel entre el pan y la patena para que no se humedezca ni se pegue.",
         "verificar": false
       },
-      "imagen": "assets/img/elementos/patena.jpg",
       "imagenVerificar": true,
       "latin": {
         "termino": "patena",
@@ -100,7 +116,20 @@
         "texto": "en la repisa, cada una en su bolsa de tela",
         "lugar": "repisa",
         "verificar": false
-      }
+      },
+      "fotos": [
+        {
+          "modo": "general",
+          "src": "assets/img/elementos/patena-misa.jpg",
+          "pie": "Patena dorada sobre el cáliz, debajo de los lienzos",
+          "quiz": false
+        },
+        {
+          "modo": "camino",
+          "src": "assets/img/elementos/patena.jpg",
+          "pie": "Patena grande, con el pan ácimo"
+        }
+      ]
     },
     {
       "id": "copon",
@@ -109,7 +138,6 @@
       "que": "Vaso con tapa, parecido a un cáliz o a un tazón.",
       "paraQue": "Contiene las hostias para la comunión de los fieles y para guardarlas en el sagrario.",
       "fuente": "IGMR 118; IGMR 331",
-      "imagen": "assets/img/elementos/copon.jpg",
       "imagenVerificar": true,
       "latin": {
         "termino": "pyxis / ciborium",
@@ -119,7 +147,14 @@
         "termino": "πυξίς",
         "translit": "pyxís",
         "explica": "cajita de madera de boj; de ahí viene «píxide»"
-      }
+      },
+      "fotos": [
+        {
+          "modo": "general",
+          "src": "assets/img/elementos/copon.jpg",
+          "pie": "Copón dorado, con su tapa"
+        }
+      ]
     },
     {
       "id": "corporal",
@@ -146,7 +181,19 @@
       "camino": {
         "texto": "Se usan dos: uno se extiende sobre el mantel de la credencia, debajo de las patenas y los cálices; el otro se pone sobre el altar en la presentación de los dones.",
         "verificar": false
-      }
+      },
+      "fotos": [
+        {
+          "modo": "general",
+          "src": "assets/img/elementos/corporal-misa.jpg",
+          "pie": "Doblado sobre el cáliz, con una cruz bordada"
+        },
+        {
+          "modo": "camino",
+          "src": "assets/img/elementos/corporal-camino.jpg",
+          "pie": "Doblado sobre el cáliz ancho"
+        }
+      ]
     },
     {
       "id": "purificador",
@@ -155,7 +202,6 @@
       "que": "Paño blanco rectangular, alargado.",
       "paraQue": "Sirve para limpiar el borde del cáliz y para secar los vasos sagrados después de purificarlos.",
       "fuente": "IGMR 118",
-      "imagen": "assets/img/elementos/purificador.jpg",
       "imagenVerificar": true,
       "latin": {
         "termino": "purificatorium",
@@ -169,7 +215,19 @@
       "camino": {
         "texto": "Cada cáliz va acompañado de su propio purificador.",
         "verificar": false
-      }
+      },
+      "fotos": [
+        {
+          "modo": "general",
+          "src": "assets/img/elementos/purificador-misa.jpg",
+          "pie": "Colgado sobre el cáliz"
+        },
+        {
+          "modo": "camino",
+          "src": "assets/img/elementos/purificador-camino.jpg",
+          "pie": "Doblado sobre la mesa, junto a la patena"
+        }
+      ]
     },
     {
       "id": "palia",
@@ -178,12 +236,18 @@
       "que": "Cartón cuadrado forrado con tela blanca.",
       "paraQue": "Cubre el cáliz para que no caiga nada dentro. Su uso es opcional.",
       "fuente": "IGMR 118; IGMR 142",
-      "imagen": "assets/img/elementos/palia.jpg",
       "imagenVerificar": true,
       "latin": {
         "termino": "palla",
         "explica": "cubierta, manto"
-      }
+      },
+      "fotos": [
+        {
+          "modo": "general",
+          "src": "assets/img/elementos/palia.jpg",
+          "pie": "Palia con encaje y bordado"
+        }
+      ]
     },
     {
       "id": "manutergio",
@@ -191,7 +255,6 @@
       "categoria": "lienzos",
       "que": "Toalla pequeña.",
       "paraQue": "Sirve para que el sacerdote se seque las manos en el lavabo.",
-      "imagen": "assets/img/elementos/manutergio.jpg",
       "imagenVerificar": true,
       "latin": {
         "termino": "manutergium",
@@ -203,9 +266,21 @@
         "verificar": true
       },
       "camino": {
-        "texto": "Se pone uno, fuera del corporal, junto al lavabo y las jarras con agua.",
+        "texto": "Se pone uno, fuera del corporal, junto al lavabo (jofaina) y las jarras con agua.",
         "verificar": false
-      }
+      },
+      "fotos": [
+        {
+          "modo": "general",
+          "src": "assets/img/elementos/manutergio.jpg",
+          "pie": "Sobre la jarra del lavabo (jofaina)"
+        },
+        {
+          "modo": "camino",
+          "src": "assets/img/elementos/manutergio-camino.jpg",
+          "pie": "Sobre las dos jarras con agua"
+        }
+      ]
     },
     {
       "id": "velo-caliz",
@@ -231,7 +306,6 @@
       "que": "Tela que cubre la credencia.",
       "paraQue": "Por dignidad, la credencia se cubre con un mantel, sobre el que se dejan los objetos para la Misa.",
       "verificar": true,
-      "imagen": "assets/img/elementos/mantel-credencia.jpg",
       "imagenVerificar": true,
       "latin": {
         "termino": "mappa",
@@ -241,7 +315,20 @@
       "camino": {
         "texto": "Cubre toda la mesa. Sobre el mantel se extiende el corporal.",
         "verificar": false
-      }
+      },
+      "fotos": [
+        {
+          "modo": "general",
+          "src": "assets/img/elementos/mantel-misa.jpg",
+          "pie": "Mantel tejido"
+        },
+        {
+          "modo": "camino",
+          "src": "assets/img/elementos/mantel-camino.jpg",
+          "pie": "Mantel blanco liso",
+          "quiz": false
+        }
+      ]
     },
     {
       "id": "vinajeras",
@@ -250,12 +337,19 @@
       "que": "Dos jarritas pequeñas, una con vino y otra con agua, normalmente sobre una bandeja.",
       "paraQue": "Con ellas se presenta el vino y el agua que se ponen en el cáliz.",
       "fuente": "IGMR 118",
-      "imagen": "assets/img/elementos/vinajeras.jpg",
       "imagenVerificar": true,
       "latin": {
         "termino": "urceoli / ampullae",
         "explica": "jarritas"
-      }
+      },
+      "fotos": [
+        {
+          "modo": "general",
+          "src": "assets/img/elementos/vinajeras.jpg",
+          "pie": "Vino y agua, en su bandeja"
+        }
+      ],
+      "compara": "jarras-agua"
     },
     {
       "id": "platillo-tapas",
@@ -264,16 +358,21 @@
       "que": "Un platillo sencillo, de cocina, que se deja junto a las vinajeras. No es un objeto litúrgico.",
       "paraQue": "Sirve para dejar las tapas de las vinajeras cuando se destapan, y así no manchar el mantel de la credencia.",
       "fuente": "Práctica de nuestra sacristía (no es una norma litúrgica)",
-      "imagen": "assets/img/elementos/platillo-tapas.jpg"
+      "fotos": [
+        {
+          "modo": "general",
+          "src": "assets/img/elementos/platillo-tapas.jpg",
+          "pie": "El platillo, junto a las vinajeras"
+        }
+      ]
     },
     {
       "id": "lavabo",
-      "nombre": "Lavabo (jarra y jofaina)",
+      "nombre": "Lavabo o jofaina",
       "categoria": "ofrendas",
       "que": "Una jarra con agua y un recipiente (jofaina o palangana) para recibirla.",
       "paraQue": "Con ellos el sacerdote se lava las manos después de presentar las ofrendas.",
       "fuente": "IGMR 118; IGMR 145",
-      "imagen": "assets/img/elementos/lavabo.jpg",
       "imagenVerificar": true,
       "latin": {
         "termino": "lavabo",
@@ -286,7 +385,19 @@
       "camino": {
         "texto": "Va fuera del corporal, junto a las dos jarras con agua y el manutergio.",
         "verificar": false
-      }
+      },
+      "fotos": [
+        {
+          "modo": "general",
+          "src": "assets/img/elementos/lavabo.jpg",
+          "pie": "Jofaina, jarra y manutergio"
+        },
+        {
+          "modo": "camino",
+          "src": "assets/img/elementos/lavabo-camino.jpg",
+          "pie": "Jofaina plateada"
+        }
+      ]
     },
     {
       "id": "jarras-agua",
@@ -301,7 +412,6 @@
         "texto": "Son dos y van fuera del corporal: una es para el cáliz y la otra para el lavado de manos. Al final, con esa agua se purifican los vasos sagrados.",
         "verificar": false
       },
-      "imagen": "assets/img/elementos/jarras-agua.jpg",
       "imagenVerificar": true,
       "latin": {
         "termino": "urceus",
@@ -310,7 +420,14 @@
       "raizJudia": {
         "texto": "En la mesa judía se lavan las manos antes de comer. La Iglesia conserva el lavado de manos en la Misa como signo del deseo de purificación interior.",
         "cita": "Mc 7,3; IGMR 76"
-      }
+      },
+      "fotos": [
+        {
+          "modo": "camino",
+          "src": "assets/img/elementos/jarras-agua.jpg",
+          "pie": "Las dos jarras, tapadas por el manutergio"
+        }
+      ]
     },
     {
       "id": "hostia",
@@ -332,7 +449,14 @@
       "raizJudia": {
         "texto": "Israel come pan ácimo en la Pascua, recuerdo de la salida de Egipto. Jesús lo tomó en la Última Cena; en la Iglesia es su Cuerpo entregado.",
         "cita": "Ex 12,15–20; Lc 22,19"
-      }
+      },
+      "fotos": [
+        {
+          "modo": "general",
+          "src": "assets/img/elementos/hostia.jpg",
+          "pie": "Hostias dentro del copón"
+        }
+      ]
     },
     {
       "id": "pan-camino",
@@ -347,7 +471,6 @@
         "texto": "Se ponen dos panes, cada uno en su patena. Uno de ellos debe partirse en 28 o 36 pedazos. Cómo se hace el pan se tratará más adelante.",
         "verificar": false
       },
-      "imagen": "assets/img/elementos/pan.jpg",
       "imagenVerificar": true,
       "galeria": [
         {
@@ -375,7 +498,14 @@
       "raizJudia": {
         "texto": "Como en la cena pascual judía, el pan se parte y se comparte. «Porque el pan es uno, nosotros, siendo muchos, somos un solo cuerpo».",
         "cita": "Lc 22,19; 1 Cor 10,17"
-      }
+      },
+      "fotos": [
+        {
+          "modo": "camino",
+          "src": "assets/img/elementos/pan.jpg",
+          "pie": "Pan ácimo sobre la patena"
+        }
+      ]
     },
     {
       "id": "vino",
@@ -401,16 +531,28 @@
         "texto": "en la repisa, al fondo, detrás de las bolsas azules",
         "lugar": "repisa",
         "verificar": false
-      }
+      },
+      "fotos": [
+        {
+          "modo": "general",
+          "src": "assets/img/elementos/vino-misa.jpg",
+          "pie": "El vino en su vinajera",
+          "quiz": false
+        },
+        {
+          "modo": "camino",
+          "src": "assets/img/elementos/vino-camino.jpg",
+          "pie": "Las botellas, guardadas en la sacristía"
+        }
+      ]
     },
     {
       "id": "credencia",
       "nombre": "Credencia",
       "categoria": "lugares",
       "que": "Mesa auxiliar al lado del altar.",
-      "paraQue": "Allí se deja preparado lo que se necesita para la Misa: cáliz, copones, vinajeras, lavabo, etc.",
+      "paraQue": "Allí se deja preparado lo que se necesita para la Misa: cáliz, copones, vinajeras, lavabo (jofaina), etc.",
       "fuente": "IGMR 118",
-      "imagen": "assets/img/elementos/credencia.jpg",
       "imagenVerificar": true,
       "latin": {
         "termino": "credentia / abacus",
@@ -424,7 +566,21 @@
         "texto": "la mesa se guarda de pie, junto a los atriles de madera",
         "lugar": "mesa",
         "verificar": true
-      }
+      },
+      "fotos": [
+        {
+          "modo": "general",
+          "src": "assets/img/elementos/credencia.jpg",
+          "pie": "Credencia para la Misa",
+          "quiz": false
+        },
+        {
+          "modo": "camino",
+          "src": "assets/img/credencia/credencia-20250524-183915.jpg",
+          "pie": "La mesa preparada en la comunidad",
+          "quiz": false
+        }
+      ]
     },
     {
       "id": "sagrario",

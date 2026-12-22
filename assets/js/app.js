@@ -93,3 +93,29 @@ function bloqueRaiz(e) {
   box.appendChild(el('p', 'text-xs text-gray-500 mt-1', e.raizJudia.cita));
   return box;
 }
+
+// Fotos de un elemento según el modo: en «Ambos», las dos presentaciones;
+// en un solo modo, la suya (o la otra, etiquetada, si no hay foto propia)
+function fotosDe(e, modo = getModo()) {
+  const todas = e.fotos || [];
+  if (modo === 'ambos') return todas;
+  const propias = todas.filter(f => f.modo === modo);
+  return propias.length || modo === 'general' ? propias : todas;
+}
+
+function etiquetaModo(modo) {
+  return el('span', 'inline-block text-xs font-semibold px-2 py-0.5 rounded-full ' + (modo === 'camino' ? 'bg-orange-100 text-camino' : 'bg-blue-100 text-liturgia'), modo === 'camino' ? 'Camino' : 'Misa universal');
+}
+
+// Las fotos una al lado de la otra, cada una con su etiqueta
+function bloqueFotos(fotos, clase = '') {
+  const g = el('div', 'grid gap-1 ' + (fotos.length > 1 ? 'grid-cols-2 ' : '') + clase);
+  fotos.forEach(f => {
+    const fig = el('figure', 'min-w-0');
+    const im = el('img', 'w-full object-cover ' + (fotos.length > 1 ? 'aspect-square' : 'aspect-[4/3]')); im.src = f.src; im.alt = f.pie; im.loading = 'lazy';
+    const cap = el('figcaption', 'px-2 py-1.5 text-xs text-gray-600');
+    cap.appendChild(etiquetaModo(f.modo)); cap.appendChild(el('span', 'block mt-1', f.pie));
+    fig.appendChild(im); fig.appendChild(cap); g.appendChild(fig);
+  });
+  return g;
+}

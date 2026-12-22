@@ -67,16 +67,21 @@
   const JUNTOS = {
     'caliz': ['purificador', 'corporal', 'palia', 'patena', 'velo-caliz'],
     'caliz-preparado': ['purificador', 'corporal', 'palia', 'patena', 'velo-caliz'],
-    'corporal': ['palia', 'velo-caliz'],
+    'corporal': ['palia', 'velo-caliz', 'patena', 'manutergio', 'jarras-agua'],
     'patena': ['pan-camino', 'hostia', 'purificador'],
     'manutergio': ['lavabo', 'jarras-agua'],
+    'mantel-credencia': ['corporal', 'purificador', 'patena'],
+    'vino': ['vinajeras'],
     'platillo-tapas': ['vinajeras', 'mantel-credencia'],
     'copon': ['corporal', 'palia', 'hostia'],
     'palia': ['hostia']
   };
   const juntos = (a, b) => (JUNTOS[a.id] || []).includes(b.id) || (JUNTOS[b.id] || []).includes(a.id);
   // La foto de la credencia muestra todos los objetos a la vez: no sirve para preguntar por uno solo
-  const fotoClara = e => e.imagen && e.id !== 'credencia';
+  const fotosQuiz = e => fotosDe(e).filter(f => f.quiz !== false);
+  const fotoClara = e => fotosQuiz(e).length > 0;
+  // Cada elemento puede salir en cualquiera de sus dos presentaciones
+  const unaFoto = e => mezclar(fotosQuiz(e))[0];
 
   // Tres alternativas más, primero del mismo grupo, para aprender a distinguir elementos parecidos
   function distractores(correcto, filtro = () => true) {
@@ -90,11 +95,11 @@
   // Cada uno devuelve null si no se puede armar con ese elemento.
   const TIPOS = {
     fotoNombre: e => fotoClara(e) && {
-      enunciado: '¿Cómo se llama?', imagen: e.imagen, opciones: opcionesNombre(e, o => !juntos(o, e) && o.id !== 'credencia')
+      enunciado: '¿Cómo se llama?', foto: unaFoto(e), opciones: opcionesNombre(e, o => !juntos(o, e) && o.id !== 'credencia')
     },
     nombreFoto: e => fotoClara(e) && {
       enunciado: `${esPlural(e) ? '¿Cuáles son' : '¿Cuál es'} ${articulo(e)}?`, fotos: true,
-      opciones: mezclar([e, ...distractores(e, o => fotoClara(o) && !juntos(o, e))]).map(o => ({ imagen: o.imagen, texto: corto(o), ok: o.id === e.id }))
+      opciones: mezclar([e, ...distractores(e, o => fotoClara(o) && !juntos(o, e))]).map(o => ({ imagen: unaFoto(o).src, texto: corto(o), ok: o.id === e.id }))
     },
     paraQue: e => ({
       enunciado: 'Sirve para esto. ¿Cómo se llama?', cita: e.pista || e.paraQue, opciones: opcionesNombre(e)
@@ -158,7 +163,7 @@
     const card = el('div', 'bg-white rounded-xl border border-gray-200 p-4 sm:p-5');
     card.appendChild(el('p', 'text-xs text-gray-500', `Pregunta ${i + 1} de ${preguntas.length}`));
     card.appendChild(el('p', 'mt-1 text-lg font-semibold', q.enunciado));
-    if (q.imagen) { const img = el('img', 'mt-3 w-full max-h-72 object-contain rounded-lg bg-gray-50'); img.src = q.imagen; img.alt = 'Foto del elemento'; card.appendChild(img); }
+    if (q.foto) { const img = el('img', 'mt-3 w-full max-h-72 object-contain rounded-lg bg-gray-50'); img.src = q.foto.src; img.alt = 'Foto del elemento'; card.appendChild(img); const t = el('p', 'mt-1'); t.appendChild(etiquetaModo(q.foto.modo)); card.appendChild(t); }
     if (q.cita) card.appendChild(el('p', 'mt-3 p-3 rounded-lg bg-gray-50 text-base', q.cita));
     if (q.escena) card.appendChild(vistaEscena(q.escena, q.numero));
 
@@ -166,6 +171,7 @@
     const fb = el('p', 'mt-3 font-semibold min-h-[1.5rem]', '');
     const explica = el('div', 'hidden mt-3 text-sm bg-gray-50 rounded-lg p-3');
     explica.appendChild(el('p', 'font-bold text-liturgia', corto(e)));
+    const fs = fotosDe(e); if (fs.length > 1) explica.appendChild(bloqueFotos(fs, 'my-2 max-w-md'));
     const pq = el('p', 'mt-1'); pq.appendChild(el('strong', '', 'Para qué sirve: ')); pq.appendChild(document.createTextNode(e.paraQue)); explica.appendChild(pq);
     const raiz = bloqueRaiz(e); if (raiz) explica.appendChild(raiz);
 
@@ -209,7 +215,8 @@
       const grid = el('div', 'mt-2 grid grid-cols-3 gap-2');
       unicas.forEach(f => {
         const a = el('a', 'block text-xs text-liturgia'); a.href = 'elementos.html#' + f.id;
-        if (f.imagen) { const im = el('img', 'w-full aspect-square object-cover rounded-lg'); im.src = f.imagen; im.alt = ''; a.appendChild(im); }
+        const ff = fotosDe(f)[0];
+        if (ff) { const im = el('img', 'w-full aspect-square object-cover rounded-lg'); im.src = ff.src; im.alt = ''; a.appendChild(im); }
         a.appendChild(el('span', 'block mt-1 underline', f.nombre));
         grid.appendChild(a);
       });
@@ -228,7 +235,7 @@
   ]).then(([d, es]) => {
     datos = d; escenas = es.escenas;
     const sel = document.getElementById('categoria');
-    d.categorias.forEach(c => { if (d.elementos.some(e => e.categoria === c.id && e.imagen)) { const o = el('option', '', `${c.icono} ${c.nombre}`); o.value = c.id; sel.appendChild(o); } });
+    d.categorias.forEach(c => { if (d.elementos.some(e => e.categoria === c.id && (e.fotos || []).length)) { const o = el('option', '', `${c.icono} ${c.nombre}`); o.value = c.id; sel.appendChild(o); } });
     nuevaRonda();
   }).catch(err => { document.getElementById('juego').innerHTML = '<p class="text-red-700">No se pudo cargar el quiz.</p>'; console.error(err); });
 </script>

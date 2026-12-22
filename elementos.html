@@ -51,6 +51,7 @@
 
 <footer class="text-center text-xs text-gray-500 py-6">
   Definiciones basadas en la Instrucción General del Misal Romano (IGMR). Lo marcado «Por verificar» aún debe confirmarse.
+  <a href="fuentes.html" class="block mt-2 underline">📚 Fuentes y bibliografía</a>
 </footer>
 
 <script src="assets/js/app.js"></script>
@@ -120,7 +121,7 @@
     const cant = bloqueCantidad(e.cantidad); if (cant) cuerpo.appendChild(cant);
     const det = bloqueDetalles(detallesDe(sacristia, e.id)); if (det) cuerpo.appendChild(det);
     const pie = el('div', 'mt-auto pt-3 text-xs text-gray-500 space-y-0.5');
-    if (e.fuente) pie.appendChild(el('p', '', 'Fuente: ' + e.fuente));
+    if (e.fuente) pie.appendChild(parrafoFuente('', e.fuente));
     const g = modo !== 'general' && e.dondeSeGuarda;
     const donde = el('p', 'italic', g ? `📍 En la sacristía del Camino: ${g.texto}. ` : '📍 Dónde se guarda: por definir en nuestra sacristía');
     if (g) { const v = el('a', 'text-camino underline', g.lugar === 'pendientes' ? 'Ver pendientes →' : 'Ver foto →'); v.href = 'sacristia.html#' + g.lugar; donde.appendChild(v); }

@@ -44,7 +44,7 @@
 
   function fuente(item) {
     const f = el('div', 'text-xs mt-1');
-    if (item.fuente) f.appendChild(el('span', 'text-gray-500', 'Fuente: ' + item.fuente));
+    if (item.fuente) f.appendChild(parrafoFuente('text-gray-500', item.fuente, 'Fuente: ', 'span'));
     if (item.verificar) f.appendChild(el('span', 'ml-2 inline-block bg-amber-100 text-amber-800 px-1.5 rounded', '⚠️ Por verificar'));
     return f;
   }

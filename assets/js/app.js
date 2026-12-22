@@ -81,7 +81,7 @@ function bloqueGesto(e) {
   const box = el('div', 'mt-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm');
   box.appendChild(el('p', 'text-xs font-bold uppercase tracking-wide text-amber-800 mb-1', '🙏 ' + e.gesto.titulo));
   box.appendChild(el('p', '', e.gesto.texto));
-  box.appendChild(el('p', 'text-xs text-gray-500 mt-1', e.gesto.fuente));
+  box.appendChild(parrafoFuente('text-xs text-gray-500 mt-1', e.gesto.fuente));
   return box;
 }
 
@@ -174,6 +174,18 @@ function bloqueCantidad(c) {
   });
   box.appendChild(g);
   if (c.nota) box.appendChild(el('p', 'mt-2 text-xs text-gray-700', c.nota));
-  box.appendChild(el('p', 'mt-2 text-xs text-gray-500', 'Color fuerte: el mínimo. Color claro: hasta dónde se puede llenar. Fuente: ' + c.fuente));
+  box.appendChild(parrafoFuente('mt-2 text-xs text-gray-500', c.fuente, 'Color fuerte: el mínimo. Color claro: hasta dónde se puede llenar. Fuente: '));
   return box;
+}
+
+// Cita con enlaces: cada documento nombrado lleva a su ficha en la página de fuentes
+const DOCUMENTOS = [['IGMR', 'igmr'], ['Redemptionis Sacramentum', 'rs'], ['CIC', 'cic'], ['Catecismo', 'catecismo'], ['Estatutos del Camino Neocatecumenal', 'estatutos'], ['Benedicto XVI, 2012', 'benedicto-2012'], ['Carta de 2006', 'carta-2006'], ['McNamara, 2005', 'mcnamara-2005']];
+function parrafoFuente(clase, texto, prefijo = 'Fuente: ', etiqueta = 'p') {
+  const p = el(etiqueta, clase, prefijo);
+  texto.split(new RegExp('(' + DOCUMENTOS.map(d => d[0]).join('|') + ')')).forEach(t => {
+    const doc = DOCUMENTOS.find(d => d[0] === t);
+    if (!doc) { p.appendChild(document.createTextNode(t)); return; }
+    const a = el('a', 'underline hover:text-liturgia', t); a.href = 'fuentes.html#' + doc[1]; p.appendChild(a);
+  });
+  return p;
 }

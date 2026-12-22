@@ -39,6 +39,7 @@
 
 <footer class="text-center text-xs text-gray-500 py-6">
   Lo marcado «Por confirmar» se identificó solo por la foto y aún debe revisarse.
+  <a href="fuentes.html" class="block mt-2 underline">📚 Fuentes y bibliografía</a>
 </footer>
 
 <!-- Hoja inferior para el teléfono -->
@@ -142,7 +143,7 @@
       const p = el('p', 'mt-2 text-sm'); p.appendChild(el('strong', '', t + ': ')); p.appendChild(document.createTextNode(x)); box.appendChild(p);
     });
     box.appendChild(el('p', 'mt-3 text-sm rounded-lg border border-amber-300 bg-amber-50 p-2', '💡 ' + r.consejo));
-    box.appendChild(el('p', 'mt-2 text-xs text-gray-500', 'Fuente: ' + r.fuente));
+    box.appendChild(parrafoFuente('mt-2 text-xs text-gray-500', r.fuente));
     return box;
   }
 

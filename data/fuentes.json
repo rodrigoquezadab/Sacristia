@@ -1,0 +1,228 @@
+{
+  "fuentes": [
+    {
+      "id": "igmr",
+      "sigla": "IGMR",
+      "autor": "Misal Romano",
+      "titulo": "Instrucción General del Misal Romano",
+      "dato": "3.ª edición típica. Texto en español en vatican.va",
+      "url": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_sp.html",
+      "numeros": [
+        {
+          "n": "16",
+          "texto": "La Misa es el centro de la vida cristiana."
+        },
+        {
+          "n": "76",
+          "texto": "El sacerdote se lava las manos; el rito expresa el deseo de purificación interior."
+        },
+        {
+          "n": "105",
+          "texto": "Al sacristán le corresponde disponer con diligencia los libros, los ornamentos y lo necesario para la Misa."
+        },
+        {
+          "n": "118",
+          "texto": "Qué se prepara en la credencia: cáliz, corporal, purificador, palia según las circunstancias, patena, copones, pan, vinajeras y lo necesario para lavarse las manos. Es loable cubrir el cáliz con un velo."
+        },
+        {
+          "n": "139",
+          "texto": "Tras la oración universal se ponen sobre el altar el corporal, el purificador, el cáliz, la palia y el misal."
+        },
+        {
+          "n": "142",
+          "texto": "El sacerdote echa en el cáliz el vino y un poco de agua, lo deja sobre el corporal y, según las circunstancias, lo cubre con la palia."
+        },
+        {
+          "n": "145",
+          "texto": "El sacerdote se lava las manos a un lado del altar mientras el ministro vierte el agua."
+        },
+        {
+          "n": "163",
+          "texto": "Terminada la comunión: se bebe la Sangre de Cristo que quede, se recogen las partículas y se purifican los vasos en el altar o en la credencia."
+        },
+        {
+          "n": "274",
+          "texto": "La genuflexión se hace doblando la rodilla derecha hasta el suelo y significa adoración."
+        },
+        {
+          "n": "278",
+          "texto": "Los fragmentos adheridos a los dedos se limpian sobre la patena; también se recogen los que estén fuera de ella."
+        },
+        {
+          "n": "279",
+          "texto": "Purifican el sacerdote, el diácono o el acólito instituido, con agua o con agua y vino, que bebe quien purifica. La patena se limpia con el purificador."
+        },
+        {
+          "n": "280",
+          "texto": "Si cae la hostia o una partícula, se recoge con reverencia. Si se derrama la Sangre del Señor, se lava el lugar y esa agua se vierte en el sacrario."
+        },
+        {
+          "n": "281–283",
+          "texto": "Sentido de la comunión bajo las dos especies y quiénes pueden recibirla."
+        },
+        {
+          "n": "314",
+          "texto": "El sagrario va en una parte noble, visible y apta para la oración."
+        },
+        {
+          "n": "320–321",
+          "texto": "El pan es solo de trigo, reciente y ácimo; debe parecer verdadero alimento y poder partirse."
+        },
+        {
+          "n": "322",
+          "texto": "El vino es fruto de la vid, natural y puro."
+        },
+        {
+          "n": "327–332",
+          "texto": "Los vasos sagrados: dignidad, materiales y forma. El 331 trata de la patena más amplia."
+        },
+        {
+          "n": "334",
+          "texto": "Conviene conservar en la sacristía el sacrario, donde se vierte el agua de la purificación de los vasos y de los lienzos."
+        }
+      ]
+    },
+    {
+      "id": "rs",
+      "sigla": "RS",
+      "autor": "Congregación para el Culto Divino y la Disciplina de los Sacramentos",
+      "titulo": "Instrucción Redemptionis Sacramentum, sobre algunas cosas que se deben observar o evitar acerca de la Santísima Eucaristía",
+      "dato": "Roma, 25 de marzo de 2004",
+      "url": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20040423_redemptionis-sacramentum_sp.html",
+      "numeros": [
+        {
+          "n": "48",
+          "texto": "El pan: ácimo, solo de trigo y hecho recientemente."
+        },
+        {
+          "n": "50",
+          "texto": "El vino: natural, puro y sin corromper; se le mezcla un poco de agua."
+        },
+        {
+          "n": "107",
+          "texto": "Arrojar las especies consagradas en un lugar indigno, como el lavabo de la sacristía o el suelo, es una falta gravísima."
+        },
+        {
+          "n": "119",
+          "texto": "Quién purifica y dónde: sacerdote, diácono y acólito instituido."
+        },
+        {
+          "n": "120",
+          "texto": "Los paños se conservan limpios. Se recomienda un primer lavado a mano y verter esa agua en un recipiente apropiado de la iglesia o en la tierra."
+        },
+        {
+          "n": "151",
+          "texto": "Se recurre a los ministros extraordinarios solo por verdadera necesidad."
+        },
+        {
+          "n": "155",
+          "texto": "El acólito instituido es ministro extraordinario de la comunión por su institución; a otros fieles laicos los delega el obispo."
+        },
+        {
+          "n": "160",
+          "texto": "Al obispo diocesano le corresponde dar las directrices sobre este servicio."
+        }
+      ]
+    },
+    {
+      "id": "cic",
+      "sigla": "CIC",
+      "autor": "Iglesia Católica",
+      "titulo": "Código de Derecho Canónico",
+      "dato": "1983. Texto en español en vatican.va",
+      "url": "https://www.vatican.va/archive/cod-iuris-canonici/cic_index_sp.html",
+      "numeros": [
+        {
+          "n": "c. 924 §2",
+          "texto": "El pan debe ser exclusivamente de trigo y hecho recientemente.",
+          "url": "https://www.vatican.va/archive/cod-iuris-canonici/esp/documents/cic_libro4_cann924-930_sp.html"
+        },
+        {
+          "n": "c. 926",
+          "texto": "En la Iglesia latina se usa pan ácimo.",
+          "url": "https://www.vatican.va/archive/cod-iuris-canonici/esp/documents/cic_libro4_cann924-930_sp.html"
+        },
+        {
+          "n": "c. 938",
+          "texto": "El sagrario: habitualmente uno solo, en una parte noble y destacada.",
+          "url": "https://www.vatican.va/archive/cod-iuris-canonici/esp/documents/cic_libro4_cann934-944_sp.html"
+        },
+        {
+          "n": "c. 940",
+          "texto": "Ante el sagrario debe lucir siempre una lámpara.",
+          "url": "https://www.vatican.va/archive/cod-iuris-canonici/esp/documents/cic_libro4_cann934-944_sp.html"
+        }
+      ]
+    },
+    {
+      "id": "catecismo",
+      "sigla": "Catecismo",
+      "autor": "Iglesia Católica",
+      "titulo": "Catecismo de la Iglesia Católica",
+      "dato": "Segunda parte, La Eucaristía. Texto en español en vatican.va",
+      "url": "https://www.vatican.va/archive/catechism_sp/p2s2c1a3_sp.html",
+      "numeros": [
+        {
+          "n": "1378",
+          "texto": "La fe en la presencia real se expresa, entre otras formas, arrodillándose o inclinándose profundamente en señal de adoración."
+        }
+      ]
+    },
+    {
+      "id": "estatutos",
+      "sigla": "Estatutos",
+      "autor": "Camino Neocatecumenal",
+      "titulo": "Estatutos del Camino Neocatecumenal",
+      "dato": "Aprobación definitiva, 2008",
+      "verificar": "No tuvimos a la vista el texto oficial. El art. 13 §2 se cita según el discurso de Benedicto XVI de 2012.",
+      "numeros": [
+        {
+          "n": "art. 13 §2",
+          "texto": "La Eucaristía dominical en las pequeñas comunidades, después de las primeras Vísperas del domingo, según las disposiciones del obispo diocesano."
+        }
+      ]
+    },
+    {
+      "id": "benedicto-2012",
+      "sigla": "Benedicto XVI, 2012",
+      "autor": "Benedicto XVI",
+      "titulo": "Discurso al Camino Neocatecumenal",
+      "dato": "20 de enero de 2012",
+      "url": "https://www.vatican.va/content/benedict-xvi/es/speeches/2012/january/documents/hf_ben-xvi_spe_20120120_cammino-neocatecumenale.html",
+      "numeros": [
+        {
+          "texto": "Cita el art. 13 §§1 y 2 de los Estatutos y recuerda que toda Eucaristía está abierta a toda la Iglesia."
+        }
+      ]
+    },
+    {
+      "id": "carta-2006",
+      "sigla": "Carta de 2006",
+      "autor": "Congregación para el Culto Divino y la Disciplina de los Sacramentos (card. Francis Arinze)",
+      "titulo": "Carta al presidente de la Conferencia de Obispos de Estados Unidos",
+      "dato": "Prot. n. 468/05/L, Roma, 12 de octubre de 2006. En inglés, reproducida por EWTN",
+      "url": "https://www.ewtn.com/catholicism/library/purification-of-sacred-vessels-in-us-4409",
+      "numeros": [
+        {
+          "n": "punto 4",
+          "texto": "Recuerda que la IGMR 279 encarga la purificación al sacerdote, al diácono o al acólito instituido, y no renueva el permiso especial que tenían los ministros extraordinarios en ese país."
+        }
+      ]
+    },
+    {
+      "id": "mcnamara-2005",
+      "sigla": "McNamara, 2005",
+      "autor": "Edward McNamara, L.C.",
+      "titulo": "When a Consecrated Host Falls",
+      "dato": "ZENIT, Roma, 24 de mayo de 2005. En inglés, reproducido por EWTN. Es la opinión de un profesor de liturgia, no una norma",
+      "url": "https://www.ewtn.com/catholicism/library/when-a-consecrated-host-falls-4949",
+      "numeros": [
+        {
+          "texto": "Si la hostia caída está limpia, se consume. Si está muy sucia, se puede disolver en agua y verterla en la tierra o en el sacrario, nunca en un lavaplatos común."
+        }
+      ]
+    }
+  ],
+  "nota": "Los resúmenes están redactados con nuestras palabras. Para el texto exacto, abran el documento.",
+  "practica": "Cuando una indicación dice «práctica de nuestra comunidad» o «práctica de nuestra parroquia», viene de la experiencia local y no es una norma de la Iglesia."
+}

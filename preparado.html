@@ -39,6 +39,7 @@
 
 <footer class="text-center text-xs text-gray-500 py-6">
   Fotos de nuestra parroquia. Lo marcado «Por confirmar» aún debe revisarse.
+  <a href="fuentes.html" class="block mt-2 underline">📚 Fuentes y bibliografía</a>
 </footer>
 
 <!-- Hoja inferior para el teléfono -->
@@ -76,7 +77,7 @@
       const pie = el('p', 'mt-2 text-xs text-gray-500');
       p.elementos.filter(id => elementos[id]).forEach(id => { const a = el('a', 'text-liturgia underline mr-3', elementos[id].nombre.split(' (')[0]); a.href = 'elementos.html#' + id; pie.appendChild(a); });
       c.appendChild(pie);
-      c.appendChild(el('p', 'mt-1 text-xs text-gray-500', 'Fuente: ' + p.fuente));
+      c.appendChild(parrafoFuente('mt-1 text-xs text-gray-500', p.fuente));
       li.appendChild(c); ol.appendChild(li);
     });
     caja.appendChild(ol);
@@ -268,7 +269,7 @@
         a.appendChild(im); a.appendChild(el('span', 'block mt-1 text-xs text-liturgia underline', f.pie)); g.appendChild(a);
       });
       if (g.children.length) c.appendChild(g);
-      c.appendChild(el('p', 'mt-2 text-xs text-gray-500', 'Fuente: ' + p.fuente));
+      c.appendChild(parrafoFuente('mt-2 text-xs text-gray-500', p.fuente));
       li.appendChild(c); ol.appendChild(li);
     });
     return ol;
@@ -286,7 +287,7 @@
     q.appendChild(el('p', 'text-sm mt-2', d.quien.ayuda));
     q.appendChild(el('p', 'text-sm mt-1', d.quien.otros));
     q.appendChild(el('p', 'mt-2 text-sm rounded-lg border border-amber-300 bg-amber-50 p-2', '⚠️ Por verificar: ' + d.quien.verificar));
-    q.appendChild(el('p', 'mt-2 text-xs text-gray-500', 'Fuente: ' + d.quien.fuente));
+    q.appendChild(parrafoFuente('mt-2 text-xs text-gray-500', d.quien.fuente));
     sec.appendChild(q);
     sec.appendChild(pasosConFotos(d.pasos, modo));
     const x = el('div', 'mt-4 rounded-xl border-2 border-red-700 bg-red-50 p-4');
@@ -295,7 +296,7 @@
     d.caida.pasos.forEach(t => l.appendChild(el('li', '', t))); x.appendChild(l);
     x.appendChild(el('p', 'mt-3 text-sm', d.caida.sangre));
     x.appendChild(el('p', 'mt-3 text-sm font-bold text-red-900', '🚫 ' + d.caida.nunca));
-    x.appendChild(el('p', 'mt-2 text-xs text-gray-600', 'Fuente: ' + d.caida.fuente));
+    x.appendChild(parrafoFuente('mt-2 text-xs text-gray-600', d.caida.fuente));
     sec.appendChild(x);
     return sec;
   }

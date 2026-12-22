@@ -23,11 +23,11 @@
             },
             {
               "src": "assets/img/sacristia/copa-2.jpg",
-              "pie": "Bolsa de arriba, con cierre"
+              "pie": "Cáliz de la bolsa con cierre"
             },
             {
               "src": "assets/img/sacristia/copa-3.jpg",
-              "pie": "Bolsa de abajo"
+              "pie": "Cáliz de la bolsa de abajo, dorado por dentro"
             }
           ],
           "verificar": false
@@ -59,7 +59,7 @@
           "fotos": [
             {
               "src": "assets/img/sacristia/copa-1.jpg",
-              "pie": "El cáliz dentro de la bolsa"
+              "pie": "Cáliz de la bolsa de cotelé, dorado por dentro"
             }
           ],
           "verificar": false
@@ -75,15 +75,15 @@
           "fotos": [
             {
               "src": "assets/img/sacristia/patena-1.jpg",
-              "pie": "Bolsa azul, con la etiqueta «San Patricio»"
+              "pie": "Patena en su bolsa azul, con la etiqueta «San Patricio»"
             },
             {
               "src": "assets/img/sacristia/patena-2.jpg",
-              "pie": "Bolsa amarilla"
+              "pie": "Patena en su bolsa amarilla"
             },
             {
               "src": "assets/img/sacristia/patena-3.jpg",
-              "pie": "Bolsa estampada"
+              "pie": "Patena en su bolsa estampada"
             }
           ],
           "verificar": false
@@ -121,7 +121,7 @@
           "fotos": [
             {
               "src": "assets/img/sacristia/caja-terciopelo.jpg",
-              "pie": "La caja abierta"
+              "pie": "Lienzo con una cruz con rayos, en la caja de terciopelo"
             }
           ],
           "verificar": true
@@ -137,7 +137,7 @@
           "fotos": [
             {
               "src": "assets/img/sacristia/caja-4a-comunidad.jpg",
-              "pie": "La caja abierta"
+              "pie": "Lienzo doblado, en la caja de la 4ª Comunidad"
             }
           ],
           "verificar": true
@@ -154,7 +154,7 @@
           "fotos": [
             {
               "src": "assets/img/sacristia/caja-cuadros.jpg",
-              "pie": "La caja abierta"
+              "pie": "Dos paños en la caja de cuadritos: uno de toalla con encaje y otro con una cruz"
             }
           ],
           "verificar": true
@@ -179,7 +179,7 @@
           "fotos": [
             {
               "src": "assets/img/sacristia/lata-2a-comunidad.jpg",
-              "pie": "La lata abierta"
+              "pie": "Lienzo con cruces bordadas, en la lata de la 2ª Comunidad"
             }
           ],
           "verificar": true
@@ -195,7 +195,7 @@
           "fotos": [
             {
               "src": "assets/img/sacristia/caja-flores.jpg",
-              "pie": "La caja abierta"
+              "pie": "Lienzos con una cruz bordada, en la caja de flores"
             }
           ],
           "verificar": true
@@ -211,7 +211,7 @@
           "fotos": [
             {
               "src": "assets/img/sacristia/caja-purificadores.jpg",
-              "pie": "La caja abierta"
+              "pie": "Purificadores doblados, en su caja"
             }
           ],
           "verificar": false
@@ -227,7 +227,7 @@
           "fotos": [
             {
               "src": "assets/img/sacristia/caja-crema.jpg",
-              "pie": "La caja abierta"
+              "pie": "Paños con encaje, en la caja color crema"
             }
           ],
           "verificar": true
@@ -255,7 +255,13 @@
               "pie": "El cáliz ya guardado en su bolsa"
             }
           ],
-          "verificar": false
+          "verificar": false,
+          "fotosFicha": [
+            {
+              "src": "assets/img/sacristia/armario.jpg",
+              "pie": "Cáliz del armario, al sacarlo de su bolsa"
+            }
+          ]
         },
         {
           "x": 28,
@@ -287,7 +293,16 @@
             "corporal"
           ],
           "fotos": [],
-          "verificar": false
+          "verificar": false,
+          "fotosFicha": [
+            {
+              "src": "assets/img/sacristia/mesa.jpg",
+              "pie": "La mesa, guardada de pie"
+            }
+          ],
+          "elementosFicha": [
+            "credencia"
+          ]
         }
       ]
     }

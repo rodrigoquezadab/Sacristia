@@ -221,7 +221,17 @@
               "caliz",
               "purificador"
             ],
-            "fuente": "Práctica de nuestra comunidad"
+            "fuente": "Práctica de nuestra comunidad",
+            "fotos": [
+              {
+                "src": "assets/img/sacristia/copa-2.jpg",
+                "pie": "Cáliz de la bolsa con cierre"
+              },
+              {
+                "src": "assets/img/sacristia/copa-3.jpg",
+                "pie": "Cáliz dorado por dentro"
+              }
+            ]
           },
           {
             "titulo": "Lo que va fuera del corporal",

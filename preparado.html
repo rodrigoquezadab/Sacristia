@@ -53,7 +53,7 @@
 <script src="assets/js/app.js"></script>
 <script>
   renderSelectorModo(document.getElementById('selector-modo'));
-  let escenas = [], elementos = {}, comparacion = null;
+  let escenas = [], elementos = {}, comparacion = null, sacristia = null;
 
   // Pasos para llegar a la foto final, esquema de la mesa y lista de lo necesario
   function preparacion(pr) {
@@ -68,7 +68,7 @@
       c.appendChild(el('p', 'text-sm mt-0.5', p.texto));
       if (p.aviso) c.appendChild(el('p', 'mt-2 text-sm rounded-lg border border-amber-300 bg-amber-50 p-2', '💡 ' + p.aviso));
       if (p.imagen) { const im = el('img', 'mt-2 w-40 rounded-lg'); im.src = p.imagen; im.alt = p.pie; im.loading = 'lazy'; c.appendChild(im); c.appendChild(el('p', 'text-xs text-gray-500 mt-1', p.pie)); }
-      const fp = p.elementos.map(id => elementos[id]).filter(Boolean).map(e => (e.fotos || []).find(f => f.modo === 'camino')).filter(f => f && !p.imagen);
+      const fp = p.elementos.map(id => elementos[id]).filter(Boolean).map(e => (e.fotos || []).find(f => f.modo === 'camino')).filter(f => f && !p.imagen).concat(p.fotos || []);
       if (fp.length) { const g = el('div', 'mt-2 flex flex-wrap gap-2'); fp.forEach(f => { const im = el('img', 'w-24 h-24 object-cover rounded-lg'); im.src = f.src; im.alt = f.pie; im.title = f.pie; im.loading = 'lazy'; g.appendChild(im); }); c.appendChild(g); }
       const pie = el('p', 'mt-2 text-xs text-gray-500');
       p.elementos.filter(id => elementos[id]).forEach(id => { const a = el('a', 'text-liturgia underline mr-3', elementos[id].nombre.split(' (')[0]); a.href = 'elementos.html#' + id; pie.appendChild(a); });
@@ -149,6 +149,7 @@
         box.appendChild(el('p', '', e.camino.texto));
         ficha.appendChild(box);
       }
+      const det = bloqueDetalles(detallesDe(sacristia, e.id)); if (det) ficha.appendChild(det);
       const a = el('a', 'inline-block mt-2 text-sm text-liturgia underline', 'Ver ficha completa →'); a.href = 'elementos.html#' + e.id;
       ficha.appendChild(a);
     }
@@ -238,8 +239,10 @@
   document.addEventListener('modo-cambiado', render);
   Promise.all([
     fetch('data/escenas.json?v=' + Date.now()).then(r => r.json()),
-    fetch('data/elementos.json?v=' + Date.now()).then(r => r.json())
-  ]).then(([es, el_]) => {
+    fetch('data/elementos.json?v=' + Date.now()).then(r => r.json()),
+    fetch('data/sacristia.json?v=' + Date.now()).then(r => r.json())
+  ]).then(([es, el_, sa]) => {
+    sacristia = sa;
     escenas = es.escenas; comparacion = es.comparacion;
     el_.elementos.forEach(e => elementos[e.id] = e);
     render();

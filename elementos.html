@@ -56,7 +56,7 @@
 <script src="assets/js/app.js"></script>
 <script>
   renderSelectorModo(document.getElementById('selector-modo'));
-  let datos = null;
+  let datos = null, sacristia = null;
   let categoria = 'todas';
 
   function chip(id, texto) {
@@ -117,6 +117,7 @@
       cmp.appendChild(el('p', 'mt-1 text-gray-600', otro.que));
       cuerpo.appendChild(cmp);
     }
+    const det = bloqueDetalles(detallesDe(sacristia, e.id)); if (det) cuerpo.appendChild(det);
     const pie = el('div', 'mt-auto pt-3 text-xs text-gray-500 space-y-0.5');
     if (e.fuente) pie.appendChild(el('p', '', 'Fuente: ' + e.fuente));
     const g = modo !== 'general' && e.dondeSeGuarda;
@@ -157,7 +158,8 @@
 
   document.getElementById('buscar').addEventListener('input', render);
   document.addEventListener('modo-cambiado', render);
-  fetch('data/elementos.json?v=' + Date.now()).then(r => r.json()).then(d => { datos = d; render(); })
+  Promise.all(['elementos', 'sacristia'].map(n => fetch(`data/${n}.json?v=` + Date.now()).then(r => r.json())))
+    .then(([d, s]) => { datos = d; sacristia = s; render(); if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); } })
     .catch(err => { document.getElementById('lista').innerHTML = '<p class="text-red-700">No se pudieron cargar los elementos.</p>'; console.error(err); });
 </script>
 </body>

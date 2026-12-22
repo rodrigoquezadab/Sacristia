@@ -87,10 +87,10 @@
     const fuera = el('div', 'grid grid-cols-3 gap-2 mb-3');
     pr.fueraCorporal.forEach(x => fuera.appendChild(el('span', 'text-xs text-center rounded-lg bg-sky-100 border border-sky-300 p-2 flex items-center justify-center', x)));
     const cor = el('div', 'rounded-lg border-2 border-dashed border-camino bg-white p-3');
-    cor.appendChild(el('p', 'text-xs font-bold text-camino mb-2', 'Corporal'));
+    cor.appendChild(el('p', 'text-xs font-bold text-camino mb-2', 'Corporal extendido'));
     const sobre = el('div', 'grid grid-cols-2 gap-2');
     pr.sobreCorporal.forEach(x => sobre.appendChild(el('span', 'text-xs text-center rounded-lg bg-orange-100 border border-orange-300 p-3 flex items-center justify-center', x)));
-    cor.appendChild(sobre); mesa.appendChild(fuera); mesa.appendChild(cor); esq.appendChild(mesa);
+    cor.appendChild(sobre); mesa.appendChild(fuera); mesa.appendChild(cor); if (pr.paraElAltar) mesa.appendChild(el('p', 'mt-3 text-xs text-center font-semibold rounded-lg bg-white border-2 border-camino text-camino p-3', pr.paraElAltar + ' → se lleva al altar en la presentación de los dones')); esq.appendChild(mesa);
     esq.appendChild(el('p', 'mt-1 text-xs text-gray-500', 'El esquema muestra qué va dentro y qué va fuera del corporal, no el lugar exacto de cada cosa.'));
     dos.appendChild(esq);
 

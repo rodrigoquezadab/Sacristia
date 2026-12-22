@@ -270,6 +270,29 @@
           "verificar": true
         }
       ]
+    },
+    {
+      "id": "mesa",
+      "titulo": "La mesa",
+      "modo": "camino",
+      "imagen": "assets/img/sacristia/mesa.jpg",
+      "angosta": true,
+      "intro": "Es lo primero que se pone al preparar la celebración.",
+      "puntos": [
+        {
+          "x": 62,
+          "y": 45,
+          "nombre": "Mesa de la credencia",
+          "texto": "El tablero blanco se guarda de pie. Se arma, se cubre con un mantel y encima se extiende el corporal.",
+          "elementos": [
+            "credencia",
+            "mantel-credencia",
+            "corporal"
+          ],
+          "fotos": [],
+          "verificar": false
+        }
+      ]
     }
   ]
 }

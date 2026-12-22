@@ -85,7 +85,7 @@
     sec.appendChild(el('h2', 'text-xl font-bold text-camino', s.titulo));
     sec.appendChild(el('p', 'mt-1 text-gray-600 text-sm max-w-3xl', s.intro));
     const grid = el('div', 'mt-3 grid gap-5 md:grid-cols-[3fr_2fr] items-start');
-    const marco = el('div', 'relative rounded-xl overflow-hidden border border-orange-300');
+    const marco = el('div', 'relative rounded-xl overflow-hidden border border-orange-300' + (s.angosta ? ' max-w-xs' : ''));
     const img = el('img', 'w-full block'); img.src = s.imagen; img.alt = s.titulo; marco.appendChild(img);
     const panel = el('div', 'bg-white rounded-xl border border-gray-200 p-4');
     const ficha = el('div'); ficha.appendChild(el('p', 'text-gray-500 text-sm', 'Toca un número en la foto o un nombre de la lista.'));

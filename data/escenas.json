@@ -174,7 +174,99 @@
           "x": 66.0,
           "y": 11.0
         }
-      ]
+      ],
+      "preparacion": {
+        "titulo": "Cómo se prepara, paso a paso",
+        "pasos": [
+          {
+            "titulo": "La mesa",
+            "texto": "Es lo primero que se pone. Será la credencia.",
+            "elementos": [
+              "credencia"
+            ],
+            "fuente": "Práctica de nuestra comunidad",
+            "imagen": "assets/img/sacristia/mesa.jpg",
+            "pie": "La mesa, guardada de pie"
+          },
+          {
+            "titulo": "El mantel",
+            "texto": "La mesa se cubre con un mantel.",
+            "elementos": [
+              "mantel-credencia"
+            ],
+            "fuente": "Práctica de nuestra comunidad"
+          },
+          {
+            "titulo": "El corporal",
+            "texto": "Sobre el mantel se extiende un corporal. Encima de él van los vasos sagrados.",
+            "elementos": [
+              "corporal"
+            ],
+            "fuente": "Práctica de nuestra comunidad"
+          },
+          {
+            "titulo": "Las dos patenas con el pan",
+            "texto": "Sobre el corporal se ponen dos patenas, cada una con su pan. Uno de los panes debe partirse en 28 o 36 pedazos.",
+            "elementos": [
+              "patena",
+              "pan-camino"
+            ],
+            "fuente": "Práctica de nuestra comunidad",
+            "aviso": "Si el pan está caliente, pongan una toalla de papel entre el pan y la patena. Así el pan no se humedece ni se pega."
+          },
+          {
+            "titulo": "Los dos cálices",
+            "texto": "También sobre el corporal. Uno es ancho; el otro, de menor diámetro, es el que usa el sacerdote. Cada cáliz va con su purificador.",
+            "elementos": [
+              "caliz",
+              "purificador"
+            ],
+            "fuente": "Práctica de nuestra comunidad"
+          },
+          {
+            "titulo": "Lo que va fuera del corporal",
+            "texto": "Las dos jarras con agua, el lavabo y un manutergio.",
+            "elementos": [
+              "jarras-agua",
+              "lavabo",
+              "manutergio"
+            ],
+            "fuente": "Práctica de nuestra comunidad"
+          },
+          {
+            "titulo": "El otro corporal",
+            "texto": "Tengan listo un segundo corporal. Se pone sobre el altar en la presentación de los dones.",
+            "elementos": [
+              "corporal"
+            ],
+            "fuente": "IGMR 139 (el corporal se pone sobre el altar al preparar los dones); práctica de nuestra comunidad"
+          }
+        ],
+        "sobreCorporal": [
+          "Patena con pan",
+          "Patena con pan",
+          "Cáliz ancho + purificador",
+          "Cáliz del sacerdote + purificador"
+        ],
+        "fueraCorporal": [
+          "Dos jarras con agua",
+          "Lavabo",
+          "Manutergio"
+        ],
+        "lista": [
+          "1 mesa",
+          "1 mantel",
+          "2 corporales: uno para la credencia y otro para el altar",
+          "2 patenas",
+          "2 panes",
+          "2 cálices: el ancho y el del sacerdote",
+          "2 purificadores",
+          "2 jarras con agua",
+          "1 lavabo",
+          "1 manutergio",
+          "Toallas de papel, por si el pan está caliente"
+        ]
+      }
     }
   ]
 }

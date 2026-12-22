@@ -53,6 +53,10 @@
         "texto": "en la repisa o en el armario, en bolsas de tela",
         "lugar": "repisa",
         "verificar": true
+      },
+      "camino": {
+        "texto": "Se preparan dos cálices sobre el corporal: uno ancho y otro de menor diámetro, que es el que usa el sacerdote. Cada uno va con su purificador.",
+        "verificar": false
       }
     },
     {
@@ -78,8 +82,8 @@
       "paraQue": "Sostiene el pan (la hostia grande del sacerdote o el pan que se parte) que se consagra.",
       "fuente": "IGMR 118; IGMR 331",
       "camino": {
-        "texto": "En las comunidades se usa una patena grande para el pan ácimo de mayor tamaño que se parte y se distribuye.",
-        "verificar": true
+        "texto": "Se ponen dos patenas grandes, cada una con su pan, sobre el corporal. Si el pan está caliente, se pone una toalla de papel entre el pan y la patena para que no se humedezca ni se pegue.",
+        "verificar": false
       },
       "imagen": "assets/img/elementos/patena.jpg",
       "imagenVerificar": true,
@@ -143,6 +147,10 @@
         "texto": "en la repisa, en las cajas de los lienzos",
         "lugar": "cajas",
         "verificar": true
+      },
+      "camino": {
+        "texto": "Se usan dos: uno se extiende sobre el mantel de la credencia, debajo de las patenas y los cálices; el otro se pone sobre el altar en la presentación de los dones.",
+        "verificar": false
       }
     },
     {
@@ -161,6 +169,10 @@
       "dondeSeGuarda": {
         "texto": "en la repisa, en la caja «Purificadores» y en la de la 4ª Comunidad",
         "lugar": "cajas",
+        "verificar": false
+      },
+      "camino": {
+        "texto": "Cada cáliz va acompañado de su propio purificador.",
         "verificar": false
       }
     },
@@ -194,6 +206,10 @@
         "texto": "en la repisa, en la caja de cuadritos",
         "lugar": "cajas",
         "verificar": true
+      },
+      "camino": {
+        "texto": "Se pone uno, fuera del corporal, junto al lavabo y las jarras con agua.",
+        "verificar": false
       }
     },
     {
@@ -226,7 +242,11 @@
         "termino": "mappa",
         "explica": "mantel, paño"
       },
-      "pista": "Cubre, por dignidad, la mesa donde se dejan los objetos para la Misa."
+      "pista": "Cubre, por dignidad, la mesa donde se dejan los objetos para la Misa.",
+      "camino": {
+        "texto": "Cubre toda la mesa. Sobre el mantel se extiende el corporal.",
+        "verificar": false
+      }
     },
     {
       "id": "vinajeras",
@@ -267,6 +287,10 @@
       "raizJudia": {
         "texto": "Los sacerdotes del Templo se lavaban las manos antes de servir al altar. En la Misa, el lavabo expresa el deseo de purificación interior.",
         "cita": "Ex 30,17–21; IGMR 76"
+      },
+      "camino": {
+        "texto": "Va fuera del corporal, junto a las dos jarras con agua y el manutergio.",
+        "verificar": false
       }
     },
     {
@@ -279,8 +303,8 @@
       "fuente": "Purificación de los vasos con agua: IGMR 279. Uso de las dos jarras: práctica de las comunidades del Camino",
       "compara": "vinajeras",
       "camino": {
-        "texto": "En la celebración de la comunidad el agua se prepara en dos jarras, en lugar de la vinajera de agua y la jarra del lavabo. Al final, con esa agua se purifican los vasos sagrados.",
-        "verificar": true
+        "texto": "Son dos y van fuera del corporal: una es para el cáliz y la otra para el lavado de manos. Al final, con esa agua se purifican los vasos sagrados.",
+        "verificar": false
       },
       "imagen": "assets/img/elementos/jarras-agua.jpg",
       "imagenVerificar": true,
@@ -325,8 +349,8 @@
       "fuente": "IGMR 321 (el pan debe parecer verdadero alimento y poder partirse); Estatutos del Camino Neocatecumenal, art. 13",
       "compara": "hostia",
       "camino": {
-        "texto": "El sacristán lo recibe ya preparado y lo deja sobre la patena en la credencia. Cómo se hace el pan se tratará más adelante.",
-        "verificar": true
+        "texto": "Se ponen dos panes, cada uno en su patena. Uno de ellos debe partirse en 28 o 36 pedazos. Cómo se hace el pan se tratará más adelante.",
+        "verificar": false
       },
       "imagen": "assets/img/elementos/pan.jpg",
       "imagenVerificar": true,
@@ -396,6 +420,15 @@
       "latin": {
         "termino": "credentia / abacus",
         "explica": "mesa auxiliar"
+      },
+      "camino": {
+        "texto": "Es una mesa que se arma para la celebración: es lo primero que se pone. Se cubre con un mantel y encima se extiende un corporal.",
+        "verificar": false
+      },
+      "dondeSeGuarda": {
+        "texto": "la mesa se guarda de pie, junto a los atriles de madera",
+        "lugar": "mesa",
+        "verificar": true
       }
     },
     {

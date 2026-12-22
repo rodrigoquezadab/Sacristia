@@ -33,8 +33,12 @@
           ],
           "camino": [
             {
-              "texto": "Lo que se prepara en la mesa o credencia de la comunidad (pan, vino, vasos) se completará con las imágenes y las indicaciones del equipo de catequistas responsable.",
-              "verificar": true
+              "texto": "Primero se pone la mesa, se cubre con un mantel y encima se extiende un corporal. Sobre el corporal van dos patenas con pan y dos cálices, cada uno con su purificador.",
+              "fuente": "Práctica de nuestra comunidad"
+            },
+            {
+              "texto": "Fuera del corporal van las dos jarras con agua, el lavabo y un manutergio. Se tiene listo otro corporal para el altar, en la presentación de los dones.",
+              "fuente": "Práctica de nuestra comunidad"
             }
           ]
         },
@@ -52,8 +56,8 @@
           ],
           "camino": [
             {
-              "texto": "En las comunidades se usa un pan ácimo de mayor tamaño, que se parte y se distribuye. Su elaboración y las cantidades deben confirmarse con el equipo responsable.",
-              "verificar": true
+              "texto": "Se usan dos panes ácimos grandes, cada uno en su patena. Uno debe partirse en 28 o 36 pedazos. Si el pan está caliente, se pone una toalla de papel debajo para que no se humedezca ni se pegue.",
+              "fuente": "Práctica de nuestra comunidad"
             }
           ]
         },
@@ -81,7 +85,17 @@
           "Jarra, jofaina y manutergio para el lavabo"
         ],
         "camino": [
-          "Elementos propios de la mesa de la comunidad (por completar con las imágenes)"
+          "1 mesa",
+          "1 mantel",
+          "2 corporales: uno para la credencia y otro para el altar",
+          "2 patenas",
+          "2 panes",
+          "2 cálices: el ancho y el del sacerdote",
+          "2 purificadores",
+          "2 jarras con agua",
+          "1 lavabo",
+          "1 manutergio",
+          "Toallas de papel, por si el pan está caliente"
         ]
       },
       "imagenes": [

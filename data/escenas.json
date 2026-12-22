@@ -212,7 +212,21 @@
               "pan-camino"
             ],
             "fuente": "Práctica de nuestra comunidad",
-            "aviso": "Si el pan está caliente, pongan una toalla de papel entre el pan y la patena. Así el pan no se humedece ni se pega."
+            "aviso": "Si el pan está caliente, pongan una toalla de papel entre el pan y la patena. Así el pan no se humedece ni se pega.",
+            "fotos": [
+              {
+                "src": "assets/img/sacristia/patena-1.jpg",
+                "pie": "Patena en su bolsa azul"
+              },
+              {
+                "src": "assets/img/sacristia/patena-2.jpg",
+                "pie": "Patena en su bolsa amarilla"
+              },
+              {
+                "src": "assets/img/sacristia/patena-3.jpg",
+                "pie": "Patena en su bolsa estampada"
+              }
+            ]
           },
           {
             "titulo": "Los dos cálices",

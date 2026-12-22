@@ -81,6 +81,27 @@
     }
   }
 
+  // Todas las fotos de lo que hay en ese lugar, siempre a la vista
+  function fotosDentro(s) {
+    const grupos = s.puntos.map((p, k) => ({ p, k, fotos: [...(p.fotosFicha || []), ...p.fotos].filter(f => f.src !== s.imagen) })).filter(g => g.fotos.length);
+    if (!grupos.length) return null;
+    const box = el('div', 'fotos-dentro mt-5');
+    box.appendChild(el('h3', 'font-bold text-camino', 'Fotos de lo que hay en cada número'));
+    grupos.forEach(({ p, k, fotos }) => {
+      box.appendChild(el('h4', 'mt-4 mb-2 text-sm font-semibold', `${k + 1}. ${p.nombre}`));
+      const g = el('div', 'grid grid-cols-2 md:grid-cols-3 gap-3');
+      fotos.forEach(f => {
+        const a = el('a', 'block bg-white rounded-xl border border-gray-200 overflow-hidden'); a.href = f.src; a.target = '_blank'; a.rel = 'noopener'; a.title = 'Ver la foto en grande';
+        const im = el('img', 'w-full aspect-[4/3] object-cover'); im.src = f.src; im.alt = f.pie; im.loading = 'lazy'; a.appendChild(im);
+        const c = el('span', 'block p-2 text-xs text-gray-600', f.pie); a.appendChild(c);
+        if (p.verificar) { const v = porConfirmar(); a.appendChild(v); v.classList.add('ml-2', 'mb-2'); }
+        g.appendChild(a);
+      });
+      box.appendChild(g);
+    });
+    return box;
+  }
+
   function lugar(s) {
     const sec = el('section', 'scroll-mt-4'); sec.id = s.id;
     sec.appendChild(el('h2', 'text-xl font-bold text-camino', s.titulo));
@@ -109,6 +130,7 @@
     panel.appendChild(ficha); panel.appendChild(el('hr', 'my-3'));
     panel.appendChild(el('p', 'text-xs font-semibold text-gray-600', 'En esta foto:')); panel.appendChild(lista);
     grid.appendChild(marco); grid.appendChild(panel); sec.appendChild(grid);
+    const dentro = fotosDentro(s); if (dentro) sec.appendChild(dentro);
     return sec;
   }
 

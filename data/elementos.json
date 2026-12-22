@@ -62,7 +62,8 @@
       "latin": {
         "termino": "calix paratus",
         "explica": "cáliz preparado"
-      }
+      },
+      "pista": "Así se lleva todo junto al altar: con la patena, la palia y el corporal encima."
     },
     {
       "id": "patena",
@@ -121,7 +122,8 @@
         "termino": "εἰλητόν",
         "translit": "eilētón",
         "explica": "lienzo que se despliega sobre el altar en la liturgia griega"
-      }
+      },
+      "pista": "Se extiende en el centro del altar, debajo del cáliz y la patena, para recoger las partículas del Cuerpo de Cristo que pudieran caer."
     },
     {
       "id": "purificador",
@@ -193,7 +195,8 @@
       "latin": {
         "termino": "mappa",
         "explica": "mantel, paño"
-      }
+      },
+      "pista": "Cubre, por dignidad, la mesa donde se dejan los objetos para la Misa."
     },
     {
       "id": "vinajeras",

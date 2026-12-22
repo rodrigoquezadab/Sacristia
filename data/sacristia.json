@@ -95,7 +95,7 @@
           "x": 80,
           "y": 42,
           "nombre": "Cajas de los lienzos",
-          "texto": "Los paños de cada comunidad: corporales, purificadores y manutergios. Más abajo, en «Las cajas de los lienzos», se ve qué hay en cada una.",
+          "texto": "Los paños de cada comunidad: corporales, purificadores y manutergios (para el secado de manos). Más abajo, en «Las cajas de los lienzos», se ve qué hay en cada una.",
           "elementos": [
             "corporal",
             "purificador",
@@ -151,7 +151,7 @@
           "x": 25,
           "y": 86,
           "nombre": "Caja de cuadritos",
-          "texto": "A la izquierda, un paño de toalla con encaje (parece un manutergio). A la derecha, un paño con una cruz bordada, y debajo, un lienzo grande bordado.",
+          "texto": "A la izquierda, un paño de toalla con encaje (parece un manutergio, para el secado de manos). A la derecha, un paño con una cruz bordada, y debajo, un lienzo grande bordado.",
           "elementos": [
             "manutergio",
             "corporal"
@@ -446,7 +446,7 @@
     }
   ],
   "regla": {
-    "propio": "Cada comunidad tiene sus propios paños: corporales, purificadores y manutergios. Están en cajas, y una misma caja puede tener paños distintos.",
+    "propio": "Cada comunidad tiene sus propios paños: corporales, purificadores y manutergios (para el secado de manos). Están en cajas, y una misma caja puede tener paños distintos.",
     "compartido": "Los cálices y las patenas los usan todas las comunidades.",
     "consejo": "Antes de preparar, busquen la caja de su comunidad. Al terminar, devuelvan los paños a esa misma caja.",
     "fuente": "Práctica de nuestra comunidad"
@@ -454,11 +454,11 @@
   "pendientes": [
     {
       "nombre": "Las cajas de las jarras con agua",
-      "texto": "Las dos jarras se guardan en sus cajas. Falta la foto de las cajas y anotar en qué lugar están.",
+      "texto": "Las dos jarras (una para el lavado de manos, otra para el vino y ambas para purificar) se guardan en sus cajas. Falta la foto de las cajas y anotar en qué lugar están.",
       "elemento": "jarras-agua"
     },
     {
-      "nombre": "La jofaina",
+      "nombre": "La jofaina (para el lavado de manos)",
       "texto": "Falta anotar dónde se guarda y tomarle una foto en su lugar.",
       "elemento": "lavabo"
     }

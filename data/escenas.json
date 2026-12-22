@@ -153,7 +153,7 @@
           "Vinajera del vino, entre un tercio y la mitad",
           "Vinajera del agua, llena a dos tercios como mínimo",
           "Platillo para las tapas de las vinajeras",
-          "Jarra con agua, jofaina y manutergio"
+          "Jarra con agua y jofaina (para el lavado de manos) y manutergio (para el secado de manos)"
         ],
         "cantidad": {
           "titulo": "Cuánto llenar las vinajeras",
@@ -181,7 +181,7 @@
       "id": "credencia-arriba",
       "titulo": "La credencia vista desde arriba",
       "modo": "general",
-      "intro": "Desde arriba se ve cómo se ordena todo: al centro el cáliz preparado, con la patena con la hostia grande, la palia y, encima de todo, el corporal doblado. Alrededor, las vinajeras, la jofaina y el copón.",
+      "intro": "Desde arriba se ve cómo se ordena todo: al centro el cáliz preparado, con la patena con la hostia grande, la palia y, encima de todo, el corporal doblado. Alrededor, las vinajeras, la jofaina (para el lavado de manos) y el copón.",
       "imagen": "assets/img/credencia/credencia-20260320-173102.jpg",
       "verificar": true,
       "puntos": [
@@ -281,7 +281,7 @@
       "id": "patenas-camino",
       "titulo": "Las patenas con el pan ácimo",
       "modo": "camino",
-      "intro": "En la celebración de la comunidad se prepara el pan ácimo grande sobre patenas, con los purificadores al lado. Arriba, detrás de la jofaina, está el cáliz ancho. En esta foto tiene el corporal encima, pero es mejor dejarlo doblado sobre la mesa, para que no se hunda en el cáliz; a la derecha, las dos jarras con agua (una para el cáliz y otra para el lavado de manos), tapadas por el manutergio.",
+      "intro": "En la celebración de la comunidad se prepara el pan ácimo grande sobre patenas, con los purificadores al lado. Arriba, detrás de la jofaina (para el lavado de manos), está el cáliz ancho. En esta foto tiene el corporal encima, pero es mejor dejarlo doblado sobre la mesa, para que no se hunda en el cáliz; a la derecha, las dos jarras con agua (una para el lavado de manos, otra para el vino y ambas para purificar), tapadas por el manutergio (para el secado de manos).",
       "imagen": "assets/img/credencia/credencia-20250524-183915.jpg",
       "verificar": true,
       "puntos": [
@@ -405,7 +405,7 @@
           },
           {
             "titulo": "Lo que va fuera del corporal",
-            "texto": "Las dos jarras con agua, la jofaina y un manutergio.",
+            "texto": "Las dos jarras con agua (una para el lavado de manos, otra para el vino y ambas para purificar), la jofaina (para el lavado de manos) y un manutergio (para el secado de manos).",
             "elementos": [
               "jarras-agua",
               "lavabo",
@@ -441,9 +441,9 @@
           "Cáliz del sacerdote + purificador"
         ],
         "fueraCorporal": [
-          "Dos jarras con agua",
-          "Jofaina",
-          "Manutergio"
+          "Dos jarras con agua: una para el lavado de manos, otra para el vino y ambas para purificar",
+          "Jofaina (para el lavado de manos)",
+          "Manutergio (para el secado de manos)"
         ],
         "lista": [
           "1 mesa",
@@ -454,14 +454,14 @@
           "Hostias suficientes, en una sola patena, para quienes no pueden comer el pan",
           "2 cálices: el del sacerdote y el ancho de los ministros de comunión",
           "2 purificadores",
-          "2 jarras con agua, cada una a la mitad como mínimo (ideal: tres cuartos)",
-          "1 jofaina",
-          "1 manutergio",
+          "2 jarras con agua, una para el lavado de manos, otra para el vino y ambas para purificar; cada una a la mitad como mínimo (ideal: tres cuartos)",
+          "1 jofaina (para el lavado de manos)",
+          "1 manutergio (para el secado de manos)",
           "2 botellas de vino, descorchadas antes de la liturgia",
           "1 descorchador",
           "Toallas de papel, por si el pan está caliente"
         ],
-        "nota": "Los corporales, purificadores y manutergios son de cada comunidad: usen los de la suya. Los cálices y las patenas son compartidos por todas.",
+        "nota": "Los corporales, purificadores y manutergios (para el secado de manos) son de cada comunidad: usen los de la suya. Los cálices y las patenas son compartidos por todas.",
         "paraElAltar": "Corporal para el altar, doblado sobre la mesa (no sobre el cáliz)",
         "enPatena": "En una sola patena, junto al pan: hostias para quienes no pueden comer el pan",
         "juntoMesa": "Junto a la mesa: dos botellas de vino, ya descorchadas",
@@ -470,18 +470,18 @@
           "fuente": "Práctica de nuestra comunidad",
           "niveles": [
             {
-              "nombre": "Jarra 1",
+              "nombre": "Jarra para el vino",
               "liquido": "agua",
               "min": 50,
               "max": 75,
-              "texto": "Por lo menos la mitad; idealmente, tres cuartos."
+              "texto": "Por lo menos la mitad; idealmente, tres cuartos. También se usa para purificar."
             },
             {
-              "nombre": "Jarra 2",
+              "nombre": "Jarra para el lavado de manos",
               "liquido": "agua",
               "min": 50,
               "max": 75,
-              "texto": "Igual que la otra."
+              "texto": "Igual que la otra. También se usa para purificar."
             }
           ],
           "nota": "Llevan más agua porque la superficie que hay que purificar es mayor: cálices y patenas más grandes."
@@ -552,16 +552,16 @@
         "titulo": "El agua",
         "general": "vinajeras",
         "camino": "jarras-agua",
-        "texto": "En la Misa va en una vinajera, llena a dos tercios como mínimo. En el Camino, en dos jarras, cada una a la mitad como mínimo o, idealmente, a tres cuartos."
+        "texto": "En la Misa va en una vinajera, llena a dos tercios como mínimo. En el Camino, en dos jarras (una para el lavado de manos, otra para el vino y ambas para purificar), cada una a la mitad como mínimo o, idealmente, a tres cuartos."
       },
       {
-        "titulo": "La jofaina",
+        "titulo": "La jofaina (para el lavado de manos)",
         "general": "lavabo",
         "camino": "lavabo",
         "texto": "Sirve para lo mismo: el lavado de manos del sacerdote."
       },
       {
-        "titulo": "El manutergio",
+        "titulo": "El manutergio (para el secado de manos)",
         "general": "manutergio",
         "camino": "manutergio",
         "texto": "Sirve para lo mismo: secarse las manos."
@@ -578,7 +578,7 @@
     {
       "modo": "camino",
       "src": "assets/img/credencia/credencia-20250524-183925.jpg",
-      "pie": "Las patenas con el pan, los purificadores y la jofaina, desde arriba"
+      "pie": "Las patenas con el pan, los purificadores y la jofaina (para el lavado de manos), desde arriba"
     },
     {
       "modo": "camino",
@@ -593,7 +593,7 @@
     {
       "modo": "general",
       "src": "assets/img/credencia/credencia-20260501-181622.jpg",
-      "pie": "Cáliz preparado, copón cubierto con la palia, jofaina y vaso con agua"
+      "pie": "Cáliz preparado, copón cubierto con la palia, jofaina (para el lavado de manos) y vaso con agua"
     },
     {
       "modo": "general",

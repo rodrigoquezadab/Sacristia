@@ -217,7 +217,7 @@
         const a = el('a', 'block text-xs text-liturgia'); a.href = 'elementos.html#' + f.id;
         const ff = fotosDe(f)[0];
         if (ff) { const im = el('img', 'w-full aspect-square object-cover rounded-lg'); im.src = ff.src; im.alt = ''; a.appendChild(im); }
-        a.appendChild(el('span', 'block mt-1 underline', f.nombre));
+        a.appendChild(el('span', 'block mt-1 underline', corto(f)));
         grid.appendChild(a);
       });
       card.appendChild(grid);

@@ -256,7 +256,7 @@
     },
     {
       "id": "manutergio",
-      "nombre": "Manutergio",
+      "nombre": "Manutergio (para el secado de manos)",
       "categoria": "lienzos",
       "que": "Toalla pequeña.",
       "paraQue": "Sirve para que el sacerdote se seque las manos después de lavárselas.",
@@ -271,19 +271,19 @@
         "verificar": false
       },
       "camino": {
-        "texto": "Se pone uno, fuera del corporal, junto a la jofaina y las jarras con agua.",
+        "texto": "Se pone uno, fuera del corporal, junto a la jofaina (para el lavado de manos) y las jarras con agua (una para el lavado de manos, otra para el vino y ambas para purificar).",
         "verificar": false
       },
       "fotos": [
         {
           "modo": "general",
           "src": "assets/img/elementos/manutergio.jpg",
-          "pie": "Sobre la jarra de la jofaina"
+          "pie": "Sobre la jarra con agua, junto a la jofaina (para el lavado de manos)"
         },
         {
           "modo": "camino",
           "src": "assets/img/elementos/manutergio-camino.jpg",
-          "pie": "Sobre las dos jarras con agua"
+          "pie": "Sobre las dos jarras con agua (una para el lavado de manos, otra para el vino y ambas para purificar)"
         }
       ]
     },
@@ -393,7 +393,7 @@
     },
     {
       "id": "lavabo",
-      "nombre": "Jofaina",
+      "nombre": "Jofaina (para el lavado de manos)",
       "categoria": "ofrendas",
       "que": "Recipiente ancho y poco profundo que recibe el agua del lavado de manos. Se usa con una jarra.",
       "paraQue": "Recibe el agua que el ministro vierte sobre las manos del sacerdote, después de presentar las ofrendas. Ese lavado de manos es el rito llamado «lavabo».",
@@ -408,19 +408,19 @@
         "cita": "Ex 30,17–21; IGMR 76"
       },
       "camino": {
-        "texto": "Va fuera del corporal, junto a las dos jarras con agua y el manutergio.",
+        "texto": "Va fuera del corporal, junto a las dos jarras con agua (una para el lavado de manos, otra para el vino y ambas para purificar) y el manutergio (para el secado de manos).",
         "verificar": false
       },
       "fotos": [
         {
           "modo": "general",
           "src": "assets/img/elementos/lavabo.jpg",
-          "pie": "Jofaina, jarra y manutergio"
+          "pie": "Jofaina y jarra (para el lavado de manos), y manutergio (para el secado de manos)"
         },
         {
           "modo": "camino",
           "src": "assets/img/elementos/lavabo-camino.jpg",
-          "pie": "Jofaina plateada"
+          "pie": "Jofaina plateada (para el lavado de manos)"
         }
       ],
       "pista": "Recibe el agua que el ministro vierte sobre las manos del sacerdote, después de presentar las ofrendas.",
@@ -432,15 +432,15 @@
     },
     {
       "id": "jarras-agua",
-      "nombre": "Jarras con agua",
+      "nombre": "Jarras con agua (una para el lavado de manos, otra para el vino y ambas para purificar)",
       "categoria": "ofrendas",
       "modo": "camino",
-      "que": "Dos jarras con agua que se dejan en la credencia, una junto a la otra.",
+      "que": "Dos jarras con agua que se dejan en la credencia, una junto a la otra: una para el lavado de manos, otra para el vino y ambas para purificar.",
       "paraQue": "Una sirve para poner agua en el cáliz junto con el vino y la otra para el lavado de manos. Después, esa misma agua se usa para purificar los vasos sagrados.",
       "fuente": "Purificación de los vasos con agua: IGMR 279. Uso de las dos jarras: práctica de las comunidades del Camino",
       "compara": "vinajeras",
       "camino": {
-        "texto": "Son dos y van fuera del corporal: una es para el cáliz y la otra para el lavado de manos. Al final, con esa agua se purifican los vasos sagrados.",
+        "texto": "Son dos y van fuera del corporal: una es para el lavado de manos y la otra para el vino, al que se le agrega un poco de agua en el cáliz. Al final, con el agua de ambas se purifican los vasos sagrados.",
         "verificar": false
       },
       "imagenVerificar": true,
@@ -456,7 +456,7 @@
         {
           "modo": "camino",
           "src": "assets/img/elementos/jarras-agua.jpg",
-          "pie": "Las dos jarras, tapadas por el manutergio"
+          "pie": "Las dos jarras, tapadas por el manutergio (para el secado de manos)"
         }
       ],
       "dondeSeGuarda": {
@@ -469,18 +469,18 @@
         "fuente": "Práctica de nuestra comunidad",
         "niveles": [
           {
-            "nombre": "Jarra 1",
+            "nombre": "Jarra para el vino",
             "liquido": "agua",
             "min": 50,
             "max": 75,
-            "texto": "Por lo menos la mitad; idealmente, tres cuartos."
+            "texto": "Por lo menos la mitad; idealmente, tres cuartos. También se usa para purificar."
           },
           {
-            "nombre": "Jarra 2",
+            "nombre": "Jarra para el lavado de manos",
             "liquido": "agua",
             "min": 50,
             "max": 75,
-            "texto": "Igual que la otra."
+            "texto": "Igual que la otra. También se usa para purificar."
           }
         ],
         "nota": "Llevan más agua porque la superficie que hay que purificar es mayor: cálices y patenas más grandes."
@@ -616,7 +616,7 @@
       "nombre": "Credencia",
       "categoria": "lugares",
       "que": "Mesa auxiliar al lado del altar.",
-      "paraQue": "Allí se deja preparado lo que se necesita para la Misa: cáliz, copones, vinajeras, jofaina, etc.",
+      "paraQue": "Allí se deja preparado lo que se necesita para la Misa: cáliz, copones, vinajeras, jofaina (para el lavado de manos), etc.",
       "fuente": "IGMR 118",
       "imagenVerificar": true,
       "latin": {

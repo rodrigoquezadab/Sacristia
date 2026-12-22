@@ -37,7 +37,7 @@
               "fuente": "Práctica de nuestra comunidad"
             },
             {
-              "texto": "Fuera del corporal van las dos jarras con agua, la jofaina y un manutergio. Se tiene listo otro corporal para el altar, en la presentación de los dones.",
+              "texto": "Fuera del corporal van las dos jarras con agua (una para el lavado de manos, otra para el vino y ambas para purificar), la jofaina (para el lavado de manos) y un manutergio (para el secado de manos). Se tiene listo otro corporal para el altar, en la presentación de los dones.",
               "fuente": "Práctica de nuestra comunidad"
             }
           ]
@@ -90,7 +90,7 @@
           "Cáliz, purificador, corporal y palia en la credencia",
           "Patena y copones con las hostias necesarias",
           "Vinajera del vino, entre un tercio y la mitad; vinajera del agua, a dos tercios como mínimo",
-          "Jarra, jofaina y manutergio para el lavado de manos"
+          "Jarra con agua y jofaina (para el lavado de manos) y manutergio (para el secado de manos)"
         ],
         "camino": [
           "1 mesa",
@@ -101,9 +101,9 @@
           "Hostias suficientes, en una sola patena, para quienes no pueden comer el pan",
           "2 cálices: el del sacerdote y el ancho de los ministros de comunión",
           "2 purificadores",
-          "2 jarras con agua, cada una a la mitad como mínimo (ideal: tres cuartos)",
-          "1 jofaina",
-          "1 manutergio",
+          "2 jarras con agua, una para el lavado de manos, otra para el vino y ambas para purificar; cada una a la mitad como mínimo (ideal: tres cuartos)",
+          "1 jofaina (para el lavado de manos)",
+          "1 manutergio (para el secado de manos)",
           "2 botellas de vino, descorchadas antes de la liturgia",
           "1 descorchador",
           "Toallas de papel, por si el pan está caliente"
@@ -130,7 +130,7 @@
         },
         {
           "src": "assets/img/credencia/credencia-20260320-173102.jpg",
-          "pie": "Credencia completa: cáliz cubierto, copón, vinajeras, jofaina y manutergio.",
+          "pie": "Credencia completa: cáliz cubierto, copón, vinajeras, jofaina (para el lavado de manos) y manutergio (para el secado de manos).",
           "modo": "general",
           "verificar": true
         },
@@ -154,7 +154,7 @@
         },
         {
           "src": "assets/img/credencia/credencia-20260320-173127.jpg",
-          "pie": "Credencia en vertical: jofaina, cáliz, vinajeras y platillo para las tapas.",
+          "pie": "Credencia en vertical: jofaina (para el lavado de manos), cáliz, vinajeras y platillo para las tapas.",
           "modo": "general",
           "verificar": true
         },
@@ -166,13 +166,13 @@
         },
         {
           "src": "assets/img/credencia/credencia-20260501-181622.jpg",
-          "pie": "Credencia con cáliz, purificadores, jofaina, vaso de agua y recipiente.",
+          "pie": "Credencia con cáliz, purificadores, jofaina (para el lavado de manos), vaso de agua y recipiente.",
           "modo": "general",
           "verificar": true
         },
         {
           "src": "assets/img/credencia/credencia-20260501-181920.jpg",
-          "pie": "Credencia preparada: cáliz con palia, copón con hostias, vinajeras, jofaina y recipiente.",
+          "pie": "Credencia preparada: cáliz con palia, copón con hostias, vinajeras, jofaina (para el lavado de manos) y recipiente.",
           "modo": "general",
           "verificar": true
         }

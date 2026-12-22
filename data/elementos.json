@@ -15,7 +15,7 @@
     },
     {
       "id": "ofrendas",
-      "nombre": "Ofrendas y lavabo (jofaina)",
+      "nombre": "Ofrendas y lavado de manos",
       "icono": "🫗",
       "intro": "Lo que se usa para presentar el vino y el agua, y para el lavado de las manos."
     },
@@ -254,7 +254,7 @@
       "nombre": "Manutergio",
       "categoria": "lienzos",
       "que": "Toalla pequeña.",
-      "paraQue": "Sirve para que el sacerdote se seque las manos en el lavabo.",
+      "paraQue": "Sirve para que el sacerdote se seque las manos después de lavárselas.",
       "imagenVerificar": true,
       "latin": {
         "termino": "manutergium",
@@ -266,14 +266,14 @@
         "verificar": true
       },
       "camino": {
-        "texto": "Se pone uno, fuera del corporal, junto al lavabo (jofaina) y las jarras con agua.",
+        "texto": "Se pone uno, fuera del corporal, junto a la jofaina y las jarras con agua.",
         "verificar": false
       },
       "fotos": [
         {
           "modo": "general",
           "src": "assets/img/elementos/manutergio.jpg",
-          "pie": "Sobre la jarra del lavabo (jofaina)"
+          "pie": "Sobre la jarra de la jofaina"
         },
         {
           "modo": "camino",
@@ -368,18 +368,18 @@
     },
     {
       "id": "lavabo",
-      "nombre": "Lavabo o jofaina",
+      "nombre": "Jofaina",
       "categoria": "ofrendas",
-      "que": "Una jarra con agua y un recipiente (jofaina o palangana) para recibirla.",
-      "paraQue": "Con ellos el sacerdote se lava las manos después de presentar las ofrendas.",
-      "fuente": "IGMR 118; IGMR 145",
+      "que": "Recipiente ancho y poco profundo que recibe el agua del lavado de manos. Se usa con una jarra.",
+      "paraQue": "Recibe el agua que el ministro vierte sobre las manos del sacerdote, después de presentar las ofrendas. Ese lavado de manos es el rito llamado «lavabo».",
+      "fuente": "IGMR 76; 118; 145",
       "imagenVerificar": true,
       "latin": {
         "termino": "lavabo",
-        "explica": "«lavaré»: primera palabra del salmo que se rezaba al lavarse las manos"
+        "explica": "«lavaré»: no es el nombre del recipiente, sino del rito; es la primera palabra del salmo que se rezaba al lavarse las manos (Sal 25,6 en la Vulgata)"
       },
       "raizJudia": {
-        "texto": "Los sacerdotes del Templo se lavaban las manos antes de servir al altar. En la Misa, el lavabo expresa el deseo de purificación interior.",
+        "texto": "Los sacerdotes del Templo se lavaban las manos antes de servir al altar. En la Misa, el lavado de manos expresa el deseo de purificación interior.",
         "cita": "Ex 30,17–21; IGMR 76"
       },
       "camino": {
@@ -397,7 +397,8 @@
           "src": "assets/img/elementos/lavabo-camino.jpg",
           "pie": "Jofaina plateada"
         }
-      ]
+      ],
+      "pista": "Recibe el agua que el ministro vierte sobre las manos del sacerdote, después de presentar las ofrendas."
     },
     {
       "id": "jarras-agua",
@@ -551,7 +552,7 @@
       "nombre": "Credencia",
       "categoria": "lugares",
       "que": "Mesa auxiliar al lado del altar.",
-      "paraQue": "Allí se deja preparado lo que se necesita para la Misa: cáliz, copones, vinajeras, lavabo (jofaina), etc.",
+      "paraQue": "Allí se deja preparado lo que se necesita para la Misa: cáliz, copones, vinajeras, jofaina, etc.",
       "fuente": "IGMR 118",
       "imagenVerificar": true,
       "latin": {

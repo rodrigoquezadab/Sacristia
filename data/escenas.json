@@ -45,7 +45,7 @@
       "id": "credencia-arriba",
       "titulo": "La credencia vista desde arriba",
       "modo": "general",
-      "intro": "Desde arriba se ve cómo se ordena todo: al centro el cáliz preparado, con la patena con la hostia grande, la palia y, encima de todo, el corporal doblado. Alrededor, las vinajeras, el lavabo (jofaina) y el copón.",
+      "intro": "Desde arriba se ve cómo se ordena todo: al centro el cáliz preparado, con la patena con la hostia grande, la palia y, encima de todo, el corporal doblado. Alrededor, las vinajeras, la jofaina y el copón.",
       "imagen": "assets/img/credencia/credencia-20260320-173102.jpg",
       "verificar": true,
       "puntos": [
@@ -130,7 +130,7 @@
       "id": "patenas-camino",
       "titulo": "Las patenas con el pan ácimo",
       "modo": "camino",
-      "intro": "En la celebración de la comunidad se prepara el pan ácimo grande sobre patenas, con los purificadores al lado. Arriba, sobre el lavabo (jofaina), está el cáliz con su palia y el corporal encima; a la derecha, las dos jarras con agua (una para el cáliz y otra para el lavado de manos), tapadas por el manutergio.",
+      "intro": "En la celebración de la comunidad se prepara el pan ácimo grande sobre patenas, con los purificadores al lado. Arriba, sobre la jofaina, está el cáliz con su palia y el corporal encima; a la derecha, las dos jarras con agua (una para el cáliz y otra para el lavado de manos), tapadas por el manutergio.",
       "imagen": "assets/img/credencia/credencia-20250524-183915.jpg",
       "verificar": true,
       "puntos": [
@@ -225,7 +225,7 @@
           },
           {
             "titulo": "Lo que va fuera del corporal",
-            "texto": "Las dos jarras con agua, el lavabo (jofaina) y un manutergio.",
+            "texto": "Las dos jarras con agua, la jofaina y un manutergio.",
             "elementos": [
               "jarras-agua",
               "lavabo",
@@ -250,7 +250,7 @@
         ],
         "fueraCorporal": [
           "Dos jarras con agua",
-          "Lavabo (jofaina)",
+          "Jofaina",
           "Manutergio"
         ],
         "lista": [
@@ -262,7 +262,7 @@
           "2 cálices: el ancho y el del sacerdote",
           "2 purificadores",
           "2 jarras con agua",
-          "1 lavabo (jofaina)",
+          "1 jofaina",
           "1 manutergio",
           "Toallas de papel, por si el pan está caliente"
         ]
@@ -323,7 +323,7 @@
         "texto": "En la Misa, el agua para el cáliz va en una vinajera. En el Camino, en una de las dos jarras."
       },
       {
-        "titulo": "El lavabo o jofaina",
+        "titulo": "La jofaina",
         "general": "lavabo",
         "camino": "lavabo",
         "texto": "Sirve para lo mismo: el lavado de manos del sacerdote."

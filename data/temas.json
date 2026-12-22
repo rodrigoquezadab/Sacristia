@@ -37,7 +37,7 @@
               "fuente": "Práctica de nuestra comunidad"
             },
             {
-              "texto": "Fuera del corporal van las dos jarras con agua, el lavabo (jofaina) y un manutergio. Se tiene listo otro corporal para el altar, en la presentación de los dones.",
+              "texto": "Fuera del corporal van las dos jarras con agua, la jofaina y un manutergio. Se tiene listo otro corporal para el altar, en la presentación de los dones.",
               "fuente": "Práctica de nuestra comunidad"
             }
           ]
@@ -82,7 +82,7 @@
           "Cáliz, purificador, corporal y palia en la credencia",
           "Patena y copones con las hostias necesarias",
           "Vinajeras con vino y agua",
-          "Jarra, jofaina y manutergio para el lavabo"
+          "Jarra, jofaina y manutergio para el lavado de manos"
         ],
         "camino": [
           "1 mesa",
@@ -93,7 +93,7 @@
           "2 cálices: el ancho y el del sacerdote",
           "2 purificadores",
           "2 jarras con agua",
-          "1 lavabo (jofaina)",
+          "1 jofaina",
           "1 manutergio",
           "Toallas de papel, por si el pan está caliente"
         ]
@@ -101,7 +101,7 @@
       "imagenes": [
         {
           "src": "assets/img/credencia/credencia-20250524-183915.jpg",
-          "pie": "Panes ácimos grandes sobre patenas, con purificadores y recipientes para el lavabo (jofaina).",
+          "pie": "Panes ácimos grandes sobre patenas, con purificadores y recipientes para el lavado de manos.",
           "modo": "camino",
           "verificar": true
         },
@@ -119,7 +119,7 @@
         },
         {
           "src": "assets/img/credencia/credencia-20260320-173102.jpg",
-          "pie": "Credencia completa: cáliz cubierto, copón, vinajeras, lavabo (jofaina) y manutergio.",
+          "pie": "Credencia completa: cáliz cubierto, copón, vinajeras, jofaina y manutergio.",
           "modo": "general",
           "verificar": true
         },
@@ -143,7 +143,7 @@
         },
         {
           "src": "assets/img/credencia/credencia-20260320-173127.jpg",
-          "pie": "Credencia en vertical: lavabo (jofaina), cáliz, vinajeras y platillo para las tapas.",
+          "pie": "Credencia en vertical: jofaina, cáliz, vinajeras y platillo para las tapas.",
           "modo": "general",
           "verificar": true
         },
@@ -155,13 +155,13 @@
         },
         {
           "src": "assets/img/credencia/credencia-20260501-181622.jpg",
-          "pie": "Credencia con cáliz, purificadores, lavabo (jofaina), vaso de agua y recipiente.",
+          "pie": "Credencia con cáliz, purificadores, jofaina, vaso de agua y recipiente.",
           "modo": "general",
           "verificar": true
         },
         {
           "src": "assets/img/credencia/credencia-20260501-181920.jpg",
-          "pie": "Credencia preparada: cáliz con palia, copón con hostias, vinajeras, lavabo (jofaina) y recipiente.",
+          "pie": "Credencia preparada: cáliz con palia, copón con hostias, vinajeras, jofaina y recipiente.",
           "modo": "general",
           "verificar": true
         }

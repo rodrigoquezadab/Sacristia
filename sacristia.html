@@ -61,7 +61,7 @@
     ficha.innerHTML = '';
     ficha.appendChild(el('p', 'text-xs text-gray-500', `Número ${k + 1}`));
     ficha.appendChild(el('h3', 'text-lg font-bold text-camino pr-8', p.nombre));
-    if (p.de) ficha.appendChild(etiquetaDe(p.de));
+    if (p.de === 'todas') ficha.appendChild(etiquetaDe(p.de));
     if (p.verificar) ficha.appendChild(porConfirmar());
     ficha.appendChild(el('p', 'mt-1 text-sm', p.texto));
     p.fotos.forEach(f => {

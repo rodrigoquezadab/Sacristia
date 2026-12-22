@@ -128,7 +128,7 @@
             }
           ],
           "verificar": true,
-          "de": "pendiente"
+          "de": "comunidad"
         },
         {
           "x": 38,
@@ -145,7 +145,7 @@
             }
           ],
           "verificar": true,
-          "de": "4ª Comunidad"
+          "de": "comunidad"
         },
         {
           "x": 25,
@@ -163,7 +163,7 @@
             }
           ],
           "verificar": true,
-          "de": "pendiente"
+          "de": "comunidad"
         },
         {
           "x": 61,
@@ -173,7 +173,7 @@
           "elementos": [],
           "fotos": [],
           "verificar": true,
-          "de": "2ª Comunidad"
+          "de": "comunidad"
         },
         {
           "x": 86,
@@ -190,7 +190,7 @@
             }
           ],
           "verificar": true,
-          "de": "2ª Comunidad"
+          "de": "comunidad"
         },
         {
           "x": 78,
@@ -207,7 +207,7 @@
             }
           ],
           "verificar": true,
-          "de": "pendiente"
+          "de": "comunidad"
         },
         {
           "x": 60,
@@ -224,7 +224,7 @@
             }
           ],
           "verificar": false,
-          "de": "pendiente"
+          "de": "comunidad"
         },
         {
           "x": 73,
@@ -241,7 +241,7 @@
             }
           ],
           "verificar": true,
-          "de": "pendiente"
+          "de": "comunidad"
         }
       ]
     },

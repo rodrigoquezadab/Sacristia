@@ -120,13 +120,9 @@ function bloqueFotos(fotos, clase = '') {
   return g;
 }
 
-// De quién es lo guardado: de todas las comunidades, de una, o por confirmar
+// Los vasos son compartidos por todas las comunidades; los paños, de cada una
 function etiquetaDe(de) {
-  if (!de) return null;
-  const [t, c] = de === 'todas' ? ['Compartido por todas las comunidades', 'bg-emerald-100 text-emerald-800']
-    : de === 'pendiente' ? ['Falta saber de qué comunidad es', 'bg-amber-100 text-amber-800']
-    : ['De la ' + de, 'bg-orange-100 text-camino'];
-  return el('span', 'inline-block mt-0.5 mr-1 text-xs px-1.5 rounded ' + c, t);
+  return de === 'todas' ? el('span', 'inline-block mt-0.5 mr-1 text-xs px-1.5 rounded bg-emerald-100 text-emerald-800', 'Compartido por todas las comunidades') : null;
 }
 
 // Fotos de detalle de un elemento guardado en la sacristía del Camino.
@@ -150,7 +146,6 @@ function bloqueDetalles(fotos) {
     const a = el('a', 'block min-w-0'); a.href = f.src; a.target = '_blank'; a.rel = 'noopener'; a.title = 'Ver la foto en grande';
     const im = el('img', 'w-full aspect-[4/3] object-cover rounded'); im.src = f.src; im.alt = f.pie; im.loading = 'lazy';
     a.appendChild(im); a.appendChild(el('span', 'block mt-1 text-xs text-gray-600', f.pie));
-    if (f.de && f.de !== 'todas' && f.de !== 'pendiente') a.appendChild(etiquetaDe(f.de));
     if (f.verificar) a.appendChild(el('span', 'inline-block mt-0.5 text-xs bg-amber-100 text-amber-800 px-1.5 rounded', '⚠️ Por confirmar'));
     g.appendChild(a);
   });

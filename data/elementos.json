@@ -1,5 +1,5 @@
 {
-  "nota": "Nivel básico: nombres de los elementos litúrgicos, qué son y para qué sirven. 'camino' indica lo propio del Camino Neocatecumenal (se muestra en los modos Ambos y Camino). 'dondeSeGuarda' queda vacío hasta definir las condiciones locales de la sacristía. 'imagen' se completará con fotos de la parroquia. 'latin' y 'griego' dan el nombre en esas lenguas con una explicación breve; en griego se usa el término de la liturgia griega o la palabra de la que viene el nombre, y se omite cuando no hay un equivalente claro. 'raizJudia' es una referencia muy breve a la tradición judía, con cita bíblica y leída desde la fe de la Iglesia católica; solo donde hay una raíz bíblica clara.",
+  "nota": "Nivel básico: nombres de los elementos litúrgicos, qué son y para qué sirven. 'camino' indica lo propio del Camino Neocatecumenal (se muestra en los modos Ambos y Camino). 'dondeSeGuarda' indica el lugar en la sacristía del Camino (ver sacristia.json); sin ese dato, el sitio dice «por definir». 'imagen' se completará con fotos de la parroquia. 'latin' y 'griego' dan el nombre en esas lenguas con una explicación breve; en griego se usa el término de la liturgia griega o la palabra de la que viene el nombre, y se omite cuando no hay un equivalente claro. 'raizJudia' es una referencia muy breve a la tradición judía, con cita bíblica y leída desde la fe de la Iglesia católica; solo donde hay una raíz bíblica clara.",
   "categorias": [
     {
       "id": "vasos",
@@ -48,6 +48,11 @@
       "raizJudia": {
         "texto": "En la cena de Pascua judía se bendice la «copa de bendición». Jesús tomó la copa en la Última Cena; en la Iglesia es la copa de la Nueva Alianza en su Sangre.",
         "cita": "Lc 22,20; 1 Cor 10,16"
+      },
+      "dondeSeGuarda": {
+        "texto": "en la repisa o en el armario, en bolsas de tela",
+        "lugar": "repisa",
+        "verificar": true
       }
     },
     {
@@ -86,6 +91,11 @@
         "termino": "δίσκος",
         "translit": "dískos",
         "explica": "disco, plato; nombre en la liturgia griega"
+      },
+      "dondeSeGuarda": {
+        "texto": "en la repisa, cada una en su bolsa de tela",
+        "lugar": "repisa",
+        "verificar": false
       }
     },
     {
@@ -105,6 +115,11 @@
         "termino": "πυξίς",
         "translit": "pyxís",
         "explica": "cajita de madera de boj; de ahí viene «píxide»"
+      },
+      "dondeSeGuarda": {
+        "texto": "en la repisa o en el armario, en bolsas de tela",
+        "lugar": "repisa",
+        "verificar": true
       }
     },
     {
@@ -123,7 +138,12 @@
         "translit": "eilētón",
         "explica": "lienzo que se despliega sobre el altar en la liturgia griega"
       },
-      "pista": "Se extiende en el centro del altar, debajo del cáliz y la patena, para recoger las partículas del Cuerpo de Cristo que pudieran caer."
+      "pista": "Se extiende en el centro del altar, debajo del cáliz y la patena, para recoger las partículas del Cuerpo de Cristo que pudieran caer.",
+      "dondeSeGuarda": {
+        "texto": "en la repisa, en las cajas de los lienzos",
+        "lugar": "cajas",
+        "verificar": true
+      }
     },
     {
       "id": "purificador",
@@ -137,6 +157,11 @@
       "latin": {
         "termino": "purificatorium",
         "explica": "lo que sirve para purificar"
+      },
+      "dondeSeGuarda": {
+        "texto": "en la repisa, en la caja «Purificadores» y en la de la 4ª Comunidad",
+        "lugar": "cajas",
+        "verificar": false
       }
     },
     {
@@ -164,6 +189,11 @@
       "latin": {
         "termino": "manutergium",
         "explica": "para secar las manos (manus, mano; tergere, secar)"
+      },
+      "dondeSeGuarda": {
+        "texto": "en la repisa, en la caja de cuadritos",
+        "lugar": "cajas",
+        "verificar": true
       }
     },
     {
@@ -347,6 +377,11 @@
       "raizJudia": {
         "texto": "El vino acompaña la cena pascual judía. En la Última Cena, Jesús hizo de él el signo de su Sangre derramada.",
         "cita": "Mt 26,27–29"
+      },
+      "dondeSeGuarda": {
+        "texto": "en la repisa, al fondo, detrás de las bolsas azules",
+        "lugar": "repisa",
+        "verificar": false
       }
     },
     {

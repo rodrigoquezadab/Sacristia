@@ -27,6 +27,7 @@
     <a href="preparado.html" class="text-blue-100 hover:text-white">1 · Así debe quedar</a>
     <a href="elementos.html" class="font-semibold underline underline-offset-4">2 · Los elementos</a>
     <a href="practica.html" class="text-blue-100 hover:text-white">3 · Quiz</a>
+    <a href="sacristia.html" class="text-blue-100 hover:text-white">4 · Dónde se guarda</a>
   </nav>
 </header>
 
@@ -117,7 +118,10 @@
     }
     const pie = el('div', 'mt-auto pt-3 text-xs text-gray-500 space-y-0.5');
     if (e.fuente) pie.appendChild(el('p', '', 'Fuente: ' + e.fuente));
-    pie.appendChild(el('p', 'italic', '📍 Dónde se guarda: ' + (e.dondeSeGuarda || 'por definir en nuestra sacristía')));
+    const g = modo !== 'general' && e.dondeSeGuarda;
+    const donde = el('p', 'italic', g ? `📍 En la sacristía del Camino: ${g.texto}. ` : '📍 Dónde se guarda: por definir en nuestra sacristía');
+    if (g) { const v = el('a', 'text-camino underline', 'Ver foto →'); v.href = 'sacristia.html#' + g.lugar; donde.appendChild(v); }
+    pie.appendChild(donde);
     cuerpo.appendChild(pie);
     c.appendChild(cuerpo);
     return c;

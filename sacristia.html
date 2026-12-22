@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sacristía · Dónde se guarda</title>
+  <meta name="description" content="Dónde se guarda cada elemento en la sacristía del Camino Neocatecumenal.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { liturgia: '#1E3A5F', camino: '#9A3412', pergamino: '#FAF7F0' } } } }</script>
+</head>
+<body class="bg-pergamino text-gray-800 min-h-screen flex flex-col">
+
+<header class="bg-liturgia text-white">
+  <div class="max-w-5xl mx-auto px-4 py-2 sm:py-4 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+    <!-- El logo y el nombre recargan el sitio -->
+    <a href="index.html" class="flex items-center gap-3" title="Ir al inicio">
+      <span class="text-2xl sm:text-3xl" aria-hidden="true">✝️</span>
+      <span>
+        <span class="block text-lg sm:text-xl font-bold leading-tight">Sacristía</span>
+        <span class="hidden sm:block text-xs text-blue-100">Curso básico para sacristanes y acólitos</span>
+      </span>
+    </a>
+    <div id="selector-modo" class="w-full sm:w-auto bg-white/95 rounded-full p-1 grid grid-cols-3 sm:flex gap-1"></div>
+  </div>
+  <nav class="max-w-5xl mx-auto px-4 pb-2 flex gap-4 overflow-x-auto whitespace-nowrap text-sm">
+    <a href="index.html" class="text-blue-100 hover:text-white">Inicio</a>
+    <a href="preparado.html" class="text-blue-100 hover:text-white">1 · Así debe quedar</a>
+    <a href="elementos.html" class="text-blue-100 hover:text-white">2 · Los elementos</a>
+    <a href="practica.html" class="text-blue-100 hover:text-white">3 · Quiz</a>
+    <a href="sacristia.html" class="font-semibold underline underline-offset-4">4 · Dónde se guarda</a>
+  </nav>
+</header>
+
+<main class="flex-1 max-w-5xl mx-auto px-4 py-8 w-full">
+  <h1 class="text-2xl md:text-3xl font-bold text-liturgia">Dónde se guarda</h1>
+  <p class="mt-2 max-w-3xl text-gray-600">La sacristía del Camino Neocatecumenal. <strong>Toca cada número</strong> para ver qué hay en ese lugar. Al terminar, cada cosa vuelve limpia y doblada a su sitio.</p>
+  <div id="escenas" class="mt-8 space-y-14"><p class="text-gray-500">Cargando…</p></div>
+</main>
+
+<footer class="text-center text-xs text-gray-500 py-6">
+  Lo marcado «Por confirmar» se identificó solo por la foto y aún debe revisarse.
+</footer>
+
+<!-- Hoja inferior para el teléfono -->
+<div id="hoja" class="md:hidden fixed inset-x-0 bottom-0 z-50 translate-y-full transition-transform duration-200 bg-white rounded-t-2xl shadow-[0_-8px_24px_rgba(0,0,0,0.15)] max-h-[60vh] overflow-y-auto" role="dialog" aria-label="Ficha del elemento" aria-hidden="true">
+  <div class="sticky top-0 bg-white flex justify-between items-center px-4 pt-3 pb-1">
+    <span class="w-10 h-1 rounded-full bg-gray-300 mx-auto" aria-hidden="true"></span>
+    <button id="hoja-cerrar" type="button" class="absolute right-3 top-2 text-2xl leading-none text-gray-500 w-10 h-10" aria-label="Cerrar">&times;</button>
+  </div>
+  <div id="hoja-contenido" class="px-4 pb-6"></div>
+</div>
+
+<script src="assets/js/app.js"></script>
+<script>
+  renderSelectorModo(document.getElementById('selector-modo'));
+  let lugares = [], elementos = {};
+  const corto = e => e.nombre.split(' (')[0];
+  const porConfirmar = () => el('span', 'inline-block mt-1 text-xs bg-amber-100 text-amber-800 px-1.5 rounded', '⚠️ Por confirmar');
+
+  function llenar(ficha, p, k) {
+    ficha.innerHTML = '';
+    ficha.appendChild(el('p', 'text-xs text-gray-500', `Número ${k + 1}`));
+    ficha.appendChild(el('h3', 'text-lg font-bold text-camino pr-8', p.nombre));
+    if (p.verificar) ficha.appendChild(porConfirmar());
+    ficha.appendChild(el('p', 'mt-1 text-sm', p.texto));
+    p.fotos.forEach(f => {
+      const fig = el('figure', 'mt-3');
+      const a = el('a', 'block'); a.href = f.src; a.target = '_blank'; a.rel = 'noopener';
+      const im = el('img', 'w-full max-h-72 object-cover rounded-lg'); im.src = f.src; im.alt = f.pie; a.appendChild(im);
+      fig.appendChild(a); fig.appendChild(el('figcaption', 'mt-1 text-xs text-gray-500', f.pie)); ficha.appendChild(fig);
+    });
+    const els = p.elementos.map(id => elementos[id]).filter(Boolean);
+    if (els.length) {
+      const q = el('p', 'mt-3 text-sm'); q.appendChild(el('span', 'text-gray-600', 'Ver la ficha: '));
+      els.forEach((e, j) => {
+        if (j) q.appendChild(document.createTextNode(' · '));
+        const a = el('a', 'text-liturgia underline', corto(e)); a.href = 'elementos.html#' + e.id; q.appendChild(a);
+      });
+      ficha.appendChild(q);
+    }
+  }
+
+  function lugar(s) {
+    const sec = el('section', 'scroll-mt-4'); sec.id = s.id;
+    sec.appendChild(el('h2', 'text-xl font-bold text-camino', s.titulo));
+    sec.appendChild(el('p', 'mt-1 text-gray-600 text-sm max-w-3xl', s.intro));
+    const grid = el('div', 'mt-3 grid gap-5 md:grid-cols-[3fr_2fr] items-start');
+    const marco = el('div', 'relative rounded-xl overflow-hidden border border-orange-300');
+    const img = el('img', 'w-full block'); img.src = s.imagen; img.alt = s.titulo; marco.appendChild(img);
+    const panel = el('div', 'bg-white rounded-xl border border-gray-200 p-4');
+    const ficha = el('div'); ficha.appendChild(el('p', 'text-gray-500 text-sm', 'Toca un número en la foto o un nombre de la lista.'));
+    const lista = el('ol', 'mt-2 space-y-1 text-sm'), marcas = [];
+
+    function mostrar(k) {
+      marcas.forEach((m, j) => m.classList.toggle('ring-4', j === k));
+      [...lista.children].forEach((li, j) => li.firstChild.classList.toggle('font-bold', j === k));
+      llenar(ficha, s.puntos[k], k);
+      // En el teléfono la ficha se abre como hoja inferior, con la foto a la vista
+      if (window.matchMedia('(max-width: 767px)').matches) { marco.scrollIntoView({ behavior: 'smooth', block: 'start' }); llenar(hojaContenido, s.puntos[k], k); hoja.scrollTop = 0; abrirHoja(); }
+    }
+    s.puntos.forEach((p, k) => {
+      const b = el('button', 'absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 text-xs sm:w-8 sm:h-8 sm:text-sm rounded-full bg-camino text-white font-bold shadow-lg border-2 border-white ring-yellow-300 hover:scale-110 transition', String(k + 1));
+      b.type = 'button'; b.style.left = p.x + '%'; b.style.top = p.y + '%'; b.setAttribute('aria-label', `${k + 1}: ${p.nombre}`);
+      b.addEventListener('click', () => mostrar(k)); marco.appendChild(b); marcas.push(b);
+      const li = el('li'), lb = el('button', 'text-left hover:underline', `${k + 1}. ${p.nombre}`); lb.type = 'button';
+      lb.addEventListener('click', () => mostrar(k)); li.appendChild(lb); lista.appendChild(li);
+    });
+    panel.appendChild(ficha); panel.appendChild(el('hr', 'my-3'));
+    panel.appendChild(el('p', 'text-xs font-semibold text-gray-600', 'En esta foto:')); panel.appendChild(lista);
+    grid.appendChild(marco); grid.appendChild(panel); sec.appendChild(grid);
+    return sec;
+  }
+
+  function render() {
+    const cont = document.getElementById('escenas'); cont.innerHTML = ''; cerrarHoja();
+    const ver = lugares.filter(s => !(s.modo === 'camino' && getModo() === 'general'));
+    if (!ver.length) cont.appendChild(el('p', 'bg-white border border-gray-200 rounded-xl p-4 text-gray-600', 'Las fotos que tenemos son de la sacristía del Camino Neocatecumenal. Elige «Ambos» o «Camino» arriba para verlas. La sacristía para la Misa universal está por agregar.'));
+    ver.forEach(s => cont.appendChild(lugar(s)));
+  }
+
+  const hoja = document.getElementById('hoja'), hojaContenido = document.getElementById('hoja-contenido');
+  function abrirHoja() { hoja.classList.remove('translate-y-full'); hoja.setAttribute('aria-hidden', 'false'); }
+  function cerrarHoja() { hoja.classList.add('translate-y-full'); hoja.setAttribute('aria-hidden', 'true'); }
+  document.getElementById('hoja-cerrar').addEventListener('click', cerrarHoja);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarHoja(); });
+  document.addEventListener('modo-cambiado', render);
+
+  Promise.all(['sacristia', 'elementos'].map(n => fetch(`data/${n}.json?v=` + Date.now()).then(r => r.json()))).then(([s, d]) => {
+    lugares = s.lugares; d.elementos.forEach(e => elementos[e.id] = e); render();
+    const destino = location.hash && document.getElementById(location.hash.slice(1));
+    if (destino) destino.scrollIntoView();
+  }).catch(err => { document.getElementById('escenas').innerHTML = '<p class="text-red-700">No se pudieron cargar las fotos.</p>'; console.error(err); });
+</script>
+</body>
+</html>

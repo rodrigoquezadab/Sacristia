@@ -1,0 +1,275 @@
+{
+  "nota": "Dónde se guardan los elementos en la sacristía del Camino Neocatecumenal. Cada punto dice qué hay en ese lugar, con fotos del interior. 'verificar' marca lo identificado solo por la foto.",
+  "lugares": [
+    {
+      "id": "repisa",
+      "titulo": "La repisa",
+      "modo": "camino",
+      "imagen": "assets/img/sacristia/repisa.jpg",
+      "intro": "Vista general. A la izquierda están los vasos en sus bolsas de tela y el vino; al centro, las patenas; a la derecha, las cajas con los lienzos.",
+      "puntos": [
+        {
+          "x": 14,
+          "y": 62,
+          "nombre": "Las dos bolsas azules",
+          "texto": "Están una sobre otra. Cada una guarda una copa plateada; la de abajo se ve dorada por dentro.",
+          "elementos": [
+            "caliz",
+            "copon"
+          ],
+          "fotos": [
+            {
+              "src": "assets/img/sacristia/bolsas.jpg",
+              "pie": "Las bolsas en la repisa"
+            },
+            {
+              "src": "assets/img/sacristia/copa-2.jpg",
+              "pie": "Bolsa de arriba, con cierre"
+            },
+            {
+              "src": "assets/img/sacristia/copa-3.jpg",
+              "pie": "Bolsa de abajo"
+            }
+          ],
+          "verificar": true
+        },
+        {
+          "x": 30,
+          "y": 40,
+          "nombre": "Botellas de vino",
+          "texto": "Las botellas están al fondo, detrás de las bolsas azules.",
+          "elementos": [
+            "vino"
+          ],
+          "fotos": [
+            {
+              "src": "assets/img/sacristia/bolsas.jpg",
+              "pie": "Las botellas, detrás de las bolsas"
+            }
+          ],
+          "verificar": true
+        },
+        {
+          "x": 42,
+          "y": 62,
+          "nombre": "Bolsa azul de cotelé",
+          "texto": "Guarda otra copa plateada, dorada por dentro. La bolsa lleva cosido «3ª Com.».",
+          "elementos": [
+            "caliz",
+            "copon"
+          ],
+          "fotos": [
+            {
+              "src": "assets/img/sacristia/copa-1.jpg",
+              "pie": "La copa dentro de la bolsa"
+            }
+          ],
+          "verificar": true
+        },
+        {
+          "x": 66,
+          "y": 61,
+          "nombre": "Bolsas de las patenas",
+          "texto": "Cada patena va en su propia bolsa de tela: una azul con borde dorado, una amarilla y una estampada. Están apiladas debajo de la caja de terciopelo.",
+          "elementos": [
+            "patena"
+          ],
+          "fotos": [
+            {
+              "src": "assets/img/sacristia/patena-1.jpg",
+              "pie": "Bolsa azul, con la etiqueta «San Patricio»"
+            },
+            {
+              "src": "assets/img/sacristia/patena-2.jpg",
+              "pie": "Bolsa amarilla"
+            },
+            {
+              "src": "assets/img/sacristia/patena-3.jpg",
+              "pie": "Bolsa estampada"
+            }
+          ],
+          "verificar": false
+        },
+        {
+          "x": 80,
+          "y": 42,
+          "nombre": "Cajas de los lienzos",
+          "texto": "Aquí están los corporales, purificadores y manutergios. Más abajo, en «Las cajas de los lienzos», se ve qué hay en cada una.",
+          "elementos": [
+            "corporal",
+            "purificador",
+            "manutergio"
+          ],
+          "fotos": [],
+          "verificar": false
+        }
+      ]
+    },
+    {
+      "id": "cajas",
+      "titulo": "Las cajas de los lienzos",
+      "modo": "camino",
+      "imagen": "assets/img/sacristia/cajas.jpg",
+      "intro": "Las mismas cajas, de frente. Toca cada número para ver qué hay adentro.",
+      "puntos": [
+        {
+          "x": 11,
+          "y": 50,
+          "nombre": "Caja azul de terciopelo",
+          "texto": "Un lienzo blanco doblado, con una cruz con rayos bordada. Parece un corporal.",
+          "elementos": [
+            "corporal"
+          ],
+          "fotos": [
+            {
+              "src": "assets/img/sacristia/caja-terciopelo.jpg",
+              "pie": "La caja abierta"
+            }
+          ],
+          "verificar": true
+        },
+        {
+          "x": 38,
+          "y": 62,
+          "nombre": "Caja de la 4ª Comunidad",
+          "texto": "Un purificador doblado. En un costado dice «4ª Comunidad».",
+          "elementos": [
+            "purificador"
+          ],
+          "fotos": [
+            {
+              "src": "assets/img/sacristia/caja-4a-comunidad.jpg",
+              "pie": "La caja abierta"
+            }
+          ],
+          "verificar": true
+        },
+        {
+          "x": 25,
+          "y": 86,
+          "nombre": "Caja de cuadritos",
+          "texto": "A la izquierda, un paño de toalla con encaje (parece un manutergio). A la derecha, un paño con una cruz bordada, y debajo, un lienzo grande bordado.",
+          "elementos": [
+            "manutergio",
+            "corporal"
+          ],
+          "fotos": [
+            {
+              "src": "assets/img/sacristia/caja-cuadros.jpg",
+              "pie": "La caja abierta"
+            }
+          ],
+          "verificar": true
+        },
+        {
+          "x": 61,
+          "y": 36,
+          "nombre": "Caja azul pequeña de la 2ª Comunidad",
+          "texto": "Todavía no hay foto de lo que guarda.",
+          "elementos": [],
+          "fotos": [],
+          "verificar": true
+        },
+        {
+          "x": 86,
+          "y": 46,
+          "nombre": "Lata de la 2ª Comunidad",
+          "texto": "Un lienzo blanco con una cruz grande y cuatro cruces pequeñas bordadas. Parece un corporal.",
+          "elementos": [
+            "corporal"
+          ],
+          "fotos": [
+            {
+              "src": "assets/img/sacristia/lata-2a-comunidad.jpg",
+              "pie": "La lata abierta"
+            }
+          ],
+          "verificar": true
+        },
+        {
+          "x": 78,
+          "y": 59,
+          "nombre": "Caja de flores",
+          "texto": "Lienzos blancos doblados; el de encima lleva una cruz bordada. Parecen corporales.",
+          "elementos": [
+            "corporal"
+          ],
+          "fotos": [
+            {
+              "src": "assets/img/sacristia/caja-flores.jpg",
+              "pie": "La caja abierta"
+            }
+          ],
+          "verificar": true
+        },
+        {
+          "x": 60,
+          "y": 71,
+          "nombre": "Caja «Purificadores»",
+          "texto": "Los purificadores, doblados y con encaje en el borde. La caja lleva su etiqueta.",
+          "elementos": [
+            "purificador"
+          ],
+          "fotos": [
+            {
+              "src": "assets/img/sacristia/caja-purificadores.jpg",
+              "pie": "La caja abierta"
+            }
+          ],
+          "verificar": false
+        },
+        {
+          "x": 73,
+          "y": 83,
+          "nombre": "Caja color crema",
+          "texto": "Más paños blancos con encaje, algunos en bolsas plásticas. Parecen purificadores.",
+          "elementos": [
+            "purificador"
+          ],
+          "fotos": [
+            {
+              "src": "assets/img/sacristia/caja-crema.jpg",
+              "pie": "La caja abierta"
+            }
+          ],
+          "verificar": true
+        }
+      ]
+    },
+    {
+      "id": "armario",
+      "titulo": "El armario",
+      "modo": "camino",
+      "imagen": "assets/img/sacristia/armario.jpg",
+      "intro": "En el armario se guardan otros vasos, también en bolsas de tela.",
+      "puntos": [
+        {
+          "x": 61,
+          "y": 42,
+          "nombre": "Copa en bolsa color crema",
+          "texto": "Una copa plateada, dorada por dentro. Se guarda acostada, en una bolsa con cordón.",
+          "elementos": [
+            "caliz",
+            "copon"
+          ],
+          "fotos": [
+            {
+              "src": "assets/img/sacristia/armario-cerrado.jpg",
+              "pie": "La copa ya guardada en su bolsa"
+            }
+          ],
+          "verificar": true
+        },
+        {
+          "x": 28,
+          "y": 66,
+          "nombre": "Bolsa color crema grande",
+          "texto": "Todavía no hay foto de lo que guarda.",
+          "elementos": [],
+          "fotos": [],
+          "verificar": true
+        }
+      ]
+    }
+  ]
+}

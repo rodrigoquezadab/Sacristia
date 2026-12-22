@@ -216,7 +216,7 @@
           },
           {
             "titulo": "Los dos cálices",
-            "texto": "También sobre el corporal. Uno es ancho; el otro, de menor diámetro, es el que usa el sacerdote. Cada cáliz va con su purificador.",
+            "texto": "También sobre el corporal. El del sacerdote, de menor diámetro, se saca de la bolsa crema del armario. El ancho, que usan los ministros de comunión, se saca de las bolsas azules de la repisa. Cada cáliz va con su purificador.",
             "elementos": [
               "caliz",
               "purificador"
@@ -224,12 +224,12 @@
             "fuente": "Práctica de nuestra comunidad",
             "fotos": [
               {
-                "src": "assets/img/sacristia/copa-2.jpg",
-                "pie": "Cáliz de la bolsa con cierre"
+                "src": "assets/img/elementos/caliz-sacerdote.jpg",
+                "pie": "Cáliz del sacerdote"
               },
               {
                 "src": "assets/img/sacristia/copa-3.jpg",
-                "pie": "Cáliz dorado por dentro"
+                "pie": "Cáliz de los ministros de comunión"
               }
             ]
           },
@@ -255,7 +255,7 @@
         "sobreCorporal": [
           "Patena con pan",
           "Patena con pan",
-          "Cáliz ancho + purificador",
+          "Cáliz de los ministros de comunión + purificador",
           "Cáliz del sacerdote + purificador"
         ],
         "fueraCorporal": [
@@ -269,7 +269,7 @@
           "2 corporales: uno para la credencia y otro para el altar",
           "2 patenas",
           "2 panes",
-          "2 cálices: el ancho y el del sacerdote",
+          "2 cálices: el del sacerdote y el ancho de los ministros de comunión",
           "2 purificadores",
           "2 jarras con agua",
           "1 jofaina",
@@ -313,7 +313,7 @@
         "titulo": "El cáliz",
         "general": "caliz",
         "camino": "caliz",
-        "texto": "En el Camino se preparan dos: uno ancho y otro de menor diámetro, que usa el sacerdote."
+        "texto": "En el Camino se preparan dos: el del sacerdote, de menor diámetro, y uno ancho, que usan los ministros de comunión."
       },
       {
         "titulo": "El purificador",

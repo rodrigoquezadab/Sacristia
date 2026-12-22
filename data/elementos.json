@@ -49,12 +49,12 @@
         "cita": "Lc 22,20; 1 Cor 10,16"
       },
       "dondeSeGuarda": {
-        "texto": "en la repisa y en el armario, cada uno en su bolsa de tela; son compartidos por todas las comunidades",
+        "texto": "el del sacerdote, en el armario, en su bolsa crema; los de los ministros de comunión, en la repisa, en bolsas azules. Son compartidos por todas las comunidades",
         "lugar": "repisa",
         "verificar": false
       },
       "camino": {
-        "texto": "Se preparan dos cálices sobre el corporal: uno ancho y otro de menor diámetro, que es el que usa el sacerdote. Cada uno va con su purificador.",
+        "texto": "Se preparan dos cálices sobre el corporal: el del sacerdote, de menor diámetro, y uno ancho, que usan los ministros de comunión. Cada uno va con su purificador.",
         "verificar": false
       },
       "fotos": [
@@ -66,7 +66,7 @@
         {
           "modo": "camino",
           "src": "assets/img/elementos/caliz-camino.jpg",
-          "pie": "Cáliz ancho plateado, con los lienzos encima"
+          "pie": "Cáliz ancho, el que usan los ministros de comunión, con los lienzos encima"
         }
       ]
     },

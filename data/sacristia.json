@@ -12,7 +12,7 @@
           "x": 14,
           "y": 62,
           "nombre": "Las dos bolsas azules",
-          "texto": "Están una sobre otra. Cada una guarda un cáliz plateado; el de abajo se ve dorado por dentro.",
+          "texto": "Están una sobre otra. Cada una guarda un cáliz de los que usan los ministros de comunión.",
           "elementos": [
             "caliz"
           ],
@@ -23,11 +23,11 @@
             },
             {
               "src": "assets/img/sacristia/copa-2.jpg",
-              "pie": "Cáliz de la bolsa con cierre"
+              "pie": "Cáliz de los ministros de comunión (bolsa con cierre)"
             },
             {
               "src": "assets/img/sacristia/copa-3.jpg",
-              "pie": "Cáliz de la bolsa de abajo, dorado por dentro"
+              "pie": "Cáliz de los ministros de comunión (bolsa de abajo)"
             }
           ],
           "verificar": false,
@@ -53,14 +53,14 @@
           "x": 42,
           "y": 62,
           "nombre": "Bolsa azul de cotelé",
-          "texto": "Guarda otro cáliz plateado, dorado por dentro. La bolsa lleva cosido «3ª Com.».",
+          "texto": "Guarda otro cáliz de los que usan los ministros de comunión. La bolsa lleva cosido «3ª Com.», pero el cáliz es compartido.",
           "elementos": [
             "caliz"
           ],
           "fotos": [
             {
               "src": "assets/img/sacristia/copa-1.jpg",
-              "pie": "Cáliz de la bolsa de cotelé, dorado por dentro"
+              "pie": "Cáliz de los ministros de comunión (bolsa de cotelé)"
             }
           ],
           "verificar": false,
@@ -255,22 +255,22 @@
         {
           "x": 61,
           "y": 42,
-          "nombre": "Cáliz en bolsa color crema",
-          "texto": "Un cáliz plateado, dorado por dentro. Se guarda acostado, en una bolsa con cordón.",
+          "nombre": "Cáliz del sacerdote",
+          "texto": "Es el cáliz que usa el sacerdote, de menor diámetro. Se guarda acostado, en su bolsa color crema con cordón.",
           "elementos": [
             "caliz"
           ],
           "fotos": [
             {
               "src": "assets/img/sacristia/armario-cerrado.jpg",
-              "pie": "El cáliz ya guardado en su bolsa"
+              "pie": "El cáliz del sacerdote, ya guardado en su bolsa crema"
             }
           ],
           "verificar": false,
           "fotosFicha": [
             {
-              "src": "assets/img/sacristia/armario.jpg",
-              "pie": "Cáliz del armario, al sacarlo de su bolsa"
+              "src": "assets/img/elementos/caliz-sacerdote.jpg",
+              "pie": "Cáliz del sacerdote, al sacarlo de su bolsa crema"
             }
           ],
           "de": "todas"

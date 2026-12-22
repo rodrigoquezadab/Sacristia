@@ -22,7 +22,9 @@
         {
           "elemento": "corporal",
           "x": 44.5,
-          "y": 27.5
+          "y": 27.5,
+          "etiqueta": "Corporal, doblado",
+          "nota": "Aquí está doblado, encima de la palia. Se lleva al altar y ahí se extiende."
         },
         {
           "elemento": "palia",
@@ -50,6 +52,13 @@
           "y": 56.7
         },
         {
+          "elemento": "corporal",
+          "etiqueta": "Corporal, extendido",
+          "nota": "Aquí está extendido sobre el mantel, debajo del cáliz y del copón.",
+          "x": 36,
+          "y": 72
+        },
+        {
           "elemento": "mantel-credencia",
           "x": 26.2,
           "y": 88.3
@@ -61,12 +70,14 @@
       "titulo": "El cáliz preparado, capa por capa",
       "modo": "general",
       "imagen": "assets/img/credencia/credencia-20260320-173116.jpg",
-      "intro": "De lado se distingue cada capa: el cáliz, el purificador, la patena, la palia y, encima de todo, el corporal doblado.",
+      "intro": "De lado se distingue cada capa: el corporal extendido sobre el mantel, el cáliz, el purificador, la patena, la palia y, encima de todo, el corporal doblado.",
       "puntos": [
         {
           "elemento": "corporal",
           "x": 47,
-          "y": 12
+          "y": 12,
+          "etiqueta": "Corporal, doblado",
+          "nota": "Aquí está doblado, encima de la palia. Se lleva al altar y ahí se extiende."
         },
         {
           "elemento": "palia",
@@ -87,11 +98,28 @@
           "elemento": "caliz",
           "x": 42,
           "y": 61
+        },
+        {
+          "elemento": "corporal",
+          "etiqueta": "Corporal, extendido",
+          "nota": "Aquí está extendido sobre el mantel, debajo del cáliz y del copón.",
+          "x": 25,
+          "y": 80
         }
       ],
       "preparacion": {
         "titulo": "Cómo se prepara el cáliz, de abajo hacia arriba",
         "pasos": [
+          {
+            "titulo": "El corporal, extendido",
+            "texto": "Se extiende sobre el mantel de la credencia. Encima se ponen el cáliz y el copón.",
+            "elementos": [
+              "corporal"
+            ],
+            "imagen": "assets/img/elementos/corporal-extendido.jpg",
+            "pie": "El corporal bordado, extendido debajo del cáliz y del copón",
+            "fuente": "Práctica de nuestra parroquia"
+          },
           {
             "titulo": "El cáliz",
             "texto": "Se pone limpio y vacío. El vino y el agua van aparte, en las vinajeras.",
@@ -139,7 +167,8 @@
           "Palia",
           "Patena con la hostia grande",
           "Purificador",
-          "Cáliz"
+          "Cáliz",
+          "Corporal extendido"
         ],
         "tituloLista": "Revisen que esté todo en la credencia",
         "lista": [
@@ -148,7 +177,7 @@
           "1 purificador",
           "1 patena con la hostia grande",
           "1 palia",
-          "1 corporal",
+          "2 corporales: uno extendido debajo del cáliz y otro doblado encima",
           "Copón con las hostias necesarias",
           "Vinajera del vino, entre un tercio y la mitad",
           "Vinajera del agua, llena a dos tercios como mínimo",
@@ -181,14 +210,16 @@
       "id": "credencia-arriba",
       "titulo": "La credencia vista desde arriba",
       "modo": "general",
-      "intro": "Desde arriba se ve cómo se ordena todo: al centro el cáliz preparado, con la patena con la hostia grande, la palia y, encima de todo, el corporal doblado. Alrededor, las vinajeras, la jofaina (para el lavado de manos) y el copón.",
+      "intro": "Desde arriba se ve cómo se ordena todo sobre el corporal extendido: al centro el cáliz preparado, con la patena con la hostia grande, la palia y, encima de todo, el corporal doblado. Alrededor, las vinajeras, la jofaina (para el lavado de manos) y el copón.",
       "imagen": "assets/img/credencia/credencia-20260320-173102.jpg",
       "verificar": true,
       "puntos": [
         {
           "elemento": "corporal",
           "x": 48.8,
-          "y": 27.5
+          "y": 27.5,
+          "etiqueta": "Corporal, doblado",
+          "nota": "Aquí está doblado, encima de la palia. Se lleva al altar y ahí se extiende."
         },
         {
           "elemento": "palia",
@@ -226,6 +257,13 @@
           "y": 41.7
         },
         {
+          "elemento": "corporal",
+          "etiqueta": "Corporal, extendido",
+          "nota": "Aquí está extendido sobre el mantel, debajo del cáliz y del copón.",
+          "x": 33,
+          "y": 65
+        },
+        {
           "elemento": "mantel-credencia",
           "x": 18.8,
           "y": 79.2
@@ -253,7 +291,9 @@
         {
           "elemento": "corporal",
           "x": 36.5,
-          "y": 63
+          "y": 63,
+          "etiqueta": "Corporal, doblado",
+          "nota": "Aquí está doblado, encima de la palia. Se lleva al altar y ahí se extiende."
         },
         {
           "elemento": "palia",
@@ -274,6 +314,13 @@
           "elemento": "platillo-tapas",
           "x": 42.5,
           "y": 88.8
+        },
+        {
+          "elemento": "corporal",
+          "etiqueta": "Corporal, extendido",
+          "nota": "Aquí está extendido sobre el mantel, debajo del cáliz y del copón.",
+          "x": 49.5,
+          "y": 77
         }
       ]
     },
@@ -546,7 +593,7 @@
         "titulo": "El corporal",
         "general": "corporal",
         "camino": "corporal",
-        "texto": "En la Misa va doblado sobre la palia, encima del cáliz. En el Camino se usan dos: uno extendido en la credencia y otro doblado sobre la mesa, para el altar."
+        "texto": "En ambas se usan dos: uno extendido en la credencia y otro doblado, para el altar. En la Misa, el doblado va sobre la palia, encima del cáliz. En el Camino se deja sobre la mesa."
       },
       {
         "titulo": "El agua",

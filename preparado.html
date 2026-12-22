@@ -87,7 +87,7 @@
     if (pr.capas) {
       esq.appendChild(el('h4', 'font-bold ' + txt, 'Así queda, de arriba hacia abajo'));
       const pila = el('div', 'mt-2 rounded-xl border-2 border-gray-300 bg-gray-100 p-3 space-y-1.5');
-      pr.capas.forEach((x, k) => pila.appendChild(el('p', 'text-sm text-center font-semibold rounded-lg border p-2.5 ' + (k === pr.capas.length - 1 ? 'bg-amber-100 border-amber-400' : 'bg-white border-gray-300'), x)));
+      pr.capas.forEach(x => pila.appendChild(el('p', 'text-sm text-center font-semibold rounded-lg border p-2.5 ' + (x === 'Cáliz' ? 'bg-amber-100 border-amber-400' : 'bg-white border-gray-300'), x)));
       esq.appendChild(pila);
     } else {
     esq.appendChild(el('h4', 'font-bold text-camino', 'Qué va sobre el corporal y qué va fuera'));
@@ -150,7 +150,8 @@
       ficha.innerHTML = '';
       if (!e) { ficha.appendChild(el('p', 'text-gray-500', 'Elemento por definir.')); return; }
       ficha.appendChild(el('p', 'text-xs text-gray-500', `Número ${k + 1}`));
-      ficha.appendChild(el('h3', 'text-lg font-bold text-liturgia', e.nombre));
+      ficha.appendChild(el('h3', 'text-lg font-bold text-liturgia', p.etiqueta || e.nombre));
+      if (p.nota) ficha.appendChild(el('p', 'mt-1 text-sm font-semibold', p.nota));
       const fotos = fotosDe(e); if (fotos.length) ficha.appendChild(bloqueFotos(fotos, 'my-2 rounded-lg overflow-hidden border border-gray-200'));
       ficha.appendChild(bloqueLenguas(e));
       const q = el('p', 'mt-1 text-sm'); q.appendChild(el('strong', '', 'Qué es: ')); q.appendChild(document.createTextNode(e.que)); ficha.appendChild(q);
@@ -173,7 +174,7 @@
       const b = el('button', 'absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 text-xs sm:w-8 sm:h-8 sm:text-sm rounded-full text-white font-bold shadow-lg border-2 border-white ring-yellow-300 hover:scale-110 transition ' + (s.modo === 'camino' ? 'bg-camino' : 'bg-liturgia'), String(k + 1));
       b.type = 'button';
       b.style.left = p.x + '%'; b.style.top = p.y + '%';
-      const nombre = elementos[p.elemento] ? elementos[p.elemento].nombre : p.elemento;
+      const nombre = p.etiqueta ? p.etiqueta : elementos[p.elemento] ? elementos[p.elemento].nombre : p.elemento;
       b.setAttribute('aria-label', `${k + 1}: ${nombre}`);
       b.addEventListener('click', () => mostrar(k));
       marco.appendChild(b); marcadores.push(b);

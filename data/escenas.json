@@ -150,10 +150,31 @@
           "1 palia",
           "1 corporal",
           "Copón con las hostias necesarias",
-          "Vinajeras con el vino y el agua",
+          "Vinajera del vino, entre un tercio y la mitad",
+          "Vinajera del agua, llena a dos tercios como mínimo",
           "Platillo para las tapas de las vinajeras",
           "Jarra con agua, jofaina y manutergio"
-        ]
+        ],
+        "cantidad": {
+          "titulo": "Cuánto llenar las vinajeras",
+          "fuente": "Práctica de nuestra parroquia",
+          "niveles": [
+            {
+              "nombre": "Vino",
+              "liquido": "vino",
+              "min": 33,
+              "max": 50,
+              "texto": "Entre un tercio y la mitad. Es suficiente para una Misa en la que no se distribuye vino a los fieles."
+            },
+            {
+              "nombre": "Agua",
+              "liquido": "agua",
+              "min": 67,
+              "max": 100,
+              "texto": "Siempre llena a dos tercios, como mínimo, porque también se usa para purificar."
+            }
+          ]
+        }
       }
     },
     {
@@ -390,7 +411,8 @@
               "lavabo",
               "manutergio"
             ],
-            "fuente": "Práctica de nuestra comunidad"
+            "fuente": "Práctica de nuestra comunidad",
+            "aviso": "Cada jarra lleva agua por lo menos hasta la mitad o, idealmente, hasta tres cuartos, porque la superficie que hay que purificar es mayor."
           },
           {
             "titulo": "El corporal para el altar",
@@ -432,7 +454,7 @@
           "Hostias suficientes, en una sola patena, para quienes no pueden comer el pan",
           "2 cálices: el del sacerdote y el ancho de los ministros de comunión",
           "2 purificadores",
-          "2 jarras con agua",
+          "2 jarras con agua, cada una a la mitad como mínimo (ideal: tres cuartos)",
           "1 jofaina",
           "1 manutergio",
           "2 botellas de vino, descorchadas antes de la liturgia",
@@ -442,7 +464,28 @@
         "nota": "Los corporales, purificadores y manutergios son de cada comunidad: usen los de la suya. Los cálices y las patenas son compartidos por todas.",
         "paraElAltar": "Corporal para el altar, doblado sobre la mesa (no sobre el cáliz)",
         "enPatena": "En una sola patena, junto al pan: hostias para quienes no pueden comer el pan",
-        "juntoMesa": "Junto a la mesa: dos botellas de vino, ya descorchadas"
+        "juntoMesa": "Junto a la mesa: dos botellas de vino, ya descorchadas",
+        "cantidad": {
+          "titulo": "Cuánto llenar las dos jarras",
+          "fuente": "Práctica de nuestra comunidad",
+          "niveles": [
+            {
+              "nombre": "Jarra 1",
+              "liquido": "agua",
+              "min": 50,
+              "max": 75,
+              "texto": "Por lo menos la mitad; idealmente, tres cuartos."
+            },
+            {
+              "nombre": "Jarra 2",
+              "liquido": "agua",
+              "min": 50,
+              "max": 75,
+              "texto": "Igual que la otra."
+            }
+          ],
+          "nota": "Llevan más agua porque la superficie que hay que purificar es mayor: cálices y patenas más grandes."
+        }
       }
     }
   ],
@@ -509,7 +552,7 @@
         "titulo": "El agua",
         "general": "vinajeras",
         "camino": "jarras-agua",
-        "texto": "En la Misa, el agua para el cáliz va en una vinajera. En el Camino, en una de las dos jarras."
+        "texto": "En la Misa va en una vinajera, llena a dos tercios como mínimo. En el Camino, en dos jarras, cada una a la mitad como mínimo o, idealmente, a tres cuartos."
       },
       {
         "titulo": "La jofaina",

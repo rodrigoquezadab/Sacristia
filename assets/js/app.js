@@ -154,3 +154,26 @@ function bloqueDetalles(fotos) {
   box.appendChild(v);
   return box;
 }
+
+// Cuánto llenar cada jarra: el color fuerte es el mínimo y el claro llega hasta el máximo indicado
+function bloqueCantidad(c) {
+  if (!c) return null;
+  const box = el('div', 'mt-3 rounded-lg border border-gray-200 bg-white p-3');
+  box.appendChild(el('p', 'text-xs font-bold uppercase tracking-wide text-gray-600 mb-2', c.titulo));
+  const g = el('div', 'grid grid-cols-2 gap-3');
+  c.niveles.forEach(n => {
+    const col = el('div', 'min-w-0 text-center');
+    const vaso = el('div', 'relative mx-auto w-14 h-24 rounded-b-xl rounded-t border-2 border-gray-500 bg-white overflow-hidden');
+    vaso.setAttribute('role', 'img'); vaso.setAttribute('aria-label', `${n.nombre}: ${n.texto}`);
+    const [claro, fuerte] = n.liquido === 'vino' ? ['#E9B8C0', '#9F1239'] : ['#D3ECFB', '#38A3DC'];
+    [[n.max, claro], [n.min, fuerte]].forEach(([alto, color]) => { const f = el('div', 'absolute inset-x-0 bottom-0'); f.style.height = alto + '%'; f.style.background = color; vaso.appendChild(f); });
+    col.appendChild(vaso);
+    col.appendChild(el('p', 'mt-1 text-sm font-bold', n.nombre));
+    col.appendChild(el('p', 'text-xs text-gray-700', n.texto));
+    g.appendChild(col);
+  });
+  box.appendChild(g);
+  if (c.nota) box.appendChild(el('p', 'mt-2 text-xs text-gray-700', c.nota));
+  box.appendChild(el('p', 'mt-2 text-xs text-gray-500', 'Color fuerte: el mínimo. Color claro: hasta dónde se puede llenar. Fuente: ' + c.fuente));
+  return box;
+}

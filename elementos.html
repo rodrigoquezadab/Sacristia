@@ -117,6 +117,7 @@
       cmp.appendChild(el('p', 'mt-1 text-gray-600', otro.que));
       cuerpo.appendChild(cmp);
     }
+    const cant = bloqueCantidad(e.cantidad); if (cant) cuerpo.appendChild(cant);
     const det = bloqueDetalles(detallesDe(sacristia, e.id)); if (det) cuerpo.appendChild(det);
     const pie = el('div', 'mt-auto pt-3 text-xs text-gray-500 space-y-0.5');
     if (e.fuente) pie.appendChild(el('p', '', 'Fuente: ' + e.fuente));

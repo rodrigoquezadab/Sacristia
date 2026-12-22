@@ -103,6 +103,7 @@
     if (pr.juntoMesa) esq.appendChild(el('p', 'mt-2 text-xs text-center font-semibold rounded-lg bg-rose-50 border-2 border-rose-800 text-rose-900 p-3', '🍷 ' + pr.juntoMesa));
     esq.appendChild(el('p', 'mt-1 text-xs text-gray-500', 'El esquema muestra qué va dentro y qué va fuera del corporal, no el lugar exacto de cada cosa.'));
     }
+    const cant = bloqueCantidad(pr.cantidad); if (cant) esq.appendChild(cant);
     dos.appendChild(esq);
 
     const lis = el('div');
@@ -161,6 +162,7 @@
         box.appendChild(el('p', '', e.camino.texto));
         ficha.appendChild(box);
       }
+      const cant = bloqueCantidad(e.cantidad); if (cant) ficha.appendChild(cant);
       const det = bloqueDetalles(detallesDe(sacristia, e.id)); if (det) ficha.appendChild(det);
       const a = el('a', 'inline-block mt-2 text-sm text-liturgia underline', 'Ver ficha completa →'); a.href = 'elementos.html#' + e.id;
       ficha.appendChild(a);

@@ -354,7 +354,27 @@
           "pie": "Vino y agua, en su bandeja"
         }
       ],
-      "compara": "jarras-agua"
+      "compara": "jarras-agua",
+      "cantidad": {
+        "titulo": "Cuánto llenar las vinajeras",
+        "fuente": "Práctica de nuestra parroquia",
+        "niveles": [
+          {
+            "nombre": "Vino",
+            "liquido": "vino",
+            "min": 33,
+            "max": 50,
+            "texto": "Entre un tercio y la mitad. Es suficiente para una Misa en la que no se distribuye vino a los fieles."
+          },
+          {
+            "nombre": "Agua",
+            "liquido": "agua",
+            "min": 67,
+            "max": 100,
+            "texto": "Siempre llena a dos tercios, como mínimo, porque también se usa para purificar."
+          }
+        ]
+      }
     },
     {
       "id": "platillo-tapas",
@@ -443,6 +463,27 @@
         "texto": "en sus cajas; falta la foto y el lugar",
         "lugar": "pendientes",
         "verificar": true
+      },
+      "cantidad": {
+        "titulo": "Cuánto llenar las dos jarras",
+        "fuente": "Práctica de nuestra comunidad",
+        "niveles": [
+          {
+            "nombre": "Jarra 1",
+            "liquido": "agua",
+            "min": 50,
+            "max": 75,
+            "texto": "Por lo menos la mitad; idealmente, tres cuartos."
+          },
+          {
+            "nombre": "Jarra 2",
+            "liquido": "agua",
+            "min": 50,
+            "max": 75,
+            "texto": "Igual que la otra."
+          }
+        ],
+        "nota": "Llevan más agua porque la superficie que hay que purificar es mayor: cálices y patenas más grandes."
       }
     },
     {

@@ -1,0 +1,90 @@
+{
+  "titulo": "Después de la comunión: cómo se purifica",
+  "intro": "Purificar es recoger y consumir todo lo que queda del Cuerpo y la Sangre de Cristo en los vasos sagrados. Se hace con sumo cuidado, sin prisa y con reverencia, para que ninguna partícula salga de ellos.",
+  "quien": {
+    "titulo": "Quién purifica",
+    "texto": "Una persona designada y con conocimiento. La norma de la Iglesia nombra a tres:",
+    "fuente": "IGMR 279; Redemptionis Sacramentum 119",
+    "verificar": "La norma no nombra al ministro extraordinario de la comunión. Antes de encargarle la purificación, consulten al párroco qué está autorizado en la diócesis.",
+    "otros": "Los demás ayudan a preparar lo necesario y, una vez purificados los vasos, a trasladarlos y lavarlos.",
+    "nombrados": [
+      "El sacerdote",
+      "El diácono",
+      "El acólito instituido (el que recibió ese ministerio de la Iglesia; no es lo mismo que el monaguillo o quien ayuda en el altar)"
+    ]
+  },
+  "pasos": [
+    {
+      "titulo": "Consumir lo que queda",
+      "texto": "La Sangre de Cristo que haya quedado se bebe enseguida y por completo, en el altar. Las hostias consagradas se consumen o se llevan al sagrario. También se consume todo resto del pan consagrado.",
+      "elementos": [
+        "caliz"
+      ],
+      "fuente": "IGMR 163; 279"
+    },
+    {
+      "titulo": "Recoger las partículas",
+      "texto": "Sobre uno de los cálices, se pasa con cuidado el purificador por cada patena, para que toda partícula caiga dentro del cáliz. Se revisan también los dedos y el corporal.",
+      "elementos": [
+        "patena",
+        "purificador"
+      ],
+      "fuente": "IGMR 163; 278; 279"
+    },
+    {
+      "titulo": "Purificar con agua",
+      "texto": "Se echa agua de las jarras o de la vinajera en los vasos, para recoger lo que quede. Quien purifica bebe esa agua y después seca los vasos con el purificador.",
+      "elementos": [
+        "jarras-agua",
+        "vinajeras"
+      ],
+      "fuente": "IGMR 163; 279. Uso de las jarras: práctica de nuestra comunidad"
+    },
+    {
+      "titulo": "Dejar los purificadores",
+      "texto": "Los purificadores usados se depositan, con cuidado y dignidad, sobre alguno de los vasos sagrados. No se dejan sueltos ni se sacuden.",
+      "elementos": [
+        "purificador"
+      ],
+      "fuente": "Práctica de nuestra comunidad"
+    },
+    {
+      "titulo": "Llevar los vasos a la credencia",
+      "texto": "Cada cáliz y cada patena se lleva por separado, sin poner uno sobre otro, para lavarlos después.",
+      "elementos": [
+        "caliz",
+        "patena"
+      ],
+      "fuente": "Traslado a la credencia: IGMR 163. Uno por uno: práctica de nuestra comunidad"
+    },
+    {
+      "titulo": "Doblar los corporales",
+      "texto": "Al final se doblan, con sumo cuidado y dignidad, el corporal del altar y el de la credencia. Se doblan hacia dentro, para que cualquier partícula quede contenida, y así se trasladan.",
+      "elementos": [
+        "corporal"
+      ],
+      "fuente": "Práctica de nuestra comunidad"
+    },
+    {
+      "titulo": "Lavar los lienzos",
+      "texto": "El primer lavado de corporales y purificadores se hace a mano. Esa agua se vierte en el sacrario (la pila de la sacristía que desagua en la tierra) o sobre la tierra, en un lugar adecuado. Después se lavan del modo acostumbrado.",
+      "elementos": [
+        "corporal",
+        "purificador"
+      ],
+      "fuente": "Redemptionis Sacramentum 120; IGMR 334"
+    }
+  ],
+  "caida": {
+    "titulo": "Si cae una partícula fuera",
+    "pasos": [
+      "Recójanla enseguida, con reverencia, con un purificador.",
+      "Limpien el lugar con el purificador y agua de las jarras.",
+      "Si no se consume, pónganla en un cuenco o vaso con agua corriente, hasta que se disuelva por completo y ya no tenga apariencia de pan.",
+      "Viertan esa agua en el sacrario de la sacristía. Si no hay, sobre la tierra, en un lugar digno por donde no se camine: por ejemplo, para regar plantas dignas."
+    ],
+    "sangre": "Si se derrama la Sangre de Cristo, se lava el lugar con agua y esa agua se vierte en el sacrario.",
+    "nunca": "Nunca al alcantarillado, al lavaplatos, a la basura ni a otro lugar indigno.",
+    "fuente": "IGMR 280; 334; Redemptionis Sacramentum 107. Disolver en agua y verter en la tierra: normas de la Diócesis de Salt Lake City (2016) y práctica de nuestra comunidad"
+  }
+}

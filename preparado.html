@@ -53,7 +53,7 @@
 <script src="assets/js/app.js"></script>
 <script>
   renderSelectorModo(document.getElementById('selector-modo'));
-  let escenas = [], elementos = {}, comparacion = null, sacristia = null, masFotos = [];
+  let escenas = [], elementos = {}, comparacion = null, sacristia = null, purificacion = null, masFotos = [];
 
   // Pasos para llegar a la foto final, esquema de la mesa y lista de lo necesario
   function preparacion(pr, modo) {
@@ -246,6 +246,48 @@
     return sec;
   }
 
+  // Cómo se purifica después de la comunión: quién, pasos y qué hacer si cae una partícula
+  function purificar(d, modo) {
+    const sec = el('section', 'scroll-mt-4'); sec.id = 'purificar';
+    sec.appendChild(el('h2', 'text-xl font-bold text-liturgia', d.titulo));
+    sec.appendChild(el('p', 'text-sm mt-1 mb-3', d.intro));
+    const q = el('div', 'bg-white rounded-xl border-2 border-liturgia p-4');
+    q.appendChild(el('h3', 'font-bold text-liturgia', d.quien.titulo));
+    q.appendChild(el('p', 'text-sm mt-1', d.quien.texto));
+    const n = el('ul', 'mt-1 list-disc pl-5 text-sm font-semibold'); d.quien.nombrados.forEach(t => n.appendChild(el('li', '', t))); q.appendChild(n);
+    q.appendChild(el('p', 'text-sm mt-1', d.quien.otros));
+    q.appendChild(el('p', 'mt-2 text-sm rounded-lg border border-amber-300 bg-amber-50 p-2', '⚠️ Por verificar: ' + d.quien.verificar));
+    q.appendChild(el('p', 'mt-2 text-xs text-gray-500', 'Fuente: ' + d.quien.fuente));
+    sec.appendChild(q);
+    const ol = el('ol', 'mt-3 space-y-3');
+    d.pasos.forEach((p, k) => {
+      const li = el('li', 'bg-white rounded-xl border border-gray-200 p-4 flex gap-3');
+      li.appendChild(el('span', 'shrink-0 w-8 h-8 rounded-full text-white font-bold flex items-center justify-center bg-liturgia', String(k + 1)));
+      const c = el('div', 'min-w-0');
+      c.appendChild(el('h3', 'font-bold', p.titulo));
+      c.appendChild(el('p', 'text-sm mt-0.5', p.texto));
+      const g = el('div', 'mt-2 flex flex-wrap gap-2');
+      p.elementos.map(id => elementos[id]).filter(e => e && !(e.modo === 'camino' && modo === 'general')).forEach(e => fotosDe(e, modo).forEach(f => {
+        const a = el('a', 'block w-24'); a.href = 'elementos.html#' + e.id;
+        const im = el('img', 'w-24 h-24 object-cover rounded-lg'); im.src = f.src; im.alt = f.pie; im.loading = 'lazy';
+        a.appendChild(im); a.appendChild(el('span', 'block mt-1 text-xs text-liturgia underline', e.nombre.split(' (')[0])); g.appendChild(a);
+      }));
+      c.appendChild(g);
+      c.appendChild(el('p', 'mt-2 text-xs text-gray-500', 'Fuente: ' + p.fuente));
+      li.appendChild(c); ol.appendChild(li);
+    });
+    sec.appendChild(ol);
+    const x = el('div', 'mt-4 rounded-xl border-2 border-red-700 bg-red-50 p-4');
+    x.appendChild(el('h3', 'font-bold text-red-900', d.caida.titulo));
+    const l = el('ol', 'mt-2 list-decimal pl-5 space-y-1 text-sm');
+    d.caida.pasos.forEach(t => l.appendChild(el('li', '', t))); x.appendChild(l);
+    x.appendChild(el('p', 'mt-3 text-sm', d.caida.sangre));
+    x.appendChild(el('p', 'mt-3 text-sm font-bold text-red-900', '🚫 ' + d.caida.nunca));
+    x.appendChild(el('p', 'mt-2 text-xs text-gray-600', 'Fuente: ' + d.caida.fuente));
+    sec.appendChild(x);
+    return sec;
+  }
+
   function render() {
     const modo = getModo();
     const cont = document.getElementById('escenas');
@@ -257,6 +299,7 @@
       : [escenas[0], ...escenas.filter(s => s.modo === 'camino'), ...escenas.slice(1).filter(s => s.modo === 'general')];
     orden.forEach(s => cont.appendChild(escena(s)));
     if (modo !== 'general') cont.appendChild(comparar(comparacion));
+    cont.appendChild(purificar(purificacion, modo));
     const mas = masFotos.filter(f => modo === 'ambos' || f.modo === modo);
     if (mas.length) cont.appendChild(galeria(mas));
   }
@@ -272,12 +315,14 @@
   Promise.all([
     fetch('data/escenas.json?v=' + Date.now()).then(r => r.json()),
     fetch('data/elementos.json?v=' + Date.now()).then(r => r.json()),
-    fetch('data/sacristia.json?v=' + Date.now()).then(r => r.json())
-  ]).then(([es, el_, sa]) => {
-    sacristia = sa;
+    fetch('data/sacristia.json?v=' + Date.now()).then(r => r.json()),
+    fetch('data/purificacion.json?v=' + Date.now()).then(r => r.json())
+  ]).then(([es, el_, sa, pu]) => {
+    sacristia = sa; purificacion = pu;
     escenas = es.escenas; comparacion = es.comparacion; masFotos = es.masFotos || [];
     el_.elementos.forEach(e => elementos[e.id] = e);
     render();
+    if (location.hash) { const d = document.getElementById(location.hash.slice(1)); if (d) d.scrollIntoView(); }
   }).catch(err => { document.getElementById('escenas').innerHTML = '<p class="text-red-700">No se pudieron cargar las escenas.</p>'; console.error(err); });
 </script>
 </body>

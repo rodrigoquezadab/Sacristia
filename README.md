@@ -53,9 +53,13 @@ sacristia/
 
 Sitio estático (HTML + Tailwind CDN + JavaScript, sin compilar).
 
-- `index.html`: lista de preparaciones.
-- `tema.html?id=…`: cada preparación. La **norma general de la Iglesia** es la base y, en el mismo lugar, aparecen recuadros con **lo propio de las comunidades del Camino Neocatecumenal**. Un selector permite destacar *Misa parroquial*, *Camino* o *Ambos*: no son dos liturgias separadas.
-- `data/temas.json`: contenido de cada tema (secciones con `general` y `camino`, lista de verificación y fotos). Cada indicación lleva `fuente`; lo no confirmado lleva `"verificar": true`.
+- `index.html`: portada del curso.
+- `preparado.html`: así debe quedar la credencia, cómo se prepara, cómo se purifica y cómo se cuidan los paños (`data/escenas.json` y `data/purificacion.json`).
+- `elementos.html`: fichas de los elementos (`data/elementos.json`).
+- `practica.html`: quiz.
+- `sacristia.html`: dónde se guarda cada cosa en la sacristía del Camino (`data/sacristia.json`).
+- `fuentes.html`: bibliografía y números citados (`data/fuentes.json`).
+- Un selector permite ver *Ambos*, *Misa universal* o *Camino*: no son dos liturgias separadas. Cada indicación lleva `fuente`; lo no confirmado lleva `"verificar": true`.
 - `assets/img/`: fotos ya comprimidas.
 - `tools/optimizar_imagenes.py`: compresión ligera de fotos (1600 px, JPEG calidad 82, sin EXIF ni GPS, omite duplicados):
 

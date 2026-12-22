@@ -40,12 +40,6 @@ function renderSelectorModo(contenedor) {
   });
 }
 
-async function cargarTemas() {
-  const r = await fetch('data/temas.json?v=' + Date.now());
-  if (!r.ok) throw new Error('No se pudo cargar data/temas.json');
-  return (await r.json()).temas;
-}
-
 function el(tag, clase, texto) {
   const e = document.createElement(tag);
   if (clase) e.className = clase;

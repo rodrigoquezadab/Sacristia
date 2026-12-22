@@ -87,5 +87,86 @@
     "sangre": "Si se derrama la Sangre de Cristo, se lava el lugar con agua y esa agua se vierte en el sacrario.",
     "nunca": "Nunca al alcantarillado, al lavaplatos, a la basura ni a otro lugar indigno.",
     "fuente": "IGMR 280; 334; Redemptionis Sacramentum 107. Disolver en agua y verter en la tierra: normas de la Diócesis de Salt Lake City (2016) y práctica de nuestra comunidad"
+  },
+  "lienzos": {
+    "titulo": "Cómo se cuidan los manteles y los paños",
+    "intro": "Los tejidos que se usan en la Misa se tratan con la mayor dignidad. No son ropa común: no van a la lavadora junto con otras prendas y necesitan un tratamiento especial.",
+    "grupos": [
+      {
+        "titulo": "Primero se enjuagan en agua",
+        "texto": "Los que pueden contener partículas sagradas: los corporales, los purificadores y cualquier otro paño o mantel sobre el que haya caído una partícula o la Sangre de Cristo."
+      },
+      {
+        "titulo": "Pasan directo al lavado",
+        "texto": "Los que no han tocado el Cuerpo ni la Sangre de Cristo, como el manutergio y el mantel de la credencia. Si tienen dudas, enjuáguenlos primero."
+      }
+    ],
+    "pasos": [
+      {
+        "titulo": "Separar",
+        "texto": "Aparten los paños que pueden contener partículas sagradas. Trasládenlos doblados, sin sacudirlos.",
+        "elementos": [
+          "corporal",
+          "purificador"
+        ],
+        "fuente": "Práctica de nuestra comunidad"
+      },
+      {
+        "titulo": "Enjuagar en un recipiente con agua",
+        "texto": "Se hace a mano, con cuidado, hasta que se desprenda toda partícula sagrada. Usen un recipiente limpio, no el lavaplatos.",
+        "elementos": [
+          "corporal",
+          "purificador"
+        ],
+        "fuente": "Redemptionis Sacramentum 120 (primer lavado a mano)"
+      },
+      {
+        "titulo": "Tratar esa agua con dignidad",
+        "texto": "Viértanla en el sacrario o sobre la tierra, en un lugar adecuado: por ejemplo, para regar plantas o flores dignas. Nunca en cualquier sitio ni en el alcantarillado.",
+        "elementos": [],
+        "fuente": "Redemptionis Sacramentum 120; IGMR 334. Regar plantas: práctica de nuestra comunidad",
+        "importante": true
+      },
+      {
+        "titulo": "Lavar",
+        "texto": "Después del enjuague, los paños y manteles se pueden lavar en lavadora, sin mezclarlos con otros tejidos.",
+        "elementos": [
+          "mantel-credencia",
+          "manutergio"
+        ],
+        "fuente": "Redemptionis Sacramentum 120 (lavado del modo acostumbrado). Lavadora aparte: práctica de nuestra comunidad"
+      },
+      {
+        "titulo": "Secar, planchar y doblar",
+        "texto": "Séquenlos por completo, plánchenlos y dóblenlos con cuidado, para que queden listos para la próxima celebración.",
+        "elementos": [
+          "corporal"
+        ],
+        "fuente": "Práctica de nuestra comunidad"
+      },
+      {
+        "titulo": "Guardar",
+        "texto": "Guárdenlos en cajas o bolsas que los protejan del polvo, la humedad y todo lo que pueda ensuciarlos.",
+        "elementos": [],
+        "fuente": "Práctica de nuestra comunidad",
+        "fotos": [
+          {
+            "modo": "camino",
+            "src": "assets/img/sacristia/cajas.jpg",
+            "pie": "Cajas de los lienzos",
+            "href": "sacristia.html"
+          }
+        ]
+      }
+    ],
+    "tituloLista": "Antes de guardarlos, revisen",
+    "lista": [
+      "Los corporales y purificadores se enjuagaron primero, a mano",
+      "El agua del enjuague se vertió en el sacrario o en la tierra",
+      "Se lavaron sin mezclarlos con otra ropa",
+      "Están completamente secos",
+      "Están planchados y doblados",
+      "Quedaron en su caja o bolsa, lejos del polvo y la humedad"
+    ]
   }
 }

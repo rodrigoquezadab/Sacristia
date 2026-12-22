@@ -246,6 +246,34 @@
     return sec;
   }
 
+  // Pasos numerados con las fotos de cada elemento
+  function pasosConFotos(pasos, modo) {
+    const ol = el('ol', 'mt-3 space-y-3');
+    pasos.forEach((p, k) => {
+      const li = el('li', 'bg-white rounded-xl border border-gray-200 p-4 flex gap-3');
+      li.appendChild(el('span', 'shrink-0 w-8 h-8 rounded-full text-white font-bold flex items-center justify-center bg-liturgia', String(k + 1)));
+      const c = el('div', 'min-w-0');
+      c.appendChild(el('h3', 'font-bold', p.titulo));
+      c.appendChild(el('p', 'text-sm mt-0.5', p.texto));
+      if (p.importante) { li.classList.replace('border-gray-200', 'border-red-700'); li.classList.add('border-2'); }
+      const g = el('div', 'mt-2 flex flex-wrap gap-2');
+      p.elementos.map(id => elementos[id]).filter(e => e && !(e.modo === 'camino' && modo === 'general')).forEach(e => fotosDe(e, modo).forEach(f => {
+        const a = el('a', 'block w-24'); a.href = 'elementos.html#' + e.id;
+        const im = el('img', 'w-24 h-24 object-cover rounded-lg'); im.src = f.src; im.alt = f.pie; im.loading = 'lazy';
+        a.appendChild(im); a.appendChild(el('span', 'block mt-1 text-xs text-liturgia underline', e.nombre.split(' (')[0])); g.appendChild(a);
+      }));
+      (p.fotos || []).filter(f => modo === 'ambos' || f.modo === modo).forEach(f => {
+        const a = el('a', 'block w-40'); a.href = f.href;
+        const im = el('img', 'w-40 h-28 object-cover rounded-lg'); im.src = f.src; im.alt = f.pie; im.loading = 'lazy';
+        a.appendChild(im); a.appendChild(el('span', 'block mt-1 text-xs text-liturgia underline', f.pie)); g.appendChild(a);
+      });
+      if (g.children.length) c.appendChild(g);
+      c.appendChild(el('p', 'mt-2 text-xs text-gray-500', 'Fuente: ' + p.fuente));
+      li.appendChild(c); ol.appendChild(li);
+    });
+    return ol;
+  }
+
   // Cómo se purifica después de la comunión: quién, pasos y qué hacer si cae una partícula
   function purificar(d, modo) {
     const sec = el('section', 'scroll-mt-4'); sec.id = 'purificar';
@@ -260,24 +288,7 @@
     q.appendChild(el('p', 'mt-2 text-sm rounded-lg border border-amber-300 bg-amber-50 p-2', '⚠️ Por verificar: ' + d.quien.verificar));
     q.appendChild(el('p', 'mt-2 text-xs text-gray-500', 'Fuente: ' + d.quien.fuente));
     sec.appendChild(q);
-    const ol = el('ol', 'mt-3 space-y-3');
-    d.pasos.forEach((p, k) => {
-      const li = el('li', 'bg-white rounded-xl border border-gray-200 p-4 flex gap-3');
-      li.appendChild(el('span', 'shrink-0 w-8 h-8 rounded-full text-white font-bold flex items-center justify-center bg-liturgia', String(k + 1)));
-      const c = el('div', 'min-w-0');
-      c.appendChild(el('h3', 'font-bold', p.titulo));
-      c.appendChild(el('p', 'text-sm mt-0.5', p.texto));
-      const g = el('div', 'mt-2 flex flex-wrap gap-2');
-      p.elementos.map(id => elementos[id]).filter(e => e && !(e.modo === 'camino' && modo === 'general')).forEach(e => fotosDe(e, modo).forEach(f => {
-        const a = el('a', 'block w-24'); a.href = 'elementos.html#' + e.id;
-        const im = el('img', 'w-24 h-24 object-cover rounded-lg'); im.src = f.src; im.alt = f.pie; im.loading = 'lazy';
-        a.appendChild(im); a.appendChild(el('span', 'block mt-1 text-xs text-liturgia underline', e.nombre.split(' (')[0])); g.appendChild(a);
-      }));
-      c.appendChild(g);
-      c.appendChild(el('p', 'mt-2 text-xs text-gray-500', 'Fuente: ' + p.fuente));
-      li.appendChild(c); ol.appendChild(li);
-    });
-    sec.appendChild(ol);
+    sec.appendChild(pasosConFotos(d.pasos, modo));
     const x = el('div', 'mt-4 rounded-xl border-2 border-red-700 bg-red-50 p-4');
     x.appendChild(el('h3', 'font-bold text-red-900', d.caida.titulo));
     const l = el('ol', 'mt-2 list-decimal pl-5 space-y-1 text-sm');
@@ -286,6 +297,26 @@
     x.appendChild(el('p', 'mt-3 text-sm font-bold text-red-900', '🚫 ' + d.caida.nunca));
     x.appendChild(el('p', 'mt-2 text-xs text-gray-600', 'Fuente: ' + d.caida.fuente));
     sec.appendChild(x);
+    return sec;
+  }
+
+  // Cuidado de los manteles y paños: enjuague, lavado, planchado y guardado
+  function cuidarLienzos(d, modo) {
+    const sec = el('section', 'scroll-mt-4'); sec.id = 'cuidar-lienzos';
+    sec.appendChild(el('h2', 'text-xl font-bold text-liturgia', d.titulo));
+    sec.appendChild(el('p', 'text-sm mt-1 mb-3', d.intro));
+    const g = el('div', 'grid gap-3 md:grid-cols-2');
+    d.grupos.forEach((x, k) => {
+      const c = el('div', 'bg-white rounded-xl border-2 p-4 ' + (k ? 'border-gray-300' : 'border-liturgia'));
+      c.appendChild(el('h3', 'font-bold text-liturgia', x.titulo)); c.appendChild(el('p', 'text-sm mt-1', x.texto)); g.appendChild(c);
+    });
+    sec.appendChild(g);
+    sec.appendChild(pasosConFotos(d.pasos, modo));
+    const l = el('div', 'mt-4');
+    l.appendChild(el('h3', 'font-bold text-liturgia', d.tituloLista));
+    const ul = el('ul', 'mt-2 bg-white rounded-xl border border-gray-200 p-4 space-y-2 text-sm');
+    d.lista.forEach(t => { const li = el('li'), lab = el('label', 'flex gap-2 items-start cursor-pointer'), ch = el('input', 'mt-0.5 w-4 h-4 shrink-0'); ch.type = 'checkbox'; lab.appendChild(ch); lab.appendChild(el('span', '', t)); li.appendChild(lab); ul.appendChild(li); });
+    l.appendChild(ul); sec.appendChild(l);
     return sec;
   }
 
@@ -301,6 +332,7 @@
     orden.forEach(s => cont.appendChild(escena(s)));
     if (modo !== 'general') cont.appendChild(comparar(comparacion));
     cont.appendChild(purificar(purificacion, modo));
+    cont.appendChild(cuidarLienzos(purificacion.lienzos, modo));
     const mas = masFotos.filter(f => modo === 'ambos' || f.modo === modo);
     if (mas.length) cont.appendChild(galeria(mas));
   }

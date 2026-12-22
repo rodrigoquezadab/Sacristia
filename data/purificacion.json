@@ -4,14 +4,15 @@
   "quien": {
     "titulo": "Quién purifica",
     "texto": "Una persona designada y con conocimiento. La norma de la Iglesia nombra a tres:",
-    "fuente": "IGMR 279; Redemptionis Sacramentum 119",
+    "fuente": "IGMR 279; Redemptionis Sacramentum 119. Ayuda del ministro extraordinario: práctica de nuestra comunidad",
     "verificar": "La norma no nombra al ministro extraordinario de la comunión. Antes de encargarle la purificación, consulten al párroco qué está autorizado en la diócesis.",
     "otros": "Los demás ayudan a preparar lo necesario y, una vez purificados los vasos, a trasladarlos y lavarlos.",
     "nombrados": [
       "El sacerdote",
       "El diácono",
       "El acólito instituido (el que recibió ese ministerio de la Iglesia; no es lo mismo que el monaguillo o quien ayuda en el altar)"
-    ]
+    ],
+    "ayuda": "De ser necesario, el sacerdote puede pedir ayuda a un ministro extraordinario de la comunión."
   },
   "pasos": [
     {

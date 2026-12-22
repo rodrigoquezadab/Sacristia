@@ -255,6 +255,7 @@
     q.appendChild(el('h3', 'font-bold text-liturgia', d.quien.titulo));
     q.appendChild(el('p', 'text-sm mt-1', d.quien.texto));
     const n = el('ul', 'mt-1 list-disc pl-5 text-sm font-semibold'); d.quien.nombrados.forEach(t => n.appendChild(el('li', '', t))); q.appendChild(n);
+    q.appendChild(el('p', 'text-sm mt-2', d.quien.ayuda));
     q.appendChild(el('p', 'text-sm mt-1', d.quien.otros));
     q.appendChild(el('p', 'mt-2 text-sm rounded-lg border border-amber-300 bg-amber-50 p-2', '⚠️ Por verificar: ' + d.quien.verificar));
     q.appendChild(el('p', 'mt-2 text-xs text-gray-500', 'Fuente: ' + d.quien.fuente));

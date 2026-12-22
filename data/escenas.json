@@ -24,7 +24,10 @@
           "x": 44.5,
           "y": 27.5,
           "etiqueta": "Corporal, doblado",
-          "nota": "Aquí está doblado, encima de la palia. Se lleva al altar y ahí se extiende."
+          "nota": "Está doblado, encima de la palia.",
+          "rotulo": "Corporal doblado",
+          "lado": "i",
+          "uso": "Uso: se lleva al altar en la presentación de los dones y ahí se extiende."
         },
         {
           "elemento": "palia",
@@ -54,9 +57,12 @@
         {
           "elemento": "corporal",
           "etiqueta": "Corporal, extendido",
-          "nota": "Aquí está extendido sobre el mantel, debajo del cáliz y del copón.",
+          "nota": "Está extendido sobre el mantel, debajo del cáliz y del copón.",
           "x": 36,
-          "y": 72
+          "y": 72,
+          "rotulo": "Corporal extendido",
+          "lado": "i",
+          "uso": "Uso: sobre él se dejan el cáliz y el copón, y recoge cualquier partícula que caiga."
         },
         {
           "elemento": "mantel-credencia",
@@ -77,7 +83,10 @@
           "x": 47,
           "y": 12,
           "etiqueta": "Corporal, doblado",
-          "nota": "Aquí está doblado, encima de la palia. Se lleva al altar y ahí se extiende."
+          "nota": "Está doblado, encima de la palia.",
+          "rotulo": "Corporal doblado",
+          "lado": "i",
+          "uso": "Uso: se lleva al altar en la presentación de los dones y ahí se extiende."
         },
         {
           "elemento": "palia",
@@ -102,9 +111,12 @@
         {
           "elemento": "corporal",
           "etiqueta": "Corporal, extendido",
-          "nota": "Aquí está extendido sobre el mantel, debajo del cáliz y del copón.",
+          "nota": "Está extendido sobre el mantel, debajo del cáliz y del copón.",
           "x": 25,
-          "y": 80
+          "y": 80,
+          "rotulo": "Corporal extendido",
+          "lado": "d",
+          "uso": "Uso: sobre él se dejan el cáliz y el copón, y recoge cualquier partícula que caiga."
         }
       ],
       "preparacion": {
@@ -219,7 +231,10 @@
           "x": 48.8,
           "y": 27.5,
           "etiqueta": "Corporal, doblado",
-          "nota": "Aquí está doblado, encima de la palia. Se lleva al altar y ahí se extiende."
+          "nota": "Está doblado, encima de la palia.",
+          "rotulo": "Corporal doblado",
+          "lado": "d",
+          "uso": "Uso: se lleva al altar en la presentación de los dones y ahí se extiende."
         },
         {
           "elemento": "palia",
@@ -259,9 +274,12 @@
         {
           "elemento": "corporal",
           "etiqueta": "Corporal, extendido",
-          "nota": "Aquí está extendido sobre el mantel, debajo del cáliz y del copón.",
+          "nota": "Está extendido sobre el mantel, debajo del cáliz y del copón.",
           "x": 33,
-          "y": 65
+          "y": 65,
+          "rotulo": "Corporal extendido",
+          "lado": "d",
+          "uso": "Uso: sobre él se dejan el cáliz y el copón, y recoge cualquier partícula que caiga."
         },
         {
           "elemento": "mantel-credencia",
@@ -293,7 +311,10 @@
           "x": 36.5,
           "y": 63,
           "etiqueta": "Corporal, doblado",
-          "nota": "Aquí está doblado, encima de la palia. Se lleva al altar y ahí se extiende."
+          "nota": "Está doblado, encima de la palia.",
+          "rotulo": "Corporal doblado",
+          "lado": "i",
+          "uso": "Uso: se lleva al altar en la presentación de los dones y ahí se extiende."
         },
         {
           "elemento": "palia",
@@ -318,9 +339,12 @@
         {
           "elemento": "corporal",
           "etiqueta": "Corporal, extendido",
-          "nota": "Aquí está extendido sobre el mantel, debajo del cáliz y del copón.",
+          "nota": "Está extendido sobre el mantel, debajo del cáliz y del copón.",
           "x": 49.5,
-          "y": 77
+          "y": 77,
+          "rotulo": "Corporal extendido",
+          "lado": "d",
+          "uso": "Uso: sobre él se dejan el cáliz y el copón, y recoge cualquier partícula que caiga."
         }
       ]
     },
@@ -365,12 +389,28 @@
         {
           "elemento": "corporal",
           "x": 23.0,
-          "y": 7.5
+          "y": 7.5,
+          "etiqueta": "Corporal, doblado",
+          "rotulo": "Corporal doblado",
+          "lado": "d",
+          "nota": "En esta foto está sobre el cáliz ancho; es mejor dejarlo doblado sobre la mesa.",
+          "uso": "Uso: se lleva al altar en la presentación de los dones y ahí se extiende."
         },
         {
           "elemento": "manutergio",
           "x": 66.0,
           "y": 11.0
+        },
+        {
+          "elemento": "corporal",
+          "etiqueta": "Corporal, extendido (falta en esta foto)",
+          "rotulo": "Falta: corporal extendido",
+          "lado": "i",
+          "falta": true,
+          "nota": "Aquí falta. Debe ir extendido sobre el mantel, antes de poner lo demás.",
+          "uso": "Uso: sobre él se ponen las dos patenas y los dos cálices, y recoge cualquier partícula que caiga.",
+          "x": 49,
+          "y": 48
         }
       ],
       "preparacion": {
@@ -395,12 +435,13 @@
             "fuente": "Práctica de nuestra comunidad"
           },
           {
-            "titulo": "El corporal",
+            "titulo": "El corporal, extendido",
             "texto": "Sobre el mantel se extiende un corporal. Encima de él van los vasos sagrados.",
             "elementos": [
               "corporal"
             ],
-            "fuente": "Práctica de nuestra comunidad"
+            "fuente": "Práctica de nuestra comunidad",
+            "aviso": "No lo olviden: en la foto de las patenas falta este corporal."
           },
           {
             "titulo": "Las dos patenas con el pan y las hostias",
@@ -533,7 +574,8 @@
           ],
           "nota": "Llevan más agua porque la superficie que hay que purificar es mayor: cálices y patenas más grandes."
         }
-      }
+      },
+      "falta": "En esta foto falta el corporal extendido. Las patenas están directamente sobre el mantel, y deben ir sobre el corporal, igual que los cálices."
     }
   ],
   "comparacion": {

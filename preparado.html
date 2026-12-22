@@ -128,6 +128,7 @@
     sec.appendChild(cab);
     sec.appendChild(el('p', 'text-sm text-gray-600 mt-1 mb-3', s.intro));
 
+    if (s.falta) sec.appendChild(el('p', 'mb-3 text-sm font-semibold rounded-lg border-2 border-dashed border-red-700 bg-red-50 text-red-900 p-3', '⚠️ ' + s.falta));
     const grid = el('div', 'grid gap-4 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] items-start');
     const marco = el('div', 'relative rounded-xl overflow-hidden border ' + (s.modo === 'camino' ? 'border-orange-300' : 'border-gray-200'));
     const img = el('img', 'w-full block'); img.src = s.imagen; img.alt = s.titulo; img.loading = 'lazy';
@@ -152,6 +153,7 @@
       ficha.appendChild(el('p', 'text-xs text-gray-500', `Número ${k + 1}`));
       ficha.appendChild(el('h3', 'text-lg font-bold text-liturgia', p.etiqueta || e.nombre));
       if (p.nota) ficha.appendChild(el('p', 'mt-1 text-sm font-semibold', p.nota));
+      if (p.uso) ficha.appendChild(el('p', 'mt-1 text-sm', p.uso));
       const fotos = fotosDe(e); if (fotos.length) ficha.appendChild(bloqueFotos(fotos, 'my-2 rounded-lg overflow-hidden border border-gray-200'));
       ficha.appendChild(bloqueLenguas(e));
       const q = el('p', 'mt-1 text-sm'); q.appendChild(el('strong', '', 'Qué es: ')); q.appendChild(document.createTextNode(e.que)); ficha.appendChild(q);
@@ -171,18 +173,25 @@
     }
 
     s.puntos.forEach((p, k) => {
-      const b = el('button', 'absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 text-xs sm:w-8 sm:h-8 sm:text-sm rounded-full text-white font-bold shadow-lg border-2 border-white ring-yellow-300 hover:scale-110 transition ' + (s.modo === 'camino' ? 'bg-camino' : 'bg-liturgia'), String(k + 1));
+      const b = el('button', 'absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 text-xs sm:w-8 sm:h-8 sm:text-sm rounded-full text-white font-bold shadow-lg border-2 border-white ring-yellow-300 hover:scale-110 transition ' + (p.falta ? 'bg-red-700 border-dashed' : s.modo === 'camino' ? 'bg-camino' : 'bg-liturgia'), String(k + 1));
       b.type = 'button';
       b.style.left = p.x + '%'; b.style.top = p.y + '%';
       const nombre = p.etiqueta ? p.etiqueta : elementos[p.elemento] ? elementos[p.elemento].nombre : p.elemento;
       b.setAttribute('aria-label', `${k + 1}: ${nombre}`);
       b.addEventListener('click', () => mostrar(k));
       marco.appendChild(b); marcadores.push(b);
+      // Rótulo visible sobre la foto, para no confundir dos usos del mismo elemento
+      if (p.rotulo) {
+        const r = el('span', 'rotulo absolute -translate-y-1/2 pointer-events-none whitespace-nowrap rounded px-1.5 py-0.5 text-[10px] sm:text-xs font-bold shadow ' + (p.falta ? 'bg-red-700 text-white' : 'bg-white text-gray-900'), p.rotulo);
+        r.style.top = p.y + '%';
+        if (p.lado === 'i') r.style.right = `calc(${100 - p.x}% + 18px)`; else r.style.left = `calc(${p.x}% + 18px)`;
+        marco.appendChild(r);
+      }
 
       const li = el('li');
       const lb = el('button', 'text-left hover:underline', `${k + 1}. ${nombre}`); lb.type = 'button';
       lb.addEventListener('click', () => mostrar(k));
-      li.appendChild(lb); lista.appendChild(li);
+      li.appendChild(lb); if (p.uso) li.appendChild(el('span', 'block pl-4 text-xs text-gray-600', p.uso)); lista.appendChild(li);
     });
 
     const ficha = el('div', 'min-h-[8rem]');

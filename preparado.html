@@ -73,7 +73,7 @@
       if (p.aviso) c.appendChild(el('p', 'mt-2 text-sm rounded-lg border border-amber-300 bg-amber-50 p-2', '💡 ' + p.aviso));
       if (p.imagen) { const im = el('img', 'mt-2 w-40 rounded-lg'); im.src = p.imagen; im.alt = p.pie; im.loading = 'lazy'; c.appendChild(im); c.appendChild(el('p', 'text-xs text-gray-500 mt-1', p.pie)); }
       const fp = p.elementos.map(id => elementos[id]).filter(Boolean).map(e => (e.fotos || []).find(f => f.modo === modo)).filter(f => f && !p.imagen).concat(p.fotos || []);
-      if (fp.length) { const g = el('div', 'mt-2 flex flex-wrap gap-2'); fp.forEach(f => { const fg = el('figure', 'w-24'), im = el('img', 'w-24 h-24 object-cover rounded-lg'); im.src = f.src; im.alt = f.pie; im.loading = 'lazy'; fg.appendChild(im); if ((p.fotos || []).includes(f)) fg.appendChild(el('figcaption', 'mt-1 text-xs text-gray-600', f.pie)); g.appendChild(fg); }); c.appendChild(g); }
+      if (fp.length) { const g = el('div', 'mt-2 flex flex-wrap gap-2'); fp.forEach(f => { const fg = el('figure', 'w-36'), im = el('img', 'w-36 h-36 object-cover rounded-lg'); im.src = f.src; im.alt = f.pie; im.loading = 'lazy'; fg.appendChild(im); if ((p.fotos || []).includes(f)) fg.appendChild(el('figcaption', 'mt-1 text-xs text-gray-600', f.pie)); g.appendChild(fg); }); c.appendChild(g); }
       const pie = el('p', 'mt-2 text-xs text-gray-500');
       p.elementos.filter(id => elementos[id]).forEach(id => { const a = el('a', 'text-liturgia underline mr-3', elementos[id].nombre.split(' (')[0]); a.href = 'elementos.html#' + id; pie.appendChild(a); });
       c.appendChild(pie);
@@ -270,8 +270,8 @@
       if (p.importante) { li.classList.replace('border-gray-200', 'border-red-700'); li.classList.add('border-2'); }
       const g = el('div', 'mt-2 flex flex-wrap gap-2');
       p.elementos.map(id => elementos[id]).filter(e => e && !(e.modo === 'camino' && modo === 'general')).forEach(e => fotosDe(e, modo).forEach(f => {
-        const a = el('a', 'block w-24'); a.href = 'elementos.html#' + e.id;
-        const im = el('img', 'w-24 h-24 object-cover rounded-lg'); im.src = f.src; im.alt = f.pie; im.loading = 'lazy';
+        const a = el('a', 'block w-36'); a.href = 'elementos.html#' + e.id;
+        const im = el('img', 'w-36 h-36 object-cover rounded-lg'); im.src = f.src; im.alt = f.pie; im.loading = 'lazy';
         a.appendChild(im); a.appendChild(el('span', 'block mt-1 text-xs text-liturgia underline', e.nombre.split(' (')[0])); g.appendChild(a);
       }));
       (p.fotos || []).filter(f => modo === 'ambos' || f.modo === modo).forEach(f => {

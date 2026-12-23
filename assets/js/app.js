@@ -215,7 +215,7 @@ const visor = (() => {
     .visor{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#111;color:#fff}
     .visor[open]{display:flex;flex-direction:column}.visor::backdrop{background:#111}
     .visor-barra{display:flex;gap:.5rem;align-items:center;justify-content:flex-end;padding:.5rem}
-    .visor-barra button{min-width:44px;height:44px;padding:0 .75rem;border-radius:.5rem;background:#374151;color:#fff;font-size:1rem;font-weight:700}
+    .visor-barra button{min-width:48px;height:48px;padding:0 .75rem;border-radius:.5rem;background:#374151;color:#fff;font-size:1.125rem;font-weight:700}
     .visor-barra button:disabled{opacity:.4}
     .visor-area{flex:1;min-height:0;overflow:auto;display:flex}
     .visor-marco{position:relative;margin:auto;flex:none}
@@ -223,9 +223,12 @@ const visor = (() => {
     .visor-marco.ampliada img{cursor:zoom-out}
     .visor-num{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:#9A3412;border:2px solid #fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;pointer-events:none}
     .sin-numeros .visor-num{display:none}
-    .visor-pie{padding:.5rem 1rem 1rem;text-align:center;font-size:.875rem}
+    .visor-pie{padding:.5rem 1rem 1rem;text-align:center;font-size:1.125rem}
     .con-lupa{position:relative;display:block}
-    .lupa{position:absolute;right:4px;bottom:4px;z-index:5;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 1px 4px rgba(0,0,0,.5);color:#111;font-size:15px;line-height:32px;text-align:center;cursor:zoom-in}
+    .lupa{position:absolute;right:4px;bottom:4px;z-index:5;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 1px 4px rgba(0,0,0,.5);color:#111;font-size:20px;line-height:44px;text-align:center;cursor:zoom-in}
+    .lupa-txt{display:none}
+    .chica>.lupa{position:static;display:block;width:100%;height:44px;margin-top:2px;border-radius:.375rem;background:#1E3A5F;color:#fff;box-shadow:none;font-size:16px;font-weight:700}
+    .chica>.lupa>.lupa-txt{display:inline;margin-left:.35rem}
     #portada .lupa{top:4px;bottom:auto}
     .con-lupa>img{cursor:zoom-in}a .con-lupa>img,button .con-lupa>img{cursor:pointer}
   </style>
@@ -280,6 +283,11 @@ const visor = (() => {
   return { abrir, d };
 })();
 
+// En las fotos chicas la lupa pasa a ser un botón ancho con texto, debajo de la foto, para quien ve poco
+const textoLupa = l => { l.appendChild(el('span', 'lupa-txt', 'Ampliar')); return l; };
+const medirFotos = new ResizeObserver(es => es.forEach(({ target: c }) => {
+  if (c.offsetWidth && !c.closest('#portada')) c.classList.toggle('chica', c.offsetWidth < 230);
+}));
 function ponerLupa(img) {
   if (img.closest('.visor') || img.closest('.con-lupa')) return;
   // Los márgenes pasan al contenedor para que la lupa quede justo sobre la foto
@@ -288,12 +296,12 @@ function ponerLupa(img) {
   if (!img.classList.contains('w-full')) cont.style.width = 'fit-content';
   img.replaceWith(cont); cont.appendChild(img);
   const enlace = img.closest('a'), boton = img.closest('button');
-  if (enlace && esArchivoFoto(enlace)) { const s = el('span', 'lupa', '🔍'); s.setAttribute('aria-hidden', 'true'); cont.appendChild(s); return; }
-  const dentro = enlace || boton, l = el(dentro ? 'span' : 'button', 'lupa', '🔍');
+  if (enlace && esArchivoFoto(enlace)) { const s = textoLupa(el('span', 'lupa', '🔍')); s.setAttribute('aria-hidden', 'true'); cont.appendChild(s); medirFotos.observe(cont); return; }
+  const dentro = enlace || boton, l = textoLupa(el(dentro ? 'span' : 'button', 'lupa', '🔍'));
   if (dentro) { l.setAttribute('role', 'button'); l.tabIndex = 0; } else l.type = 'button';
   l.setAttribute('aria-label', 'Ampliar la foto'); l.title = 'Ampliar la foto';
   // La alternativa del quiz se desactiva al responder: su lupa va afuera para que siga funcionando
-  if (boton) { l._foto = img; boton.parentElement.classList.add('con-lupa'); boton.after(l); } else cont.appendChild(l);
+  if (boton) { l._foto = img; boton.parentElement.classList.add('con-lupa'); boton.after(l); medirFotos.observe(boton.parentElement); } else { cont.appendChild(l); medirFotos.observe(cont); }
 }
 
 document.addEventListener('click', e => {

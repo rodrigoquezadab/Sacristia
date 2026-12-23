@@ -354,7 +354,7 @@
       "id": "patenas-camino",
       "titulo": "Las patenas con el pan ácimo",
       "modo": "camino",
-      "intro": "En la celebración de la comunidad se prepara el pan ácimo grande sobre patenas, con los purificadores al lado. Arriba, detrás de la jofaina (para el lavado de manos), está el cáliz ancho. En esta foto tiene el corporal encima, pero es mejor dejarlo doblado sobre la mesa, para que no se hunda en el cáliz; a la derecha, las dos jarras con agua (una para el lavado de manos, otra para el vino y ambas para purificar), tapadas por el manutergio (para el secado de manos).",
+      "intro": "En la celebración de la comunidad se prepara el pan ácimo grande sobre patenas, con los purificadores al lado. Arriba, detrás de la jofaina (para el lavado de manos), está el cáliz ancho. En esta foto tiene el corporal encima, pero es mejor dejarlo doblado sobre la mesa, para que no se hunda en el cáliz; a la derecha, las dos jarras con agua (una para el lavado de manos, otra para mezclar con el vino y ambas para purificar), tapadas por el manutergio (para el secado de manos).",
       "imagen": "assets/img/credencia/credencia-20250524-183915.jpg",
       "verificar": true,
       "puntos": [
@@ -495,7 +495,7 @@
           },
           {
             "titulo": "Lo que va fuera del corporal",
-            "texto": "Las dos jarras con agua (una para el lavado de manos, otra para el vino y ambas para purificar), la jofaina (para el lavado de manos) y un manutergio (para el secado de manos).",
+            "texto": "Las dos jarras con agua (una para el lavado de manos, otra para mezclar con el vino y ambas para purificar), la jofaina (para el lavado de manos) y un manutergio (para el secado de manos).",
             "elementos": [
               "jarras-agua",
               "lavabo",
@@ -531,7 +531,7 @@
           "Cáliz del sacerdote + purificador"
         ],
         "fueraCorporal": [
-          "Dos jarras con agua: una para el lavado de manos, otra para el vino y ambas para purificar",
+          "Dos jarras con agua: una para el lavado de manos, otra para mezclar con el vino y ambas para purificar",
           "Jofaina (para el lavado de manos)",
           "Manutergio (para el secado de manos)"
         ],
@@ -544,7 +544,7 @@
           "Hostias suficientes, en una sola patena, para quienes no pueden comer el pan",
           "2 cálices: el del sacerdote y el ancho de los ministros de comunión",
           "2 purificadores",
-          "2 jarras con agua, una para el lavado de manos, otra para el vino y ambas para purificar; cada una a la mitad como mínimo (ideal: tres cuartos)",
+          "2 jarras con agua, una para el lavado de manos, otra para mezclar con el vino y ambas para purificar; cada una a la mitad como mínimo (ideal: tres cuartos)",
           "1 jofaina (para el lavado de manos)",
           "1 manutergio (para el secado de manos)",
           "2 botellas de vino, descorchadas antes de la liturgia",
@@ -575,7 +575,7 @@
               "texto": "Igual que la otra. También se usa para purificar."
             }
           ],
-          "nota": "Las jarras llevan más agua que la vinajera porque la superficie que hay que purificar es mayor: cálices y patenas más grandes.",
+          "nota": "Las jarras llevan más agua que la vinajera de la Misa universal porque la superficie que hay que purificar es mayor: cálices y patenas más grandes.",
           "vino": {
             "nombre": "Vino: de la botella a los cálices",
             "texto": "Se vierte directamente en los cálices. No se usa vinajera ni jarra para el vino."
@@ -649,7 +649,7 @@
         "titulo": "El agua",
         "general": "vinajeras",
         "camino": "jarras-agua",
-        "texto": "En la Misa va en una vinajera, llena a dos tercios como mínimo. En el Camino, en dos jarras (una para el lavado de manos, otra para el vino y ambas para purificar), cada una a la mitad como mínimo o, idealmente, a tres cuartos."
+        "texto": "En la Misa va en una vinajera, llena a dos tercios como mínimo. En el Camino, en dos jarras (una para el lavado de manos, otra para mezclar con el vino y ambas para purificar), cada una a la mitad como mínimo o, idealmente, a tres cuartos."
       },
       {
         "titulo": "La jofaina (para el lavado de manos)",

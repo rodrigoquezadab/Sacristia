@@ -85,14 +85,15 @@
     const dos = el('div', 'mt-6 grid gap-5 md:grid-cols-2 items-start');
     const esq = el('div');
     if (pr.capas) {
-      esq.appendChild(el('h4', 'font-bold ' + txt, 'Así queda, de arriba hacia abajo'));
+      esq.appendChild(el('h4', 'font-bold ' + txt, 'Así queda el cáliz en la Misa universal, de arriba hacia abajo'));
       const pila = el('div', 'mt-2 rounded-xl border-2 border-gray-300 bg-gray-100 p-3 space-y-1.5');
       pr.capas.forEach(x => pila.appendChild(el('p', 'text-sm text-center font-semibold rounded-lg border p-2.5 ' + (x === 'Cáliz' ? 'bg-amber-100 border-amber-400' : 'bg-white border-gray-300'), x)));
       esq.appendChild(pila);
     } else {
-    esq.appendChild(el('h4', 'font-bold text-camino', 'Qué va sobre el corporal y qué va fuera'));
+    esq.appendChild(el('h4', 'font-bold text-camino', 'Así debe quedar la credencia del Camino Neocatecumenal'));
+    esq.appendChild(el('p', 'mt-1 text-sm', 'Ilustración de qué va sobre el corporal y qué va fuera. En el Camino no hay vinajeras: las dos jarras llevan solo agua, y el vino se vierte de la botella a los cálices.'));
     const mesa = el('div', 'mt-2 rounded-xl border-2 border-gray-300 bg-gray-100 p-3');
-    mesa.appendChild(el('p', 'text-xs text-gray-600 mb-2', 'Mesa con mantel'));
+    mesa.appendChild(el('p', 'text-xs text-gray-600 mb-2', 'Credencia del Camino: mesa con mantel'));
     const fuera = el('div', 'grid grid-cols-3 gap-2 mb-3');
     pr.fueraCorporal.forEach(x => fuera.appendChild(el('span', 'text-xs text-center rounded-lg bg-sky-100 border border-sky-300 p-2 flex items-center justify-center', x)));
     const cor = el('div', 'rounded-lg border-2 border-dashed border-camino bg-white p-3');

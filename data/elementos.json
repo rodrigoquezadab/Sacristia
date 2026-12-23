@@ -277,7 +277,7 @@
         "verificar": false
       },
       "camino": {
-        "texto": "Se pone uno, fuera del corporal, junto a la jofaina (para el lavado de manos) y las jarras con agua (una para el lavado de manos, otra para el vino y ambas para purificar).",
+        "texto": "Se pone uno, fuera del corporal, junto a la jofaina (para el lavado de manos) y las jarras con agua (una para el lavado de manos, otra para mezclar con el vino y ambas para purificar).",
         "verificar": false
       },
       "fotos": [
@@ -289,7 +289,7 @@
         {
           "modo": "camino",
           "src": "assets/img/elementos/manutergio-camino.jpg",
-          "pie": "Sobre las dos jarras con agua (una para el lavado de manos, otra para el vino y ambas para purificar)"
+          "pie": "Sobre las dos jarras con agua (una para el lavado de manos, otra para mezclar con el vino y ambas para purificar)"
         }
       ]
     },
@@ -416,7 +416,7 @@
         "cita": "Ex 30,17–21; IGMR 76"
       },
       "camino": {
-        "texto": "Va fuera del corporal, junto a las dos jarras con agua (una para el lavado de manos, otra para el vino y ambas para purificar) y el manutergio (para el secado de manos).",
+        "texto": "Va fuera del corporal, junto a las dos jarras con agua (una para el lavado de manos, otra para mezclar con el vino y ambas para purificar) y el manutergio (para el secado de manos).",
         "verificar": false
       },
       "fotos": [
@@ -440,15 +440,15 @@
     },
     {
       "id": "jarras-agua",
-      "nombre": "Jarras con agua (una para el lavado de manos, otra para el vino y ambas para purificar)",
+      "nombre": "Jarras con agua (una para el lavado de manos, otra para mezclar con el vino y ambas para purificar)",
       "categoria": "ofrendas",
       "modo": "camino",
-      "que": "Dos jarras con agua que se dejan en la credencia, una junto a la otra: una para el lavado de manos, otra para el vino y ambas para purificar.",
+      "que": "Dos jarras con agua que se dejan en la credencia, una junto a la otra: una para el lavado de manos, otra para mezclar con el vino y ambas para purificar.",
       "paraQue": "Una sirve para poner agua en el cáliz junto con el vino y la otra para el lavado de manos. Después, esa misma agua se usa para purificar los vasos sagrados.",
       "fuente": "Purificación de los vasos con agua: IGMR 279. Uso de las dos jarras: práctica de las comunidades del Camino",
       "compara": "vinajeras",
       "camino": {
-        "texto": "Son dos y van fuera del corporal: una es para el lavado de manos y la otra para el vino, al que se le agrega un poco de agua en el cáliz. Al final, con el agua de ambas se purifican los vasos sagrados.",
+        "texto": "Son dos y van fuera del corporal: una es para el lavado de manos y la otra para agregar un poco de agua al vino, en el cáliz. Al final, con el agua de ambas se purifican los vasos sagrados.",
         "verificar": false
       },
       "imagenVerificar": true,
@@ -492,7 +492,7 @@
             "texto": "Igual que la otra. También se usa para purificar."
           }
         ],
-        "nota": "Las jarras llevan más agua que la vinajera porque la superficie que hay que purificar es mayor: cálices y patenas más grandes.",
+        "nota": "Las jarras llevan más agua que la vinajera de la Misa universal porque la superficie que hay que purificar es mayor: cálices y patenas más grandes.",
         "vino": {
           "nombre": "Vino: de la botella a los cálices",
           "texto": "Se vierte directamente en los cálices. No se usa vinajera ni jarra para el vino."
@@ -667,7 +667,7 @@
               "texto": "Igual que la otra. También se usa para purificar."
             }
           ],
-          "nota": "Las jarras llevan más agua que la vinajera porque la superficie que hay que purificar es mayor: cálices y patenas más grandes.",
+          "nota": "Las jarras llevan más agua que la vinajera de la Misa universal porque la superficie que hay que purificar es mayor: cálices y patenas más grandes.",
           "vino": {
             "nombre": "Vino: de la botella a los cálices",
             "texto": "Se vierte directamente en los cálices. No se usa vinajera ni jarra para el vino."

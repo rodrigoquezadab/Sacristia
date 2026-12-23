@@ -432,7 +432,7 @@
       "pista": "Recibe el agua que el ministro vierte sobre las manos del sacerdote, después de presentar las ofrendas.",
       "dondeSeGuarda": {
         "texto": "en la caja azul de terciopelo, en la repisa; ahí no se guardan paños",
-        "lugar": "cajas",
+        "lugar": "repisa",
         "verificar": false
       }
     },

@@ -6,7 +6,7 @@
       "titulo": "La repisa",
       "modo": "camino",
       "imagen": "assets/img/sacristia/repisa.jpg",
-      "intro": "Vista general. A la izquierda están los vasos en sus bolsas de tela y el vino; al centro, las patenas; a la derecha, las cajas con los lienzos. El cáliz del sacerdote también debe guardarse aquí, junto a los otros cálices.",
+      "intro": "Vista general. A la izquierda están los vasos en sus bolsas de tela y el vino; al centro, las patenas y la caja de la jofaina. El cáliz del sacerdote también debe guardarse aquí, junto a los otros cálices. A la derecha hay cajas con paños, que se explican aparte.",
       "puntos": [
         {
           "x": 14,
@@ -92,31 +92,9 @@
           "de": "todas"
         },
         {
-          "x": 80,
-          "y": 42,
-          "nombre": "Cajas de los lienzos",
-          "texto": "Aquí guardan sus paños algunas comunidades. Cada una debe saber cuáles son los suyos y dónde están. Pregunten antes de usar los de otra.",
-          "elementos": [
-            "corporal",
-            "purificador",
-            "manutergio"
-          ],
-          "fotos": [],
-          "verificar": false
-        }
-      ]
-    },
-    {
-      "id": "cajas",
-      "titulo": "Las cajas de los lienzos de otras comunidades",
-      "modo": "camino",
-      "imagen": "assets/img/sacristia/cajas.jpg",
-      "intro": "Los paños de estas fotos son de otras comunidades. Se muestran solo como ejemplo, para aprender a reconocerlos y ver cómo se guardan. La caja azul de terciopelo es distinta: es la de la jofaina (para el lavado de manos).",
-      "puntos": [
-        {
-          "x": 11,
-          "y": 50,
-          "nombre": "Caja azul de terciopelo: es la de la jofaina",
+          "x": 57.5,
+          "y": 50.5,
+          "nombre": "Caja azul de terciopelo, la de la jofaina",
           "texto": "Aquí se guarda la jofaina (para el lavado de manos). En la foto hay un corporal, que se guardó en esta caja por error: debe volver a la comunidad que lo usa.",
           "elementos": [
             "lavabo",
@@ -132,17 +110,50 @@
           "fuera": "El corporal está fuera de su lugar"
         },
         {
+          "x": 80,
+          "y": 42,
+          "nombre": "Cajas con paños de las comunidades",
+          "texto": "Se explican aparte, más abajo, en «Los paños de las comunidades».",
+          "elementos": [
+            "corporal",
+            "purificador",
+            "manutergio"
+          ],
+          "fotos": [],
+          "verificar": false
+        }
+      ]
+    },
+    {
+      "id": "cajas",
+      "titulo": "Qué se ve en cada caja",
+      "modo": "camino",
+      "imagen": "assets/img/sacristia/cajas.jpg",
+      "intro": "Las cajas de frente, con lo que se ve en cada foto.",
+      "puntos": [
+        {
+          "x": 11,
+          "y": 50,
+          "nombre": "Caja azul de terciopelo (no es de paños)",
+          "texto": "Es la caja de la jofaina (para el lavado de manos). Se explica arriba, en «La repisa».",
+          "elementos": [
+            "lavabo"
+          ],
+          "fotos": [],
+          "verificar": false
+        },
+        {
           "x": 38,
           "y": 62,
           "nombre": "Caja de la 4ª Comunidad",
-          "texto": "Un purificador doblado. En un costado dice «4ª Comunidad».",
+          "texto": "Vemos un purificador.",
           "elementos": [
             "purificador"
           ],
           "fotos": [
             {
               "src": "assets/img/sacristia/caja-4a-comunidad.jpg",
-              "pie": "Lienzo doblado, en la caja de la 4ª Comunidad"
+              "pie": "Un purificador, en la caja de la 4ª Comunidad"
             }
           ],
           "verificar": false,
@@ -152,15 +163,14 @@
           "x": 25,
           "y": 86,
           "nombre": "Caja de cuadritos",
-          "texto": "A la izquierda, un paño de toalla con encaje (parece un manutergio, para el secado de manos). A la derecha, un paño con una cruz bordada, y debajo, un lienzo grande bordado.",
+          "texto": "Vemos manutergios (para el secado de manos).",
           "elementos": [
-            "manutergio",
-            "corporal"
+            "manutergio"
           ],
           "fotos": [
             {
               "src": "assets/img/sacristia/caja-cuadros.jpg",
-              "pie": "Dos paños en la caja de cuadritos: uno de toalla con encaje y otro con una cruz"
+              "pie": "Manutergios, en la caja de cuadritos"
             }
           ],
           "verificar": false,
@@ -170,7 +180,7 @@
           "x": 61,
           "y": 36,
           "nombre": "Caja azul pequeña de la 2ª Comunidad",
-          "texto": "Es de esa comunidad. No tenemos foto de lo que hay adentro.",
+          "texto": "No tenemos foto de lo que hay adentro.",
           "elementos": [],
           "fotos": [],
           "verificar": false,
@@ -180,14 +190,14 @@
           "x": 86,
           "y": 46,
           "nombre": "Lata de la 2ª Comunidad",
-          "texto": "Un lienzo blanco con una cruz grande y cuatro cruces pequeñas bordadas. Parece un corporal.",
+          "texto": "Vemos un corporal.",
           "elementos": [
             "corporal"
           ],
           "fotos": [
             {
               "src": "assets/img/sacristia/lata-2a-comunidad.jpg",
-              "pie": "Lienzo con cruces bordadas, en la lata de la 2ª Comunidad"
+              "pie": "Un corporal, en la lata de la 2ª Comunidad"
             }
           ],
           "verificar": false,
@@ -197,14 +207,14 @@
           "x": 78,
           "y": 59,
           "nombre": "Caja de flores",
-          "texto": "Lienzos blancos doblados; el de encima lleva una cruz bordada. Parecen corporales.",
+          "texto": "Vemos corporales.",
           "elementos": [
             "corporal"
           ],
           "fotos": [
             {
               "src": "assets/img/sacristia/caja-flores.jpg",
-              "pie": "Lienzos con una cruz bordada, en la caja de flores"
+              "pie": "Corporales, en la caja de flores"
             }
           ],
           "verificar": false,
@@ -214,14 +224,15 @@
           "x": 60,
           "y": 71,
           "nombre": "Caja «Purificadores»",
-          "texto": "Los purificadores, doblados y con encaje en el borde. La caja lleva su etiqueta.",
+          "texto": "Vemos manutergios (para el secado de manos) y corporales, aunque la etiqueta de la caja dice «Purificadores».",
           "elementos": [
-            "purificador"
+            "manutergio",
+            "corporal"
           ],
           "fotos": [
             {
               "src": "assets/img/sacristia/caja-purificadores.jpg",
-              "pie": "Purificadores doblados, en su caja"
+              "pie": "Manutergios y corporales, en la caja con la etiqueta «Purificadores»"
             }
           ],
           "verificar": false,
@@ -231,14 +242,15 @@
           "x": 73,
           "y": 83,
           "nombre": "Caja color crema",
-          "texto": "Más paños blancos con encaje, algunos en bolsas plásticas. Parecen purificadores.",
+          "texto": "Vemos manutergios (para el secado de manos) y corporales.",
           "elementos": [
-            "purificador"
+            "manutergio",
+            "corporal"
           ],
           "fotos": [
             {
               "src": "assets/img/sacristia/caja-crema.jpg",
-              "pie": "Paños con encaje, en la caja color crema"
+              "pie": "Manutergios y corporales, en la caja color crema"
             }
           ],
           "verificar": false,
@@ -252,7 +264,8 @@
           "Solo en casos extraordinarios se piden prestados, y con la autorización de esa comunidad."
         ],
         "fuente": "Práctica de nuestra comunidad"
-      }
+      },
+      "apartado": "panos"
     },
     {
       "id": "repisa-jarras",
@@ -523,6 +536,11 @@
       "titulo": "Elementos altar Eucaristía Camino Neocatecumenal",
       "intro": "El candelabro con sus lámparas, las dos lámparas de aceite y el aceite que se usan en el altar en la Eucaristía de la comunidad. Son propios de la celebración del Camino, no una norma general de la Misa.",
       "fuente": "Práctica de nuestra comunidad"
+    },
+    "panos": {
+      "titulo": "Los paños de las comunidades",
+      "intro": "Este apartado es solo para aclarar qué se ve en las fotos y aprender a reconocer cada paño. No indica de dónde sacarlos.",
+      "fuente": "Práctica de nuestra comunidad"
     }
   },
   "correcciones": {
@@ -550,7 +568,7 @@
         "hoy": "En su caja, la azul de terciopelo, había un corporal guardado por error.",
         "debe": "La jofaina, en la caja azul de terciopelo. El corporal, con los paños de su comunidad.",
         "porque": "Si cada cosa vuelve a su lugar, la próxima comunidad la encuentra.",
-        "lugar": "cajas",
+        "lugar": "repisa",
         "objeto": {
           "src": "assets/img/elementos/lavabo-camino.jpg",
           "pie": "Esta es la jofaina. La foto muestra el objeto, no su lugar."

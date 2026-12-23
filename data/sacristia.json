@@ -509,18 +509,6 @@
     "consejo": "Antes de preparar, busquen la caja de su comunidad. Al terminar, devuelvan los paños a esa misma caja.",
     "fuente": "Práctica de nuestra comunidad"
   },
-  "pendientes": [
-    {
-      "nombre": "La jofaina en su caja",
-      "texto": "Se guarda en la caja azul de terciopelo. Falta una foto de la jofaina ahí.",
-      "elemento": "lavabo"
-    },
-    {
-      "nombre": "El cáliz del sacerdote en la repisa",
-      "texto": "Falta una foto del cáliz en su bolsa crema, junto a los otros cálices.",
-      "elemento": "caliz"
-    }
-  ],
   "apartados": {
     "altar-camino": {
       "titulo": "Elementos altar Eucaristía Camino Neocatecumenal",
@@ -540,7 +528,11 @@
         "hoy": "Estaba en el armario, que está con llave.",
         "debe": "En la repisa, junto a los otros cálices, en su bolsa crema.",
         "porque": "El cáliz es de todas las comunidades, y no todas pueden abrir ese armario.",
-        "lugar": "repisa"
+        "lugar": "repisa",
+        "objeto": {
+          "src": "assets/img/elementos/caliz-sacerdote.jpg",
+          "pie": "Este es el cáliz del sacerdote. La foto muestra el objeto, no su lugar."
+        }
       },
       {
         "nombre": "La jofaina (para el lavado de manos)",
@@ -549,7 +541,11 @@
         "hoy": "En su caja, la azul de terciopelo, había un corporal guardado por error.",
         "debe": "La jofaina, en la caja azul de terciopelo. El corporal, en la caja de su comunidad.",
         "porque": "Si cada cosa vuelve a su caja, la próxima comunidad la encuentra.",
-        "lugar": "cajas"
+        "lugar": "cajas",
+        "objeto": {
+          "src": "assets/img/elementos/lavabo-camino.jpg",
+          "pie": "Esta es la jofaina. La foto muestra el objeto, no su lugar."
+        }
       }
     ]
   }

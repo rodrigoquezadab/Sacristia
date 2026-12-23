@@ -165,9 +165,14 @@
     const g = el('div', 'mt-3 grid gap-4 sm:grid-cols-2');
     c.casos.forEach(x => {
       const art = el('article', 'bg-white rounded-xl border border-gray-200 overflow-hidden');
-      const im = el('img', 'w-full aspect-[4/3] object-cover'); im.src = x.imagen; im.alt = x.pie; art.appendChild(im);
+      const fotos = el('div', 'grid grid-cols-2 gap-px');
+      [{ src: x.imagen, pie: '❌ ' + x.pie }, x.objeto].forEach(f => {
+        const fig = el('figure'), a = el('a', 'block'); a.href = f.src; a.target = '_blank'; a.rel = 'noopener'; a.title = 'Ver la foto en grande';
+        const im = el('img', 'w-full aspect-square object-cover'); im.src = f.src; im.alt = f.pie; a.appendChild(im); fig.appendChild(a);
+        fig.appendChild(el('figcaption', 'p-2 text-xs text-gray-600', f.pie)); fotos.appendChild(fig);
+      });
+      art.appendChild(fotos);
       const t = el('div', 'p-3 text-sm space-y-1');
-      t.appendChild(el('p', 'text-xs text-gray-600', x.pie));
       t.appendChild(el('h3', 'font-bold text-base', x.nombre));
       [['❌ Se encontró así: ', x.hoy], ['✅ Dónde va: ', x.debe], ['Por qué: ', x.porque]].forEach(([k, v]) => {
         const p = el('p'); p.appendChild(el('strong', '', k)); p.appendChild(document.createTextNode(v)); t.appendChild(p);
@@ -176,23 +181,6 @@
       art.appendChild(t); g.appendChild(art);
     });
     sec.appendChild(g); sec.appendChild(parrafoFuente('mt-2 text-xs text-gray-600', c.fuente));
-    return sec;
-  }
-
-  // Lo que todavía no tiene foto en su lugar
-  function porDocumentar() {
-    const sec = el('section', 'scroll-mt-4'); sec.id = 'pendientes';
-    sec.appendChild(el('h2', 'text-xl font-bold text-camino', 'Falta por documentar'));
-    const g = el('div', 'mt-3 grid gap-4 sm:grid-cols-2');
-    pendientes.forEach(p => {
-      const c = el('article', 'bg-white rounded-xl border border-dashed border-gray-400 p-4');
-      c.appendChild(el('h3', 'font-bold', '📷 ' + p.nombre));
-      c.appendChild(el('p', 'mt-1 text-sm', p.texto));
-      const e = elementos[p.elemento];
-      if (e) { const a = el('a', 'inline-block mt-2 text-sm text-liturgia underline', 'Ver la ficha: ' + corto(e)); a.href = 'elementos.html#' + e.id; c.appendChild(a); }
-      g.appendChild(c);
-    });
-    sec.appendChild(g);
     return sec;
   }
 
@@ -212,10 +200,9 @@
       cab.appendChild(parrafoFuente('mt-1 text-xs text-gray-500', a.fuente));
       sec.appendChild(cab); suyos.forEach(s => sec.appendChild(lugar(s))); cont.appendChild(sec);
     });
-    if (ver.length && pendientes.length) cont.appendChild(porDocumentar());
   }
 
-  let regla = null, correcciones = null, pendientes = [], apartados = {};
+  let regla = null, correcciones = null, apartados = {};
   const hoja = document.getElementById('hoja'), hojaContenido = document.getElementById('hoja-contenido');
   function abrirHoja() { hoja.classList.remove('translate-y-full'); hoja.setAttribute('aria-hidden', 'false'); }
   function cerrarHoja() { hoja.classList.add('translate-y-full'); hoja.setAttribute('aria-hidden', 'true'); }
@@ -224,7 +211,7 @@
   document.addEventListener('modo-cambiado', render);
 
   Promise.all(['sacristia', 'elementos'].map(n => fetch(`data/${n}.json?v=` + Date.now()).then(r => r.json()))).then(([s, d]) => {
-    lugares = s.lugares; regla = s.regla; correcciones = s.correcciones || null; pendientes = s.pendientes || []; apartados = s.apartados || {}; d.elementos.forEach(e => elementos[e.id] = e); render();
+    lugares = s.lugares; regla = s.regla; correcciones = s.correcciones || null; apartados = s.apartados || {}; d.elementos.forEach(e => elementos[e.id] = e); render();
     const destino = location.hash && document.getElementById(location.hash.slice(1));
     if (destino) destino.scrollIntoView();
   }).catch(err => { document.getElementById('escenas').innerHTML = '<p class="text-red-700">No se pudieron cargar las fotos.</p>'; console.error(err); });

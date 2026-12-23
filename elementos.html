@@ -124,7 +124,7 @@
     if (e.fuente) pie.appendChild(parrafoFuente('', e.fuente));
     const g = modo !== 'general' && e.dondeSeGuarda;
     const donde = el('p', 'italic', g ? `📍 En la sacristía del Camino: ${g.texto}. ` : '📍 Dónde se guarda: por definir en nuestra sacristía');
-    if (g) { const v = el('a', 'text-camino underline', g.lugar === 'pendientes' ? 'Ver pendientes →' : 'Ver foto →'); v.href = 'sacristia.html#' + g.lugar; donde.appendChild(v); }
+    if (g) { const v = el('a', 'text-camino underline', 'Ver foto →'); v.href = 'sacristia.html#' + g.lugar; donde.appendChild(v); }
     pie.appendChild(donde);
     cuerpo.appendChild(pie);
     c.appendChild(cuerpo);

@@ -197,7 +197,8 @@
           "Jarra con agua y jofaina (para el lavado de manos) y manutergio (para el secado de manos)"
         ],
         "cantidad": {
-          "titulo": "Cuánto llenar las vinajeras",
+          "modo": "general",
+          "titulo": "El vino y el agua en la Misa universal",
           "fuente": "Práctica de nuestra parroquia",
           "niveles": [
             {
@@ -214,7 +215,8 @@
               "max": 100,
               "texto": "Siempre llena a dos tercios, como mínimo, porque también se usa para purificar."
             }
-          ]
+          ],
+          "intro": "Van en dos vinajeras. El vino se vierte de su vinajera al cáliz."
         }
       }
     },
@@ -514,7 +516,7 @@
           {
             "titulo": "El vino, ya descorchado",
             "fundamental": true,
-            "texto": "Dejen el vino junto a la mesa de la credencia; generalmente se usan dos botellas. Descórchenlas antes de que empiece la liturgia, para poder verter el vino en los cálices en el momento adecuado.",
+            "texto": "Dejen el vino junto a la mesa de la credencia; generalmente se usan dos botellas. Descórchenlas antes de que empiece la liturgia, para poder verter el vino directamente en los cálices en el momento adecuado.",
             "aviso": "Tengan el descorchador a mano y úsenlo antes de la liturgia, no durante la celebración.",
             "elementos": [
               "vino"
@@ -554,7 +556,8 @@
         "enPatena": "En una sola patena, junto al pan: hostias para quienes no pueden comer el pan",
         "juntoMesa": "Junto a la mesa: dos botellas de vino, ya descorchadas",
         "cantidad": {
-          "titulo": "Cuánta agua llevan las dos jarras",
+          "modo": "camino",
+          "titulo": "El vino y el agua en el Camino",
           "fuente": "Práctica de nuestra comunidad",
           "niveles": [
             {
@@ -572,7 +575,12 @@
               "texto": "Igual que la otra. También se usa para purificar."
             }
           ],
-          "nota": "Las dos jarras llevan agua; el vino va aparte, en su botella. Llevan más agua porque la superficie que hay que purificar es mayor: cálices y patenas más grandes."
+          "nota": "Las jarras llevan más agua que la vinajera porque la superficie que hay que purificar es mayor: cálices y patenas más grandes.",
+          "vino": {
+            "nombre": "Vino: de la botella a los cálices",
+            "texto": "Se vierte directamente en los cálices. No se usa vinajera ni jarra para el vino."
+          },
+          "intro": "Las dos jarras llevan solo agua:"
         }
       },
       "falta": "En esta foto falta el corporal extendido. Las patenas están directamente sobre el mantel, y deben ir sobre el corporal, igual que los cálices."
@@ -605,7 +613,7 @@
         "titulo": "El vino",
         "general": "vino",
         "camino": "vino",
-        "texto": "En la Misa va en una vinajera. En el Camino, generalmente en dos botellas, ya descorchadas, junto a la mesa."
+        "texto": "En la Misa va en una vinajera, desde donde se vierte al cáliz. En el Camino se vierte directamente de la botella a los cálices; generalmente se usan dos botellas, ya descorchadas, junto a la mesa."
       },
       {
         "titulo": "La patena",

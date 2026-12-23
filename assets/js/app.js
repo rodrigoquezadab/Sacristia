@@ -151,10 +151,30 @@ function bloqueDetalles(fotos) {
 }
 
 // Cuánto llenar cada jarra: el color fuerte es el mínimo y el claro llega hasta el máximo indicado
+// Cada celebración tiene su propio diagrama
+const DIBUJO_BOTELLA = `<svg viewBox="0 0 200 100" class="mx-auto w-full max-w-[200px]" aria-hidden="true">
+  <path d="M22 8h12v24c0 6 10 8 10 18v42a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V50c0-10 10-12 10-18z" fill="#9F1239" stroke="#6B7280" stroke-width="2"/>
+  <rect x="14" y="60" width="28" height="20" fill="#FAF7F0"/>
+  <path d="M56 40h28m-8-7 9 7-9 7" fill="none" stroke="#374151" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  ${[0, 54].map(x => `<g transform="translate(${x} 0)"><path d="M96 30c0 26 8 36 21 36s21-10 21-36z" fill="#D1D5DB" stroke="#6B7280" stroke-width="2"/><ellipse cx="117" cy="30" rx="21" ry="6" fill="#9F1239" stroke="#6B7280" stroke-width="2"/><path d="M113 66h8l2 14c6 1 11 4 11 10h-34c0-6 5-9 11-10z" fill="#D1D5DB" stroke="#6B7280" stroke-width="2"/><ellipse cx="117" cy="73" rx="7" ry="4" fill="#9CA3AF" stroke="#6B7280" stroke-width="2"/></g>`).join('')}
+</svg>`;
 function bloqueCantidad(c) {
+  if (Array.isArray(c)) {
+    const varios = el('div'), modo = getModo();
+    c.filter(x => modo === 'ambos' || x.modo === modo).forEach(x => varios.appendChild(bloqueCantidad(x)));
+    return varios.children.length ? varios : null;
+  }
   if (!c) return null;
   const box = el('div', 'mt-3 rounded-lg border border-gray-200 bg-white p-3');
-  box.appendChild(el('p', 'text-xs font-bold uppercase tracking-wide text-gray-600 mb-2', c.titulo));
+  box.appendChild(el('p', 'text-xs font-bold uppercase tracking-wide text-gray-600 mb-1', c.titulo));
+  if (c.modo) box.appendChild(etiquetaModo(c.modo));
+  if (c.vino) {
+    const v = el('div', 'mt-2 mb-3 text-center'), dib = el('div');
+    dib.innerHTML = DIBUJO_BOTELLA; dib.setAttribute('role', 'img'); dib.setAttribute('aria-label', `${c.vino.nombre}. ${c.vino.texto}`);
+    v.appendChild(dib); v.appendChild(el('p', 'mt-1 text-sm font-bold', c.vino.nombre)); v.appendChild(el('p', 'text-xs text-gray-700', c.vino.texto));
+    box.appendChild(v);
+  }
+  if (c.intro) box.appendChild(el('p', 'my-2 text-sm', c.intro));
   const g = el('div', 'grid grid-cols-2 gap-3');
   c.niveles.forEach(n => {
     const col = el('div', 'min-w-0 text-center');

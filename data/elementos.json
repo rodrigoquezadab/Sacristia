@@ -362,7 +362,8 @@
       ],
       "compara": "jarras-agua",
       "cantidad": {
-        "titulo": "Cuánto llenar las vinajeras",
+        "modo": "general",
+        "titulo": "El vino y el agua en la Misa universal",
         "fuente": "Práctica de nuestra parroquia",
         "niveles": [
           {
@@ -379,7 +380,8 @@
             "max": 100,
             "texto": "Siempre llena a dos tercios, como mínimo, porque también se usa para purificar."
           }
-        ]
+        ],
+        "intro": "Van en dos vinajeras. El vino se vierte de su vinajera al cáliz."
       }
     },
     {
@@ -471,7 +473,8 @@
         "verificar": false
       },
       "cantidad": {
-        "titulo": "Cuánta agua llevan las dos jarras",
+        "modo": "camino",
+        "titulo": "El vino y el agua en el Camino",
         "fuente": "Práctica de nuestra comunidad",
         "niveles": [
           {
@@ -489,7 +492,12 @@
             "texto": "Igual que la otra. También se usa para purificar."
           }
         ],
-        "nota": "Las dos jarras llevan agua; el vino va aparte, en su botella. Llevan más agua porque la superficie que hay que purificar es mayor: cálices y patenas más grandes."
+        "nota": "Las jarras llevan más agua que la vinajera porque la superficie que hay que purificar es mayor: cálices y patenas más grandes.",
+        "vino": {
+          "nombre": "Vino: de la botella a los cálices",
+          "texto": "Se vierte directamente en los cálices. No se usa vinajera ni jarra para el vino."
+        },
+        "intro": "Las dos jarras llevan solo agua:"
       }
     },
     {
@@ -613,9 +621,60 @@
         }
       ],
       "camino": {
-        "texto": "Generalmente se usan dos botellas, que se dejan junto a la mesa de la credencia. Se descorchan antes de la liturgia, para poder verter el vino en los cálices en el momento adecuado. Hay que tener un descorchador a mano.",
+        "texto": "Generalmente se usan dos botellas, que se dejan junto a la mesa de la credencia. Se descorchan antes de la liturgia, para poder verter el vino directamente en los cálices en el momento adecuado. Hay que tener un descorchador a mano.",
         "verificar": false
-      }
+      },
+      "cantidad": [
+        {
+          "modo": "general",
+          "titulo": "El vino y el agua en la Misa universal",
+          "fuente": "Práctica de nuestra parroquia",
+          "niveles": [
+            {
+              "nombre": "Vino",
+              "liquido": "vino",
+              "min": 33,
+              "max": 50,
+              "texto": "Entre un tercio y la mitad. Es suficiente para una Misa en la que no se distribuye vino a los fieles."
+            },
+            {
+              "nombre": "Agua",
+              "liquido": "agua",
+              "min": 67,
+              "max": 100,
+              "texto": "Siempre llena a dos tercios, como mínimo, porque también se usa para purificar."
+            }
+          ],
+          "intro": "Van en dos vinajeras. El vino se vierte de su vinajera al cáliz."
+        },
+        {
+          "modo": "camino",
+          "titulo": "El vino y el agua en el Camino",
+          "fuente": "Práctica de nuestra comunidad",
+          "niveles": [
+            {
+              "nombre": "Agua para mezclar con el vino",
+              "liquido": "agua",
+              "min": 50,
+              "max": 75,
+              "texto": "Por lo menos la mitad; idealmente, tres cuartos. También se usa para purificar."
+            },
+            {
+              "nombre": "Agua para el lavado de manos",
+              "liquido": "agua",
+              "min": 50,
+              "max": 75,
+              "texto": "Igual que la otra. También se usa para purificar."
+            }
+          ],
+          "nota": "Las jarras llevan más agua que la vinajera porque la superficie que hay que purificar es mayor: cálices y patenas más grandes.",
+          "vino": {
+            "nombre": "Vino: de la botella a los cálices",
+            "texto": "Se vierte directamente en los cálices. No se usa vinajera ni jarra para el vino."
+          },
+          "intro": "Las dos jarras llevan solo agua:"
+        }
+      ]
     },
     {
       "id": "credencia",

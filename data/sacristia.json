@@ -468,11 +468,11 @@
         {
           "x": 26,
           "y": 76,
-          "nombre": "Caja café",
-          "texto": "Parece la caja de las lámparas del candelabro, que se ven abierta más abajo.",
+          "nombre": "Caja café: lámparas del candelabro",
+          "texto": "Guarda las nueve lámparas de vidrio del candelabro, cada una en su hueco. Más abajo se ve abierta.",
           "elementos": [],
           "fotos": [],
-          "verificar": true
+          "verificar": false
         },
         {
           "x": 88,
@@ -502,7 +502,7 @@
       "apartado": "altar-camino",
       "angosta": true,
       "imagen": "assets/img/sacristia/lamparas-candelabro.jpg",
-      "intro": "Se guardan en una caja con un hueco para cada una, para que no se quiebren.",
+      "intro": "Se guardan en la caja café que está junto al candelabro, con un hueco para cada una, para que no se quiebren.",
       "puntos": [
         {
           "x": 31,

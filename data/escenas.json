@@ -77,7 +77,7 @@
         "atras": [
           "Jofaina (para el lavado de manos)",
           "Jarra con agua (para el lavado de manos), con el manutergio encima (para el secado de manos)",
-          "Vaso con agua"
+          "Vaso con agua (para que el sacerdote beba, si lo necesita)"
         ],
         "platillo": "Platillo para las tapas de las vinajeras",
         "bandeja": "Vinajeras, en su bandeja",
@@ -92,7 +92,7 @@
           ]
         },
         "copon": "Copón, con su tapa",
-        "nota": "No se dibujan el frasco ni las llaves que se ven en la foto, porque no son elementos de la credencia.",
+        "nota": "El vaso con agua no es un objeto litúrgico. No se dibujan el frasco ni las llaves que se ven en la foto, porque no son elementos de la credencia.",
         "fuente": "IGMR 118; disposición según la práctica de nuestra parroquia"
       }
     },
@@ -219,7 +219,8 @@
           "Vinajera del vino, entre un tercio y la mitad",
           "Vinajera del agua, llena a dos tercios como mínimo",
           "Platillo para las tapas de las vinajeras",
-          "Jarra con agua y jofaina (para el lavado de manos) y manutergio (para el secado de manos)"
+          "Jarra con agua y jofaina (para el lavado de manos) y manutergio (para el secado de manos)",
+          "Vaso con agua (para que el sacerdote beba, si lo necesita)"
         ],
         "cantidad": {
           "modo": "general",
@@ -626,7 +627,7 @@
     {
       "modo": "general",
       "src": "assets/img/credencia/credencia-20260501-181622.jpg",
-      "pie": "Cáliz preparado, copón cubierto con la palia, jofaina (para el lavado de manos) y vaso con agua"
+      "pie": "Cáliz preparado, copón cubierto con la palia, jofaina (para el lavado de manos) y vaso con agua (para que el sacerdote beba, si lo necesita)"
     },
     {
       "modo": "general",

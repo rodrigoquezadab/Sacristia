@@ -39,7 +39,16 @@
         "jarras-agua",
         "vinajeras"
       ],
-      "fuente": "IGMR 163; 279. Uso de las jarras: práctica de nuestra comunidad"
+      "fuente": "IGMR 163; 279. Uso de las jarras: práctica de nuestra comunidad",
+      "porModo": {
+        "general": {
+          "texto": "Se echa agua de la vinajera en los vasos, para recoger lo que quede. Quien purifica bebe esa agua y después seca los vasos con el purificador.",
+          "fuente": "IGMR 163; 279"
+        },
+        "camino": {
+          "texto": "Se echa agua de las jarras en los vasos, para recoger lo que quede. Quien purifica bebe esa agua y después seca los vasos con el purificador."
+        }
+      }
     },
     {
       "titulo": "Dejar los purificadores",
@@ -86,7 +95,17 @@
     ],
     "sangre": "Si se derrama la Sangre de Cristo, se lava el lugar con agua y esa agua se vierte en el sacrario.",
     "nunca": "Nunca al alcantarillado, al lavaplatos, a la basura ni a otro lugar indigno.",
-    "fuente": "IGMR 280; 334; Redemptionis Sacramentum 107; McNamara, 2005 (disolver en agua y verter en la tierra). Regar plantas: práctica de nuestra comunidad"
+    "fuente": "IGMR 280; 334; Redemptionis Sacramentum 107; McNamara, 2005 (disolver en agua y verter en la tierra). Regar plantas: práctica de nuestra comunidad",
+    "porModo": {
+      "general": {
+        "pasos": [
+          "Recójanla enseguida, con reverencia, con un purificador.",
+          "Limpien el lugar con el purificador y agua.",
+          "Si no se consume, pónganla en un cuenco o vaso con agua corriente, hasta que se disuelva por completo y ya no tenga apariencia de pan.",
+          "Viertan esa agua en el sacrario de la sacristía. Si no hay, sobre la tierra, en un lugar digno por donde no se camine: por ejemplo, para regar plantas dignas."
+        ]
+      }
+    }
   },
   "lienzos": {
     "titulo": "Cómo se cuidan los manteles y los paños",

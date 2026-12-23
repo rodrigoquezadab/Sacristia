@@ -20,20 +20,20 @@
         <span class="hidden sm:block text-xs text-blue-100">Curso básico para sacristanes y acólitos</span>
       </span>
     </a>
-    <div id="selector-modo" class="w-full sm:w-auto bg-white/95 rounded-full p-1 grid grid-cols-3 sm:flex gap-1"></div>
+    <div id="selector-modo"></div>
   </div>
   <nav class="max-w-5xl mx-auto px-4 pb-2 flex gap-4 overflow-x-auto whitespace-nowrap text-sm">
     <a href="index.html" class="text-blue-100 hover:text-white">Inicio</a>
     <a href="preparado.html" class="text-blue-100 hover:text-white">1 · Así debe quedar</a>
     <a href="elementos.html" class="text-blue-100 hover:text-white">2 · Los elementos</a>
     <a href="practica.html" class="text-blue-100 hover:text-white">3 · Quiz</a>
-    <a href="sacristia.html" class="font-semibold underline underline-offset-4">4 · Dónde se guarda</a>
+    <a data-solo="camino" href="sacristia.html" class="font-semibold underline underline-offset-4">4 · Dónde se guarda</a>
   </nav>
 </header>
 
 <main class="flex-1 max-w-5xl mx-auto px-4 py-8 w-full">
   <h1 class="text-2xl md:text-3xl font-bold text-liturgia">Dónde se guarda</h1>
-  <p class="mt-2 max-w-3xl text-gray-600">La sacristía del Camino Neocatecumenal. <strong>Toca cada número</strong> para ver qué hay en ese lugar. Toca cualquier foto para ampliarla. Al terminar, cada cosa vuelve limpia y doblada a su sitio.</p>
+  <p data-solo="camino" class="mt-2 max-w-3xl text-gray-600">La sacristía del Camino Neocatecumenal. <strong>Toca cada número</strong> para ver qué hay en ese lugar. Toca cualquier foto para ampliarla. Al terminar, cada cosa vuelve limpia y doblada a su sitio.</p>
   <div id="escenas" class="mt-8 space-y-14"><p class="text-gray-500">Cargando…</p></div>
 </main>
 
@@ -52,7 +52,6 @@
 
 <script src="assets/js/app.js"></script>
 <script>
-  renderSelectorModo(document.getElementById('selector-modo'));
   let lugares = [], elementos = {};
   const corto = e => e.nombre.split(' (')[0];
   const porConfirmar = () => el('span', 'inline-block mt-1 text-xs bg-amber-100 text-amber-800 px-1.5 rounded', '⚠️ Por confirmar');
@@ -185,8 +184,8 @@
 
   function render() {
     const cont = document.getElementById('escenas'); cont.innerHTML = ''; cerrarHoja();
-    const ver = lugares.filter(s => !(s.modo === 'camino' && getModo() === 'general'));
-    if (!ver.length) cont.appendChild(el('p', 'bg-white border border-gray-200 rounded-xl p-4 text-gray-600', 'Las fotos que tenemos son de la sacristía del Camino Neocatecumenal. Elige «Ambos» o «Camino» arriba para verlas. La sacristía para la Misa universal está por agregar.'));
+    const ver = lugares;
+    if (!ver.length) cont.appendChild(el('p', 'bg-white border border-gray-200 rounded-xl p-4 text-gray-600', 'Las fotos que tenemos son de la sacristía del Camino Neocatecumenal. Para verlas, toca «Cambiar» arriba.'));
     else { cont.appendChild(aviso(regla)); if (correcciones) cont.appendChild(porCorregir(correcciones)); }
     ver.filter(s => !s.apartado).forEach(s => cont.appendChild(lugar(s)));
     // Apartados: lugares agrupados bajo un mismo título
@@ -207,9 +206,8 @@
   function cerrarHoja() { hoja.classList.add('translate-y-full'); hoja.setAttribute('aria-hidden', 'true'); }
   document.getElementById('hoja-cerrar').addEventListener('click', cerrarHoja);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarHoja(); });
-  document.addEventListener('modo-cambiado', render);
 
-  Promise.all(['sacristia', 'elementos'].map(n => fetch(`data/${n}.json?v=` + Date.now()).then(r => r.json()))).then(([s, d]) => {
+  Promise.all(['sacristia', 'elementos'].map(cargarDatos)).then(([s, d]) => {
     lugares = s.lugares; regla = s.regla; correcciones = s.correcciones || null; apartados = s.apartados || {}; d.elementos.forEach(e => elementos[e.id] = e); render();
     const destino = location.hash && document.getElementById(location.hash.slice(1));
     if (destino) destino.scrollIntoView();

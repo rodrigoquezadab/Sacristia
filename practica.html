@@ -20,13 +20,14 @@
         <span class="hidden sm:block text-xs text-blue-100">Curso básico para sacristanes y acólitos</span>
       </span>
     </a>
+    <div id="selector-modo"></div>
   </div>
   <nav class="max-w-5xl mx-auto px-4 pb-2 flex gap-4 overflow-x-auto whitespace-nowrap text-sm">
     <a href="index.html" class="text-blue-100 hover:text-white">Inicio</a>
     <a href="preparado.html" class="text-blue-100 hover:text-white">1 · Así debe quedar</a>
     <a href="elementos.html" class="text-blue-100 hover:text-white">2 · Los elementos</a>
     <a href="practica.html" class="font-semibold underline underline-offset-4">3 · Quiz</a>
-    <a href="sacristia.html" class="text-blue-100 hover:text-white">4 · Dónde se guarda</a>
+    <a data-solo="camino" href="sacristia.html" class="text-blue-100 hover:text-white">4 · Dónde se guarda</a>
   </nav>
 </header>
 
@@ -60,9 +61,6 @@
   // Nombre común, sin la aclaración entre paréntesis: «Copón (píxide)» → «Copón»
   const corto = e => e.nombre.split(' (')[0];
 
-  // En el modo Misa universal no entra lo propio del Camino
-  const visible = e => !(e.modo === 'camino' && getModo() === 'general');
-
   // Elementos tan parecidos que no deben salir juntos como alternativas
   const PARECIDOS = [['caliz', 'caliz-preparado'], ['hostia', 'pan-camino'], ['palia', 'velo-caliz'], ['lavabo', 'jarras-agua'], ['vinajeras', 'jarras-agua'], ['credencia', 'mantel-credencia']];
   const parecidos = (a, b) => PARECIDOS.some(p => p.includes(a.id) && p.includes(b.id));
@@ -89,7 +87,7 @@
 
   // Tres alternativas más, primero del mismo grupo, para aprender a distinguir elementos parecidos
   function distractores(correcto, filtro = () => true) {
-    const otros = mezclar(datos.elementos.filter(e => e.id !== correcto.id && visible(e) && !parecidos(e, correcto) && filtro(e)));
+    const otros = mezclar(datos.elementos.filter(e => e.id !== correcto.id && !parecidos(e, correcto) && filtro(e)));
     return [...otros.filter(e => e.categoria === correcto.categoria), ...otros.filter(e => e.categoria !== correcto.categoria)].slice(0, 3);
   }
 
@@ -109,7 +107,7 @@
       enunciado: 'Sirve para esto. ¿Cómo se llama?', cita: e.pista || e.paraQue, opciones: opcionesNombre(e)
     }),
     escena: e => {
-      const esc = mezclar(escenas.filter(s => !(s.modo === 'camino' && getModo() === 'general') && s.puntos.some(p => p.elemento === e.id)))[0];
+      const esc = mezclar(escenas.filter(s => s.puntos.some(p => p.elemento === e.id)))[0];
       if (!esc) return null;
       const n = esc.puntos.findIndex(p => p.elemento === e.id) + 1;
       return { enunciado: `¿Cómo se llama lo que marca el número ${n}?`, escena: esc, numero: n, opciones: opcionesNombre(e, o => !juntos(o, e) && o.id !== 'credencia') };
@@ -127,13 +125,13 @@
 
   function nuevaRonda() {
     const cat = document.getElementById('categoria').value;
-    const pool = mezclar(datos.elementos.filter(e => visible(e) && (cat === 'todas' || e.categoria === cat)));
+    const pool = mezclar(datos.elementos.filter(e => (cat === 'todas' || e.categoria === cat)));
     preguntas = [];
     const tipos = Object.keys(TIPOS);
     for (let k = 0; k < pool.length && preguntas.length < RONDA; k++) {
       const e = pool[k];
       // Se prueba un tipo al azar; si no aplica a este elemento, se usa otro
-      for (const t of mezclar(tipos)) { const q = TIPOS[t](e); if (q) { preguntas.push({ ...q, tipo: t, elemento: e }); break; } }
+      for (const t of mezclar(tipos)) { const q = TIPOS[t](e); if (q && q.opciones.length === 4) { preguntas.push({ ...q, tipo: t, elemento: e }); break; } }
     }
     i = 0; aciertos = 0; falladas = [];
     if (!preguntas.length) { document.getElementById('juego').innerHTML = '<p class="text-gray-500">Todavía no hay preguntas de este grupo.</p>'; return; }
@@ -167,7 +165,7 @@
     const card = el('div', 'bg-white rounded-xl border border-gray-200 p-4 sm:p-5');
     card.appendChild(el('p', 'text-xs text-gray-500', `Pregunta ${i + 1} de ${preguntas.length}`));
     card.appendChild(el('p', 'mt-1 text-lg font-semibold', q.enunciado));
-    if (q.foto) { const img = el('img', 'mt-3 w-full max-h-72 object-contain rounded-lg bg-gray-50'); img.src = q.foto.src; img.alt = 'Foto del elemento'; card.appendChild(img); const t = el('p', 'mt-1'); t.appendChild(etiquetaModo(q.foto.modo)); card.appendChild(t); }
+    if (q.foto) { const img = el('img', 'mt-3 w-full max-h-72 object-contain rounded-lg bg-gray-50'); img.src = q.foto.src; img.alt = 'Foto del elemento'; card.appendChild(img); }
     if (q.cita) card.appendChild(el('p', 'mt-3 p-3 rounded-lg bg-gray-50 text-base', q.cita));
     if (q.escena) card.appendChild(vistaEscena(q.escena, q.numero));
 
@@ -235,8 +233,8 @@
 
   document.getElementById('categoria').addEventListener('change', nuevaRonda);
   Promise.all([
-    fetch('data/elementos.json?v=' + Date.now()).then(r => r.json()),
-    fetch('data/escenas.json?v=' + Date.now()).then(r => r.json())
+    cargarDatos('elementos'),
+    cargarDatos('escenas')
   ]).then(([d, es]) => {
     datos = d; escenas = es.escenas;
     const sel = document.getElementById('categoria');

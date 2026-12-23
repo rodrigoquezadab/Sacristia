@@ -600,7 +600,7 @@
               "texto": "Igual que la otra. También se usa para purificar."
             }
           ],
-          "nota": "Las jarras llevan más agua que la vinajera de la Misa universal porque la superficie que hay que purificar es mayor: cálices y patenas más grandes.",
+          "nota": "Las jarras llevan bastante agua porque la superficie que hay que purificar es grande: los cálices y las patenas son de mayor tamaño.",
           "vino": {
             "nombre": "Vino: de la botella a los cálices",
             "texto": "Se vierte directamente en los cálices. No se usa vinajera ni jarra para el vino."
@@ -611,91 +611,6 @@
       "falta": "En esta foto falta el corporal extendido. Las patenas están directamente sobre el mantel, y deben ir sobre el corporal, igual que los cálices."
     }
   ],
-  "comparacion": {
-    "intro": "Es la misma Eucaristía y los elementos sirven para lo mismo. Lo que cambia es cómo se ven y cómo se ponen.",
-    "mesas": [
-      {
-        "modo": "general",
-        "imagen": "assets/img/credencia/credencia-20260320-173108.jpg",
-        "titulo": "En la Misa universal",
-        "escena": "credencia"
-      },
-      {
-        "modo": "camino",
-        "imagen": "assets/img/credencia/credencia-20250524-183915.jpg",
-        "titulo": "En el Camino Neocatecumenal",
-        "escena": "patenas-camino"
-      }
-    ],
-    "pares": [
-      {
-        "titulo": "El pan",
-        "general": "hostia",
-        "camino": "pan-camino",
-        "texto": "En la Misa, hostias. En el Camino, dos panes ácimos grandes, y algunas hostias para quienes no pueden comer el pan."
-      },
-      {
-        "titulo": "El vino",
-        "general": "vino",
-        "camino": "vino",
-        "texto": "En la Misa va en una vinajera, desde donde se vierte al cáliz. En el Camino se vierte directamente de la botella a los cálices; generalmente se usan dos botellas, ya descorchadas, junto a la mesa."
-      },
-      {
-        "titulo": "La patena",
-        "general": "patena",
-        "camino": "patena",
-        "texto": "En la Misa va sobre el cáliz. En el Camino son dos patenas grandes, sobre el corporal."
-      },
-      {
-        "titulo": "El cáliz",
-        "general": "caliz",
-        "camino": "caliz",
-        "texto": "En el Camino se preparan dos: el del sacerdote, de menor diámetro, y uno ancho, que usan los ministros de comunión."
-      },
-      {
-        "titulo": "El purificador",
-        "general": "purificador",
-        "camino": "purificador",
-        "texto": "En la Misa cuelga del cáliz. En el Camino, uno por cada cáliz."
-      },
-      {
-        "titulo": "La palia",
-        "general": "palia",
-        "camino": "palia",
-        "texto": "En la Misa cubre la patena y el cáliz, y sostiene el corporal. En el Camino no hay una palia del tamaño del cáliz ancho; por eso el corporal se deja sobre la mesa."
-      },
-      {
-        "titulo": "El corporal",
-        "general": "corporal",
-        "camino": "corporal",
-        "texto": "En ambas se usan dos: uno extendido en la credencia y otro doblado, para el altar. En la Misa, el doblado va sobre la palia, encima del cáliz. En el Camino se deja sobre la mesa."
-      },
-      {
-        "titulo": "El agua",
-        "general": "vinajeras",
-        "camino": "jarras-agua",
-        "texto": "En la Misa va en una vinajera, llena a dos tercios como mínimo. En el Camino, en dos jarras (una para el lavado de manos, otra para mezclar con el vino y ambas para purificar), cada una a la mitad como mínimo o, idealmente, a tres cuartos."
-      },
-      {
-        "titulo": "La jofaina (para el lavado de manos)",
-        "general": "lavabo",
-        "camino": "lavabo",
-        "texto": "Sirve para lo mismo: el lavado de manos del sacerdote."
-      },
-      {
-        "titulo": "El manutergio (para el secado de manos)",
-        "general": "manutergio",
-        "camino": "manutergio",
-        "texto": "Sirve para lo mismo: secarse las manos."
-      },
-      {
-        "titulo": "El mantel",
-        "general": "mantel-credencia",
-        "camino": "mantel-credencia",
-        "texto": "Cubre la mesa en los dos casos."
-      }
-    ]
-  },
   "masFotos": [
     {
       "modo": "camino",

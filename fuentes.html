@@ -20,14 +20,14 @@
         <span class="hidden sm:block text-xs text-blue-100">Curso básico para sacristanes y acólitos</span>
       </span>
     </a>
-    <div id="selector-modo" class="w-full sm:w-auto bg-white/95 rounded-full p-1 grid grid-cols-3 sm:flex gap-1"></div>
+    <div id="selector-modo"></div>
   </div>
   <nav class="max-w-5xl mx-auto px-4 pb-2 flex gap-4 overflow-x-auto whitespace-nowrap text-sm">
     <a href="index.html" class="text-blue-100 hover:text-white">Inicio</a>
     <a href="preparado.html" class="text-blue-100 hover:text-white">1 · Así debe quedar</a>
     <a href="elementos.html" class="text-blue-100 hover:text-white">2 · Los elementos</a>
     <a href="practica.html" class="text-blue-100 hover:text-white">3 · Quiz</a>
-    <a href="sacristia.html" class="text-blue-100 hover:text-white">4 · Dónde se guarda</a>
+    <a data-solo="camino" href="sacristia.html" class="text-blue-100 hover:text-white">4 · Dónde se guarda</a>
   </nav>
 </header>
 
@@ -40,7 +40,6 @@
 
 <script src="assets/js/app.js"></script>
 <script>
-  const selector = document.getElementById('selector-modo'); if (selector) renderSelectorModo(selector);
   fetch('data/fuentes.json?v=' + Date.now()).then(r => r.json()).then(d => {
     document.getElementById('nota').textContent = d.nota;
     document.getElementById('practica').textContent = '💡 ' + d.practica;

@@ -59,7 +59,7 @@ Sitio estático (HTML + Tailwind CDN + JavaScript, sin compilar).
 - `practica.html`: quiz.
 - `sacristia.html`: dónde se guarda cada cosa en la sacristía del Camino (`data/sacristia.json`).
 - `fuentes.html`: bibliografía y números citados (`data/fuentes.json`).
-- Un selector permite ver *Ambos*, *Misa universal* o *Camino*: no son dos liturgias separadas. Cada indicación lleva `fuente`; lo no confirmado lleva `"verificar": true`.
+- Al entrar hay que elegir *Misa universal* o *Camino Neocatecumenal* y solo se muestra lo de esa celebración. En los datos, `modo` dice a cuál pertenece algo (sin `modo`, a las dos) y `porModo` da el texto propio de cada una. Cada indicación lleva `fuente`; lo no confirmado lleva `"verificar": true`.
 - `assets/img/`: fotos ya comprimidas.
 - `tools/optimizar_imagenes.py`: compresión ligera de fotos (1600 px, JPEG calidad 82, sin EXIF ni GPS, omite duplicados):
 

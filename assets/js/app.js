@@ -1,43 +1,71 @@
 // Sacristía · lógica común
-// Modo de vista: 'ambos' (por defecto), 'general' (Misa universal) o 'camino' (comunidades del Camino Neocatecumenal).
-// La base es siempre la misma: la norma general de la Iglesia. El modo solo decide qué se destaca.
+// Celebración elegida: 'general' (Misa universal) o 'camino' (comunidades del Camino Neocatecumenal).
+// Al entrar hay que elegir una; desde ahí solo se muestra lo de esa celebración, sin mezclarlas.
 
 const MODOS = {
-  ambos:   { etiqueta: 'Ambos', corta: 'Ambos' },
-  general: { etiqueta: 'Misa universal', corta: 'Misa universal' },
-  camino:  { etiqueta: 'Camino Neocatecumenal', corta: 'Camino' }
+  general: { etiqueta: 'Misa universal', foto: 'assets/img/credencia/credencia-20260320-173108.jpg' },
+  camino:  { etiqueta: 'Camino Neocatecumenal', foto: 'assets/img/credencia/credencia-20250524-183915.jpg' }
 };
 
-function getModo() {
-  const m = localStorage.getItem('sacristia-modo');
-  return MODOS[m] ? m : 'ambos';
+// Se pregunta en cada visita y se recuerda mientras la pestaña siga abierta
+const yaEligio = () => !!MODOS[sessionStorage.getItem('sacristia-celebracion')];
+const getModo = () => yaEligio() ? sessionStorage.getItem('sacristia-celebracion') : 'general';
+
+function elegirModo(m) {
+  if (yaEligio() && m === getModo()) return document.querySelector('.puerta').close();
+  sessionStorage.setItem('sacristia-celebracion', m);
+  location.reload();
 }
 
-function setModo(m) {
-  localStorage.setItem('sacristia-modo', m);
-  document.dispatchEvent(new CustomEvent('modo-cambiado', { detail: m }));
+// Deja solo lo de la celebración elegida: quita de las listas lo que es de la otra
+// y usa el texto propio (porModo) cuando lo hay
+function soloDeModo(x, modo = getModo()) {
+  if (Array.isArray(x)) return x.filter(y => !(y && MODOS[y.modo] && y.modo !== modo)).map(y => soloDeModo(y, modo));
+  if (!x || typeof x !== 'object') return x;
+  const r = {};
+  Object.entries({ ...x, ...((x.porModo || {})[modo]) }).forEach(([k, v]) => { if (k !== 'porModo') r[k] = soloDeModo(v, modo); });
+  // Un elemento que se usa aquí, pero sin foto propia (la hostia en el Camino), conserva la que hay
+  if (x.categoria && x.fotos && !r.fotos.length) r.fotos = x.fotos;
+  return r;
+}
+const cargarDatos = n => fetch(`data/${n}.json?v=` + Date.now()).then(r => r.json()).then(d => soloDeModo(d));
+
+// Entrada obligatoria: no se puede cerrar sin elegir
+function abrirPuerta() {
+  let d = document.querySelector('.puerta');
+  if (!d) {
+    d = el('dialog', 'puerta'); d.setAttribute('aria-labelledby', 'puerta-titulo');
+    d.innerHTML = `<style>
+      .puerta{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:1rem;border:0;background:#FAF7F0;color:#1f2937;overflow:auto}
+      .puerta::backdrop{background:#FAF7F0}
+      .puerta-caja{min-height:100%;max-width:56rem;margin:auto;display:flex;flex-direction:column;justify-content:center;gap:1rem}
+      .puerta h2{font-size:1.5rem;line-height:1.25;font-weight:700;color:#1E3A5F;text-align:center}
+      .puerta-opciones{display:grid;gap:1rem}
+      .puerta-opciones button{display:block;width:100%;border-radius:1rem;overflow:hidden;color:#fff;font-size:1.25rem;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+      .puerta-opciones button:focus-visible{outline:4px solid #FACC15;outline-offset:2px}
+      .puerta-opciones img{display:block;width:100%;height:26vh;object-fit:cover}
+      .puerta-opciones span{display:block;padding:1rem}
+      @media(min-width:640px){.puerta-opciones{grid-template-columns:1fr 1fr}.puerta-opciones img{height:45vh}.puerta h2{font-size:2rem}}
+    </style><div class="puerta-caja"><h2 id="puerta-titulo">¿Qué celebración van a preparar?</h2><div class="puerta-opciones"></div></div>`;
+    Object.entries(MODOS).forEach(([m, { etiqueta, foto }]) => {
+      const b = el('button'); b.type = 'button'; b.style.background = m === 'camino' ? '#9A3412' : '#1E3A5F';
+      const im = el('img'); im.src = foto; im.alt = ''; b.appendChild(im); b.appendChild(el('span', '', etiqueta));
+      b.addEventListener('click', () => elegirModo(m)); d.querySelector('.puerta-opciones').appendChild(b);
+    });
+    d.addEventListener('close', () => { if (!yaEligio()) d.showModal(); else document.documentElement.style.overflow = ''; });
+    document.body.appendChild(d);
+  }
+  document.documentElement.style.overflow = 'hidden';
+  d.showModal();
 }
 
-function renderSelectorModo(contenedor) {
-  const actual = getModo();
-  contenedor.innerHTML = '';
-  contenedor.setAttribute('role', 'radiogroup');
-  contenedor.setAttribute('aria-label', 'Modo de vista');
-  Object.entries(MODOS).forEach(([clave, { etiqueta, corta }]) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    // En el teléfono se usa la etiqueta corta para que quepa en una línea
-    b.appendChild(el('span', 'sm:hidden', corta));
-    b.appendChild(el('span', 'hidden sm:inline', etiqueta));
-    b.setAttribute('aria-label', etiqueta);
-    b.setAttribute('role', 'radio');
-    b.setAttribute('aria-checked', clave === actual);
-    b.className = 'px-2 sm:px-3 py-1.5 text-xs sm:text-sm whitespace-nowrap rounded-full transition ' + (clave === actual
-      ? (clave === 'camino' ? 'bg-camino text-white' : 'bg-liturgia text-white')
-      : 'text-gray-700 hover:bg-gray-200');
-    b.addEventListener('click', () => { setModo(clave); renderSelectorModo(contenedor); });
-    contenedor.appendChild(b);
-  });
+// En el encabezado: qué celebración se está viendo y cómo cambiarla
+function renderSelectorModo(cont) {
+  const modo = getModo();
+  cont.className = 'w-full sm:w-auto bg-white rounded-full pl-4 pr-1 py-1 flex items-center justify-between gap-3 text-sm';
+  cont.appendChild(el('span', 'font-bold ' + (modo === 'camino' ? 'text-camino' : 'text-liturgia'), MODOS[modo].etiqueta));
+  const b = el('button', 'rounded-full px-4 py-2 font-semibold text-white ' + (modo === 'camino' ? 'bg-camino' : 'bg-liturgia'), 'Cambiar');
+  b.type = 'button'; b.setAttribute('aria-label', 'Cambiar de celebración'); b.addEventListener('click', abrirPuerta); cont.appendChild(b);
 }
 
 function el(tag, clase, texto) {
@@ -88,27 +116,16 @@ function bloqueRaiz(e) {
   return box;
 }
 
-// Fotos de un elemento según el modo: en «Ambos», las dos presentaciones;
-// en un solo modo, la suya (o la otra, etiquetada, si no hay foto propia)
-function fotosDe(e, modo = getModo()) {
-  const todas = e.fotos || [];
-  if (modo === 'ambos') return todas;
-  const propias = todas.filter(f => f.modo === modo);
-  return propias.length || modo === 'general' ? propias : todas;
-}
+const fotosDe = e => e.fotos || [];
 
-function etiquetaModo(modo) {
-  return el('span', 'inline-block text-xs font-semibold px-2 py-0.5 rounded-full ' + (modo === 'camino' ? 'bg-orange-100 text-camino' : 'bg-blue-100 text-liturgia'), modo === 'camino' ? 'Camino' : 'Misa universal');
-}
-
-// Las fotos una al lado de la otra, cada una con su etiqueta
+// Las fotos una al lado de la otra
 function bloqueFotos(fotos, clase = '') {
   const g = el('div', 'grid gap-1 ' + (fotos.length > 1 ? 'grid-cols-2 ' : '') + clase);
   fotos.forEach(f => {
     const fig = el('figure', 'min-w-0');
     const im = el('img', 'w-full object-cover ' + (fotos.length > 1 ? 'aspect-square' : 'aspect-[4/3]')); im.src = f.src; im.alt = f.pie; im.loading = 'lazy';
     const cap = el('figcaption', 'px-2 py-1.5 text-xs text-gray-600');
-    cap.appendChild(etiquetaModo(f.modo)); cap.appendChild(el('span', 'block mt-1', f.pie));
+    cap.textContent = f.pie;
     fig.appendChild(im); fig.appendChild(cap); g.appendChild(fig);
   });
   return g;
@@ -160,14 +177,13 @@ const DIBUJO_BOTELLA = `<svg viewBox="0 0 200 100" class="mx-auto w-full max-w-[
 </svg>`;
 function bloqueCantidad(c) {
   if (Array.isArray(c)) {
-    const varios = el('div'), modo = getModo();
-    c.filter(x => modo === 'ambos' || x.modo === modo).forEach(x => varios.appendChild(bloqueCantidad(x)));
+    const varios = el('div');
+    c.forEach(x => varios.appendChild(bloqueCantidad(x)));
     return varios.children.length ? varios : null;
   }
   if (!c) return null;
   const box = el('div', 'mt-3 rounded-lg border border-gray-200 bg-white p-3');
   box.appendChild(el('p', 'text-xs font-bold uppercase tracking-wide text-gray-600 mb-1', c.titulo));
-  if (c.modo) box.appendChild(etiquetaModo(c.modo));
   if (c.vino) {
     const v = el('div', 'mt-2 mb-3 text-center'), dib = el('div');
     dib.innerHTML = DIBUJO_BOTELLA; dib.setAttribute('role', 'img'); dib.setAttribute('aria-label', `${c.vino.nombre}. ${c.vino.texto}`);
@@ -286,7 +302,7 @@ const visor = (() => {
 })();
 
 document.addEventListener('click', e => {
-  if (e.target.closest('.visor') || e.ctrlKey || e.metaKey) return;
+  if (e.target.closest('.visor, .puerta') || e.ctrlKey || e.metaKey) return;
   const enlace = e.target.closest('a');
   const img = e.target.matches('img') ? e.target : enlace && esArchivoFoto(enlace) ? enlace.querySelector('img') : null;
   if (!img) return;
@@ -301,3 +317,9 @@ new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => {
   if (n.nodeType !== 1) return;
   if (n.matches('img')) conTeclado(n); else n.querySelectorAll('img').forEach(conTeclado);
 }))).observe(document.body, { childList: true, subtree: true });
+
+// Lo que es de una sola celebración (data-solo) se quita en la otra
+document.querySelectorAll('[data-solo]').forEach(x => { if (x.dataset.solo !== getModo()) x.remove(); });
+if (getModo() === 'camino') document.querySelector('header').classList.replace('bg-liturgia', 'bg-camino');
+renderSelectorModo(document.getElementById('selector-modo'));
+if (!yaEligio()) abrirPuerta();

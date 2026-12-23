@@ -89,7 +89,8 @@
           "src": "assets/img/elementos/caliz-preparado.jpg",
           "pie": "El cáliz ya vestido"
         }
-      ]
+      ],
+      "modo": "general"
     },
     {
       "id": "patena",
@@ -154,7 +155,8 @@
           "src": "assets/img/elementos/copon.jpg",
           "pie": "Copón dorado, con su tapa"
         }
-      ]
+      ],
+      "modo": "general"
     },
     {
       "id": "corporal",
@@ -179,7 +181,7 @@
         "verificar": false
       },
       "camino": {
-        "texto": "Se usan dos: uno se extiende sobre el mantel de la credencia, debajo de las patenas y los cálices; el otro se deja doblado sobre la mesa, para llevarlo al altar en la presentación de los dones. No se deja sobre el cáliz ancho, porque se hundiría.",
+        "texto": "Se usan dos: uno se extiende sobre el mantel de la credencia, debajo de las patenas y los cálices; el otro se deja doblado sobre la mesa, para llevarlo al altar en la presentación de los dones. No se deja sobre el cáliz ancho, porque es grande, no hay una palia de ese tamaño que lo sostenga y se hundiría.",
         "verificar": false
       },
       "fotos": [
@@ -199,7 +201,12 @@
           "src": "assets/img/elementos/corporal-camino.jpg",
           "pie": "Corporal doblado; es mejor dejarlo sobre la mesa que sobre el cáliz"
         }
-      ]
+      ],
+      "porModo": {
+        "camino": {
+          "paraQue": "Se extiende en el centro del altar y sobre él se ponen los cálices y las patenas. Su función principal es recoger y contener las partículas (pequeños fragmentos) del Cuerpo de Cristo y las gotas de su Sangre que pudieran caer, para que nada se pierda. Por eso se dobla hacia adentro, guardando lo que haya quedado en él, y antes de lavarlo como ropa común se enjuaga a mano: esa primera agua se vierte en el sacrario o en la tierra, nunca en un desagüe común."
+        }
+      }
     },
     {
       "id": "purificador",
@@ -255,10 +262,7 @@
         }
       ],
       "pista": "Es rígida y cubre el cáliz para que no caiga nada dentro.",
-      "camino": {
-        "texto": "El cáliz de los ministros de comunión es grande y no hay una palia de ese tamaño. Por eso el corporal no se deja encima del cáliz, donde se hundiría, sino doblado sobre la mesa.",
-        "verificar": false
-      }
+      "modo": "general"
     },
     {
       "id": "manutergio",
@@ -308,7 +312,8 @@
         "termino": "κάλυμμα",
         "translit": "kálymma",
         "explica": "cubierta; velo de los vasos en la liturgia griega"
-      }
+      },
+      "modo": "general"
     },
     {
       "id": "mantel-credencia",
@@ -360,7 +365,6 @@
           "pie": "Vino y agua, en su bandeja"
         }
       ],
-      "compara": "jarras-agua",
       "cantidad": {
         "modo": "general",
         "titulo": "El vino y el agua en la Misa universal",
@@ -382,7 +386,8 @@
           }
         ],
         "intro": "Van en dos vinajeras. El vino se vierte de su vinajera al cáliz."
-      }
+      },
+      "modo": "general"
     },
     {
       "id": "platillo-tapas",
@@ -397,7 +402,8 @@
           "src": "assets/img/elementos/platillo-tapas.jpg",
           "pie": "El platillo, junto a las vinajeras"
         }
-      ]
+      ],
+      "modo": "general"
     },
     {
       "id": "lavabo",
@@ -446,7 +452,6 @@
       "que": "Dos jarras con agua que se dejan en la credencia, una junto a la otra: una para el lavado de manos, otra para mezclar con el vino y ambas para purificar.",
       "paraQue": "Una sirve para poner agua en el cáliz junto con el vino y la otra para el lavado de manos. Después, esa misma agua se usa para purificar los vasos sagrados.",
       "fuente": "Purificación de los vasos con agua: IGMR 279. Uso de las dos jarras: práctica de las comunidades del Camino",
-      "compara": "vinajeras",
       "camino": {
         "texto": "Son dos y van fuera del corporal: una es para el lavado de manos y la otra para agregar un poco de agua al vino, en el cáliz. Al final, con el agua de ambas se purifican los vasos sagrados.",
         "verificar": false
@@ -492,7 +497,7 @@
             "texto": "Igual que la otra. También se usa para purificar."
           }
         ],
-        "nota": "Las jarras llevan más agua que la vinajera de la Misa universal porque la superficie que hay que purificar es mayor: cálices y patenas más grandes.",
+        "nota": "Las jarras llevan bastante agua porque la superficie que hay que purificar es grande: los cálices y las patenas son de mayor tamaño.",
         "vino": {
           "nombre": "Vino: de la botella a los cálices",
           "texto": "Se vierte directamente en los cálices. No se usa vinajera ni jarra para el vino."
@@ -667,7 +672,7 @@
               "texto": "Igual que la otra. También se usa para purificar."
             }
           ],
-          "nota": "Las jarras llevan más agua que la vinajera de la Misa universal porque la superficie que hay que purificar es mayor: cálices y patenas más grandes.",
+          "nota": "Las jarras llevan bastante agua porque la superficie que hay que purificar es grande: los cálices y las patenas son de mayor tamaño.",
           "vino": {
             "nombre": "Vino: de la botella a los cálices",
             "texto": "Se vierte directamente en los cálices. No se usa vinajera ni jarra para el vino."
@@ -710,7 +715,12 @@
           "pie": "La mesa preparada en la comunidad",
           "quiz": false
         }
-      ]
+      ],
+      "porModo": {
+        "camino": {
+          "paraQue": "Allí se deja preparado lo que se necesita para la celebración: las patenas con el pan, los cálices, las jarras con agua, la jofaina (para el lavado de manos), etc."
+        }
+      }
     },
     {
       "id": "sagrario",

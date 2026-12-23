@@ -20,20 +20,20 @@
         <span class="hidden sm:block text-xs text-blue-100">Curso básico para sacristanes y acólitos</span>
       </span>
     </a>
-    <div id="selector-modo" class="w-full sm:w-auto bg-white/95 rounded-full p-1 grid grid-cols-3 sm:flex gap-1"></div>
+    <div id="selector-modo"></div>
   </div>
   <nav class="max-w-5xl mx-auto px-4 pb-2 flex gap-4 overflow-x-auto whitespace-nowrap text-sm">
     <a href="index.html" class="text-blue-100 hover:text-white">Inicio</a>
     <a href="preparado.html" class="font-semibold underline underline-offset-4">1 · Así debe quedar</a>
     <a href="elementos.html" class="text-blue-100 hover:text-white">2 · Los elementos</a>
     <a href="practica.html" class="text-blue-100 hover:text-white">3 · Quiz</a>
-    <a href="sacristia.html" class="text-blue-100 hover:text-white">4 · Dónde se guarda</a>
+    <a data-solo="camino" href="sacristia.html" class="text-blue-100 hover:text-white">4 · Dónde se guarda</a>
   </nav>
 </header>
 
 <main class="flex-1 max-w-5xl mx-auto px-4 py-8 w-full">
   <h1 class="text-2xl md:text-3xl font-bold text-liturgia">Así debe quedar</h1>
-  <p class="mt-2 max-w-3xl text-gray-600">Empezamos por el final: cómo se ve todo ya preparado, en la Misa universal y en el Camino Neocatecumenal. <strong>Toca cada número</strong> para saber cómo se llama ese elemento y para qué sirve. Toca cualquier foto para ampliarla.</p>
+  <p class="mt-2 max-w-3xl text-gray-600">Empezamos por el final: cómo se ve todo ya preparado<span data-solo="general"> en la Misa universal</span><span data-solo="camino"> en el Camino Neocatecumenal</span>. <strong>Toca cada número</strong> para saber cómo se llama ese elemento y para qué sirve. Toca cualquier foto para ampliarla.</p>
   <div id="escenas" class="mt-8 space-y-14"><p class="text-gray-500">Cargando…</p></div>
 </main>
 
@@ -53,8 +53,7 @@
 
 <script src="assets/js/app.js"></script>
 <script>
-  renderSelectorModo(document.getElementById('selector-modo'));
-  let escenas = [], elementos = {}, comparacion = null, sacristia = null, purificacion = null, masFotos = [];
+  let escenas = [], elementos = {}, sacristia = null, purificacion = null, masFotos = [];
 
   // Pasos para llegar a la foto final, esquema de la mesa y lista de lo necesario
   function preparacion(pr, modo) {
@@ -72,7 +71,7 @@
       c.appendChild(el('p', 'text-sm mt-0.5', p.texto));
       if (p.aviso) c.appendChild(el('p', 'mt-2 text-sm rounded-lg border border-amber-300 bg-amber-50 p-2', '💡 ' + p.aviso));
       if (p.imagen) { const im = el('img', 'mt-2 w-40 rounded-lg'); im.src = p.imagen; im.alt = p.pie; im.loading = 'lazy'; c.appendChild(im); c.appendChild(el('p', 'text-xs text-gray-500 mt-1', p.pie)); }
-      const fp = p.elementos.map(id => elementos[id]).filter(Boolean).map(e => (e.fotos || []).find(f => f.modo === modo)).filter(f => f && !p.imagen).concat(p.fotos || []);
+      const fp = p.elementos.map(id => elementos[id]).filter(Boolean).map(e => fotosDe(e)[0]).filter(f => f && !p.imagen).concat(p.fotos || []);
       if (fp.length) { const g = el('div', 'mt-2 flex flex-wrap gap-2'); fp.forEach(f => { const fg = el('figure', 'w-36'), im = el('img', 'w-36 h-36 object-cover rounded-lg'); im.src = f.src; im.alt = f.pie; im.loading = 'lazy'; fg.appendChild(im); if ((p.fotos || []).includes(f)) fg.appendChild(el('figcaption', 'mt-1 text-xs text-gray-600', f.pie)); g.appendChild(fg); }); c.appendChild(g); }
       const pie = el('p', 'mt-2 text-xs text-gray-500');
       p.elementos.filter(id => elementos[id]).forEach(id => { const a = el('a', 'text-liturgia underline mr-3', elementos[id].nombre.split(' (')[0]); a.href = 'elementos.html#' + id; pie.appendChild(a); });
@@ -157,8 +156,6 @@
     const sec = el('section', 'scroll-mt-4'); sec.id = 'escena-' + s.id;
     const cab = el('div', 'flex flex-wrap items-baseline gap-2');
     cab.appendChild(el('h2', 'text-xl font-bold ' + (s.modo === 'camino' ? 'text-camino' : 'text-liturgia'), s.titulo));
-    if (s.modo === 'camino') cab.appendChild(el('span', 'text-xs font-bold uppercase tracking-wide bg-orange-100 text-camino px-2 py-0.5 rounded-full', 'Camino Neocatecumenal'));
-    else cab.appendChild(el('span', 'text-xs font-bold uppercase tracking-wide bg-blue-100 text-liturgia px-2 py-0.5 rounded-full', 'Misa universal'));
     if (s.verificar) cab.appendChild(el('span', 'text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full', '⚠️ Por confirmar'));
     sec.appendChild(cab);
     sec.appendChild(el('p', 'text-sm text-gray-600 mt-1 mb-3', s.intro));
@@ -243,40 +240,6 @@
     return sec;
   }
 
-  // Las dos mesas ya preparadas, una junto a la otra
-  function mesas(c) {
-    const sec = el('section'); sec.id = 'dos-presentaciones';
-    sec.appendChild(el('h2', 'text-xl font-bold text-liturgia', 'Dos presentaciones, la misma Eucaristía'));
-    sec.appendChild(el('p', 'text-sm text-gray-600 mt-1 mb-3', c.intro));
-    const g = el('div', 'grid grid-cols-2 gap-2 sm:gap-4');
-    c.mesas.forEach(m => {
-      const a = el('a', 'block rounded-xl overflow-hidden border bg-white ' + (m.modo === 'camino' ? 'border-orange-300' : 'border-gray-200')); a.href = '#escena-' + m.escena;
-      const im = el('img', 'w-full aspect-square object-cover'); im.src = m.imagen; im.alt = m.titulo;
-      a.appendChild(im);
-      a.appendChild(el('span', 'block p-2 sm:p-3 text-sm font-bold ' + (m.modo === 'camino' ? 'text-camino' : 'text-liturgia'), m.titulo + ' ↓'));
-      g.appendChild(a);
-    });
-    sec.appendChild(g);
-    const a = el('a', 'inline-block mt-3 text-sm text-liturgia underline', 'Comparar elemento por elemento ↓'); a.href = '#comparar'; sec.appendChild(a);
-    return sec;
-  }
-
-  function comparar(c) {
-    const sec = el('section', 'scroll-mt-4'); sec.id = 'comparar';
-    sec.appendChild(el('h2', 'text-xl font-bold text-liturgia', 'Elemento por elemento'));
-    sec.appendChild(el('p', 'text-sm text-gray-600 mt-1 mb-3', 'A la izquierda, en la Misa universal. A la derecha, en el Camino Neocatecumenal.'));
-    const g = el('div', 'grid gap-4 md:grid-cols-2 lg:grid-cols-3');
-    c.pares.forEach(p => {
-      const card = el('article', 'bg-white rounded-xl border border-gray-200 overflow-hidden');
-      card.appendChild(el('h3', 'px-3 pt-3 pb-2 font-bold text-liturgia', p.titulo));
-      card.appendChild(bloqueFotos(['general', 'camino'].map(m => elementos[p[m]].fotos.find(f => f.modo === m)).filter(Boolean)));
-      card.appendChild(el('p', 'px-3 pb-3 pt-1 text-sm', p.texto));
-      g.appendChild(card);
-    });
-    sec.appendChild(g);
-    return sec;
-  }
-
   // Las demás fotos, para ver todo de cerca
   function galeria(fotos) {
     const sec = el('section', 'scroll-mt-4'); sec.id = 'mas-fotos';
@@ -286,7 +249,7 @@
     fotos.forEach(f => {
       const a = el('a', 'block bg-white rounded-xl border border-gray-200 overflow-hidden'); a.href = f.src; a.target = '_blank'; a.rel = 'noopener';
       const im = el('img', 'w-full aspect-square object-cover'); im.src = f.src; im.alt = f.pie; im.loading = 'lazy'; a.appendChild(im);
-      const c = el('span', 'block p-2 text-xs text-gray-600'); c.appendChild(etiquetaModo(f.modo)); c.appendChild(el('span', 'block mt-1', f.pie)); a.appendChild(c);
+      a.appendChild(el('span', 'block p-2 text-xs text-gray-600', f.pie));
       g.appendChild(a);
     });
     sec.appendChild(g);
@@ -294,7 +257,7 @@
   }
 
   // Pasos numerados con las fotos de cada elemento
-  function pasosConFotos(pasos, modo) {
+  function pasosConFotos(pasos) {
     const ol = el('ol', 'mt-3 space-y-3');
     pasos.forEach((p, k) => {
       const li = el('li', 'bg-white rounded-xl border border-gray-200 p-4 flex gap-3');
@@ -304,12 +267,12 @@
       c.appendChild(el('p', 'text-sm mt-0.5', p.texto));
       if (p.importante) { li.classList.replace('border-gray-200', 'border-red-700'); li.classList.add('border-2'); }
       const g = el('div', 'mt-2 flex flex-wrap gap-2');
-      p.elementos.map(id => elementos[id]).filter(e => e && !(e.modo === 'camino' && modo === 'general')).forEach(e => fotosDe(e, modo).forEach(f => {
+      p.elementos.map(id => elementos[id]).filter(Boolean).forEach(e => fotosDe(e).forEach(f => {
         const a = el('a', 'block w-36'); a.href = 'elementos.html#' + e.id;
         const im = el('img', 'w-36 h-36 object-cover rounded-lg'); im.src = f.src; im.alt = f.pie; im.loading = 'lazy';
         a.appendChild(im); a.appendChild(el('span', 'block mt-1 text-xs text-liturgia underline', e.nombre.split(' (')[0])); g.appendChild(a);
       }));
-      (p.fotos || []).filter(f => modo === 'ambos' || f.modo === modo).forEach(f => {
+      (p.fotos || []).forEach(f => {
         const a = el('a', 'block w-40'); a.href = f.href;
         const im = el('img', 'w-40 h-28 object-cover rounded-lg'); im.src = f.src; im.alt = f.pie; im.loading = 'lazy';
         a.appendChild(im); a.appendChild(el('span', 'block mt-1 text-xs text-liturgia underline', f.pie)); g.appendChild(a);
@@ -322,7 +285,7 @@
   }
 
   // Cómo se purifica después de la comunión: quién, pasos y qué hacer si cae una partícula
-  function purificar(d, modo) {
+  function purificar(d) {
     const sec = el('section', 'scroll-mt-4'); sec.id = 'purificar';
     sec.appendChild(el('h2', 'text-xl font-bold text-liturgia', d.titulo));
     sec.appendChild(el('p', 'text-sm mt-1 mb-3', d.intro));
@@ -335,7 +298,7 @@
     q.appendChild(el('p', 'mt-2 text-sm rounded-lg border border-amber-300 bg-amber-50 p-2', '⚠️ Por verificar: ' + d.quien.verificar));
     q.appendChild(parrafoFuente('mt-2 text-xs text-gray-500', d.quien.fuente));
     sec.appendChild(q);
-    sec.appendChild(pasosConFotos(d.pasos, modo));
+    sec.appendChild(pasosConFotos(d.pasos));
     const x = el('div', 'mt-4 rounded-xl border-2 border-red-700 bg-red-50 p-4');
     x.appendChild(el('h3', 'font-bold text-red-900', d.caida.titulo));
     const l = el('ol', 'mt-2 list-decimal pl-5 space-y-1 text-sm');
@@ -348,7 +311,7 @@
   }
 
   // Cuidado de los manteles y paños: enjuague, lavado, planchado y guardado
-  function cuidarLienzos(d, modo) {
+  function cuidarLienzos(d) {
     const sec = el('section', 'scroll-mt-4'); sec.id = 'cuidar-lienzos';
     sec.appendChild(el('h2', 'text-xl font-bold text-liturgia', d.titulo));
     sec.appendChild(el('p', 'text-sm mt-1 mb-3', d.intro));
@@ -358,7 +321,7 @@
       c.appendChild(el('h3', 'font-bold text-liturgia', x.titulo)); c.appendChild(el('p', 'text-sm mt-1', x.texto)); g.appendChild(c);
     });
     sec.appendChild(g);
-    sec.appendChild(pasosConFotos(d.pasos, modo));
+    sec.appendChild(pasosConFotos(d.pasos));
     const l = el('div', 'mt-4');
     l.appendChild(el('h3', 'font-bold text-liturgia', d.tituloLista));
     const ul = el('ul', 'mt-2 bg-white rounded-xl border border-gray-200 p-4 space-y-2 text-sm');
@@ -368,20 +331,12 @@
   }
 
   function render() {
-    const modo = getModo();
     const cont = document.getElementById('escenas');
     cont.innerHTML = '';
-    if (modo !== 'general') cont.appendChild(mesas(comparacion));
-    // Primero la foto principal de cada presentación, para verlas seguidas
-    const orden = modo === 'general' ? escenas.filter(s => s.modo === 'general')
-      : modo === 'camino' ? [...escenas.filter(s => s.modo === 'camino'), ...escenas.filter(s => s.modo === 'general')]
-      : [escenas[0], ...escenas.filter(s => s.modo === 'camino'), ...escenas.slice(1).filter(s => s.modo === 'general')];
-    orden.forEach(s => cont.appendChild(escena(s)));
-    if (modo !== 'general') cont.appendChild(comparar(comparacion));
-    cont.appendChild(purificar(purificacion, modo));
-    cont.appendChild(cuidarLienzos(purificacion.lienzos, modo));
-    const mas = masFotos.filter(f => modo === 'ambos' || f.modo === modo);
-    if (mas.length) cont.appendChild(galeria(mas));
+    escenas.forEach(s => cont.appendChild(escena(s)));
+    cont.appendChild(purificar(purificacion));
+    cont.appendChild(cuidarLienzos(purificacion.lienzos));
+    if (masFotos.length) cont.appendChild(galeria(masFotos));
   }
 
   const hoja = document.getElementById('hoja');
@@ -391,15 +346,14 @@
   document.getElementById('hoja-cerrar').addEventListener('click', cerrarHoja);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarHoja(); });
 
-  document.addEventListener('modo-cambiado', render);
   Promise.all([
-    fetch('data/escenas.json?v=' + Date.now()).then(r => r.json()),
-    fetch('data/elementos.json?v=' + Date.now()).then(r => r.json()),
-    fetch('data/sacristia.json?v=' + Date.now()).then(r => r.json()),
-    fetch('data/purificacion.json?v=' + Date.now()).then(r => r.json())
+    cargarDatos('escenas'),
+    cargarDatos('elementos'),
+    cargarDatos('sacristia'),
+    cargarDatos('purificacion')
   ]).then(([es, el_, sa, pu]) => {
     sacristia = sa; purificacion = pu;
-    escenas = es.escenas; comparacion = es.comparacion; masFotos = es.masFotos || [];
+    escenas = es.escenas; masFotos = es.masFotos || [];
     el_.elementos.forEach(e => elementos[e.id] = e);
     render();
     if (location.hash) { const d = document.getElementById(location.hash.slice(1)); if (d) d.scrollIntoView(); }

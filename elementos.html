@@ -20,20 +20,20 @@
         <span class="hidden sm:block text-xs text-blue-100">Curso básico para sacristanes y acólitos</span>
       </span>
     </a>
-    <div id="selector-modo" class="w-full sm:w-auto bg-white/95 rounded-full p-1 grid grid-cols-3 sm:flex gap-1"></div>
+    <div id="selector-modo"></div>
   </div>
   <nav class="max-w-5xl mx-auto px-4 pb-2 flex gap-4 overflow-x-auto whitespace-nowrap text-sm">
     <a href="index.html" class="text-blue-100 hover:text-white">Inicio</a>
     <a href="preparado.html" class="text-blue-100 hover:text-white">1 · Así debe quedar</a>
     <a href="elementos.html" class="font-semibold underline underline-offset-4">2 · Los elementos</a>
     <a href="practica.html" class="text-blue-100 hover:text-white">3 · Quiz</a>
-    <a href="sacristia.html" class="text-blue-100 hover:text-white">4 · Dónde se guarda</a>
+    <a data-solo="camino" href="sacristia.html" class="text-blue-100 hover:text-white">4 · Dónde se guarda</a>
   </nav>
 </header>
 
 <main class="flex-1 max-w-5xl mx-auto px-4 py-8 w-full">
   <h1 class="text-2xl md:text-3xl font-bold text-liturgia">Los elementos litúrgicos</h1>
-  <p class="mt-2 max-w-3xl text-gray-600">Aprende el nombre de cada elemento, qué es y para qué sirve. Cuando un elemento tiene algo propio en las comunidades del Camino Neocatecumenal, aparece en un recuadro anaranjado.</p>
+  <p class="mt-2 max-w-3xl text-gray-600">Aprende el nombre de cada elemento, qué es y para qué sirve.<span data-solo="camino"> Lo propio de las comunidades del Camino Neocatecumenal va en un recuadro anaranjado.</span></p>
 
   <div class="mt-6 flex flex-col sm:flex-row gap-3 sm:items-center">
     <input id="buscar" type="search" placeholder="Buscar un elemento…" class="border rounded-lg px-3 py-2 w-full sm:w-64 bg-white" aria-label="Buscar un elemento">
@@ -56,7 +56,6 @@
 
 <script src="assets/js/app.js"></script>
 <script>
-  renderSelectorModo(document.getElementById('selector-modo'));
   let datos = null, sacristia = null;
   let categoria = 'todas';
 
@@ -107,14 +106,14 @@
       cuerpo.appendChild(box);
     }
     const otro = e.compara && datos.elementos.find(x => x.id === e.compara);
-    if (otro && !(otro.modo === 'camino' && modo === 'general')) {
+    if (otro) {
       // Comparación lado a lado (por ejemplo, hostia y pan del Camino)
       const cmp = el('div', 'mt-3 rounded-lg border border-gray-200 p-3 text-sm');
       cmp.appendChild(el('p', 'text-xs font-bold uppercase tracking-wide text-gray-600 mb-1', 'Para comparar'));
       const a = el('a', 'font-semibold text-liturgia underline', otro.nombre + ' →'); a.href = '#' + otro.id;
       cmp.appendChild(a);
       const fo = (otro.fotos || [])[0];
-      if (fo) { const im = el('img', 'mt-2 w-full aspect-[4/3] object-cover rounded'); im.src = fo.src; im.alt = otro.nombre; im.loading = 'lazy'; cmp.appendChild(im); const t = el('p', 'mt-1'); t.appendChild(etiquetaModo(fo.modo)); cmp.appendChild(t); }
+      if (fo) { const im = el('img', 'mt-2 w-full aspect-[4/3] object-cover rounded'); im.src = fo.src; im.alt = otro.nombre; im.loading = 'lazy'; cmp.appendChild(im); }
       cmp.appendChild(el('p', 'mt-1 text-gray-600', otro.que));
       cuerpo.appendChild(cmp);
     }
@@ -143,7 +142,7 @@
     lista.innerHTML = '';
     let total = 0;
     datos.categorias.filter(c => categoria === 'todas' || c.id === categoria).forEach(c => {
-      const items = datos.elementos.filter(e => e.categoria === c.id && !(e.modo === 'camino' && getModo() === 'general') && (!texto || norm(e.nombre + ' ' + e.que + ' ' + e.paraQue).includes(norm(texto))));
+      const items = datos.elementos.filter(e => e.categoria === c.id && (!texto || norm(e.nombre + ' ' + e.que + ' ' + e.paraQue).includes(norm(texto))));
       if (!items.length) return;
       total += items.length;
       const sec = el('section');
@@ -159,8 +158,7 @@
   }
 
   document.getElementById('buscar').addEventListener('input', render);
-  document.addEventListener('modo-cambiado', render);
-  Promise.all(['elementos', 'sacristia'].map(n => fetch(`data/${n}.json?v=` + Date.now()).then(r => r.json())))
+  Promise.all(['elementos', 'sacristia'].map(cargarDatos))
     .then(([d, s]) => { datos = d; sacristia = s; render(); if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); } })
     .catch(err => { document.getElementById('lista').innerHTML = '<p class="text-red-700">No se pudieron cargar los elementos.</p>'; console.error(err); });
 </script>

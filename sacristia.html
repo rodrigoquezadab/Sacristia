@@ -148,7 +148,7 @@
   function aviso(r) {
     const box = el('section', 'bg-white rounded-xl border-2 border-camino p-4 max-w-3xl'); box.id = 'de-quien-es';
     box.appendChild(el('h2', 'text-lg font-bold text-camino', '¿De quién es cada cosa?'));
-    [['Propio de cada comunidad', r.propio], ['⛔ Solo con autorización', r.prohibido], ['Compartido', r.compartido]].forEach(([t, x]) => {
+    [['Propio de cada comunidad', r.propio], ['🙋 Pedir prestado', r.prestado], ['Compartido', r.compartido]].forEach(([t, x]) => {
       const p = el('p', 'mt-2 text-sm'); p.appendChild(el('strong', '', t + ': ')); p.appendChild(document.createTextNode(x)); box.appendChild(p);
     });
     box.appendChild(el('p', 'mt-3 text-sm rounded-lg border border-amber-300 bg-amber-50 p-2', '💡 ' + r.consejo));

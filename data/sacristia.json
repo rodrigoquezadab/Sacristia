@@ -95,7 +95,7 @@
           "x": 80,
           "y": 42,
           "nombre": "Cajas de los lienzos",
-          "texto": "Aquí guardan sus paños algunas comunidades. No los usen sin su autorización: cada comunidad sabe cuáles son los suyos y dónde los guarda.",
+          "texto": "Aquí guardan sus paños algunas comunidades. Cada una debe saber cuáles son los suyos y dónde están. Pregunten antes de usar los de otra.",
           "elementos": [
             "corporal",
             "purificador",
@@ -246,10 +246,10 @@
         }
       ],
       "alerta": {
-        "titulo": "No usen estos paños sin autorización",
+        "titulo": "Pregunten antes de usar estos paños",
         "puntos": [
-          "Son de otras comunidades: úsenlos solo si esa comunidad lo autoriza.",
-          "Cada comunidad guarda los suyos en diversos lugares, y sabe cuáles son y dónde están."
+          "Son de otras comunidades. Cada una debe saber cuáles son sus paños y dónde los guarda.",
+          "Solo en casos extraordinarios se piden prestados, y con la autorización de esa comunidad."
         ],
         "fuente": "Práctica de nuestra comunidad"
       }
@@ -512,11 +512,11 @@
     }
   ],
   "regla": {
-    "propio": "Cada comunidad tiene sus propios paños: corporales, purificadores y manutergios (para el secado de manos). Los guarda en diversos lugares, y cada comunidad sabe cuáles son los suyos y dónde están.",
+    "propio": "Cada comunidad tiene sus propios paños: corporales, purificadores y manutergios (para el secado de manos). Los guarda en diversos lugares, y debe saber cuáles son los suyos y dónde están.",
     "compartido": "Los cálices y las patenas los usan todas las comunidades.",
-    "consejo": "Antes de preparar, pregunten en su comunidad qué paños usar y dónde se guardan. Al terminar, devuélvanlos a ese mismo lugar.",
+    "consejo": "Antes de preparar, tengan a mano los paños de su comunidad. Al terminar, devuélvanlos a su lugar.",
     "fuente": "Práctica de nuestra comunidad",
-    "prohibido": "No usen los paños de otra comunidad sin su autorización."
+    "prestado": "En casos extraordinarios se pueden pedir prestados algunos artículos a otra comunidad. Pregunten siempre antes de usar algo que no es suyo."
   },
   "apartados": {
     "altar-camino": {

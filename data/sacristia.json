@@ -494,11 +494,11 @@
         {
           "x": 20,
           "y": 60,
-          "nombre": "Bidón sin etiqueta a la vista",
-          "texto": "Parece el mismo aceite. Conviene rotularlo.",
+          "nombre": "Bidón sin etiqueta a la vista: también es aceite",
+          "texto": "Es el mismo aceite de lámparas. Conviene rotularlo, para que nadie lo confunda con agua.",
           "elementos": [],
           "fotos": [],
-          "verificar": true
+          "verificar": false
         }
       ]
     }

@@ -49,7 +49,7 @@
         "cita": "Lc 22,20; 1 Cor 10,16"
       },
       "dondeSeGuarda": {
-        "texto": "el del sacerdote, en el armario, en su bolsa crema; los de los ministros de comunión, en la repisa, en bolsas azules. Son compartidos por todas las comunidades",
+        "texto": "todos juntos en la repisa: el del sacerdote, en su bolsa crema; los de los ministros de comunión, en bolsas azules. Son compartidos por todas las comunidades, por eso no van en el armario con llave",
         "lugar": "repisa",
         "verificar": false
       },
@@ -431,9 +431,9 @@
       ],
       "pista": "Recibe el agua que el ministro vierte sobre las manos del sacerdote, después de presentar las ofrendas.",
       "dondeSeGuarda": {
-        "texto": "falta registrar el lugar",
-        "lugar": "pendientes",
-        "verificar": true
+        "texto": "en la caja azul de terciopelo, en la repisa; ahí no se guardan paños",
+        "lugar": "cajas",
+        "verificar": false
       }
     },
     {

@@ -125,9 +125,9 @@ function detallesDe(sacristia, id) {
   const r = [];
   ((sacristia && sacristia.lugares) || []).forEach(l => l.puntos.forEach(p => {
     if (!(p.elementosFicha || p.elementos).includes(id)) return;
-    [...(p.fotosFicha || []), ...p.fotos].forEach(f => r.push({ ...f, lugar: l.id, verificar: p.verificar, de: p.de }));
+    [...(p.fotosFicha || []), ...p.fotos].forEach(f => r.push({ ...f, lugar: l.id, verificar: p.verificar, de: p.de, fuera: p.fuera || '' }));
   }));
-  return r.sort((a, b) => a.verificar - b.verificar);
+  return r.sort((a, b) => (!!a.fuera - !!b.fuera) || (a.verificar - b.verificar));
 }
 
 function bloqueDetalles(fotos) {
@@ -141,6 +141,7 @@ function bloqueDetalles(fotos) {
     const im = el('img', 'w-full aspect-[4/3] object-cover rounded'); im.src = f.src; im.alt = f.pie; im.loading = 'lazy';
     a.appendChild(im); a.appendChild(el('span', 'block mt-1 text-xs text-gray-600', f.pie));
     if (f.verificar) a.appendChild(el('span', 'inline-block mt-0.5 text-xs bg-amber-100 text-amber-800 px-1.5 rounded', '⚠️ Por confirmar'));
+    if (f.fuera) a.appendChild(el('span', 'inline-block mt-0.5 text-xs bg-red-100 text-red-900 px-1.5 rounded', '❌ ' + f.fuera));
     g.appendChild(a);
   });
   box.appendChild(g);

@@ -6,13 +6,13 @@
       "titulo": "La repisa",
       "modo": "camino",
       "imagen": "assets/img/sacristia/repisa.jpg",
-      "intro": "Vista general. A la izquierda están los vasos en sus bolsas de tela y el vino; al centro, las patenas; a la derecha, las cajas con los lienzos.",
+      "intro": "Vista general. A la izquierda están los vasos en sus bolsas de tela y el vino; al centro, las patenas; a la derecha, las cajas con los lienzos. El cáliz del sacerdote también debe guardarse aquí, junto a los otros cálices.",
       "puntos": [
         {
           "x": 14,
           "y": 62,
           "nombre": "Las dos bolsas azules",
-          "texto": "Están una sobre otra. Cada una guarda un cáliz de los que usan los ministros de comunión.",
+          "texto": "Están una sobre otra. Cada una guarda un cáliz de los que usan los ministros de comunión. Junto a ellas debe guardarse también el cáliz del sacerdote, en su bolsa crema.",
           "elementos": [
             "caliz"
           ],
@@ -70,7 +70,7 @@
           "x": 66,
           "y": 61,
           "nombre": "Bolsas de las patenas",
-          "texto": "Cada patena va en su propia bolsa de tela: una azul con borde dorado, una amarilla y una estampada. Están apiladas debajo de la caja de terciopelo.",
+          "texto": "Cada patena va en su propia bolsa de tela: una azul con borde dorado, una amarilla y una estampada. Están apiladas debajo de la caja azul de terciopelo, que es la de la jofaina (para el lavado de manos).",
           "elementos": [
             "patena"
           ],
@@ -111,24 +111,25 @@
       "titulo": "Las cajas de los lienzos",
       "modo": "camino",
       "imagen": "assets/img/sacristia/cajas.jpg",
-      "intro": "Las mismas cajas, de frente. Cada comunidad guarda aquí sus propios paños, y una misma caja puede tener paños distintos. Toca cada número para ver qué hay adentro.",
+      "intro": "Las mismas cajas, de frente. La azul de terciopelo es la de la jofaina (para el lavado de manos). En las demás, cada comunidad guarda sus propios paños, y una misma caja puede tener paños distintos. Toca cada número para ver qué hay adentro.",
       "puntos": [
         {
           "x": 11,
           "y": 50,
-          "nombre": "Caja azul de terciopelo",
-          "texto": "Un lienzo blanco doblado, con una cruz con rayos bordada. Parece un corporal.",
+          "nombre": "Caja azul de terciopelo: es la de la jofaina",
+          "texto": "Aquí se guarda la jofaina (para el lavado de manos). En la foto hay un corporal, que se guardó en esta caja por error: debe volver a la caja de su comunidad.",
           "elementos": [
+            "lavabo",
             "corporal"
           ],
           "fotos": [
             {
               "src": "assets/img/sacristia/caja-terciopelo.jpg",
-              "pie": "Lienzo con una cruz con rayos, en la caja de terciopelo"
+              "pie": "Un corporal guardado por error en la caja de la jofaina"
             }
           ],
-          "verificar": true,
-          "de": "comunidad"
+          "verificar": false,
+          "fuera": "El corporal está fuera de su lugar"
         },
         {
           "x": 38,
@@ -296,128 +297,6 @@
       ]
     },
     {
-      "id": "armario-completo",
-      "titulo": "El armario",
-      "modo": "camino",
-      "imagen": "assets/img/sacristia/armario-completo.jpg",
-      "intro": "El armario abierto, con sus dos niveles.",
-      "puntos": [
-        {
-          "x": 45,
-          "y": 59,
-          "nombre": "Cáliz del sacerdote, en su bolsa crema",
-          "texto": "El cáliz del sacerdote va acostado, en la bolsa crema con cordón.",
-          "elementos": [
-            "caliz"
-          ],
-          "fotos": [
-            {
-              "src": "assets/img/elementos/caliz-sacerdote.jpg",
-              "pie": "Cáliz del sacerdote, al sacarlo de su bolsa crema"
-            }
-          ],
-          "verificar": false,
-          "de": "todas",
-          "elementosFicha": []
-        },
-        {
-          "x": 36,
-          "y": 81,
-          "nombre": "Bolsa color crema grande",
-          "texto": "Todavía no hay foto de lo que guarda.",
-          "elementos": [],
-          "fotos": [],
-          "verificar": true
-        },
-        {
-          "x": 75,
-          "y": 75,
-          "nombre": "Caja con manilla",
-          "texto": "Caja gris y café. Falta anotar qué guarda.",
-          "elementos": [],
-          "fotos": [],
-          "verificar": true
-        },
-        {
-          "x": 65,
-          "y": 62,
-          "nombre": "Pieza plateada",
-          "texto": "Está junto al cáliz del sacerdote. Falta anotar qué es.",
-          "elementos": [],
-          "fotos": [],
-          "verificar": true
-        },
-        {
-          "x": 63,
-          "y": 18,
-          "nombre": "Recipiente plateado con asa",
-          "texto": "Parece un acetre con su hisopo, para el agua bendita.",
-          "elementos": [],
-          "fotos": [],
-          "verificar": true
-        },
-        {
-          "x": 43,
-          "y": 19,
-          "nombre": "Estuches",
-          "texto": "Estuches grandes, en el nivel de arriba. Falta anotar qué guardan.",
-          "elementos": [],
-          "fotos": [],
-          "verificar": true
-        },
-        {
-          "x": 79,
-          "y": 30.5,
-          "nombre": "Pieza dorada",
-          "texto": "Parece un candelero pequeño.",
-          "elementos": [],
-          "fotos": [],
-          "verificar": true
-        }
-      ]
-    },
-    {
-      "id": "armario",
-      "titulo": "El armario, de cerca",
-      "modo": "camino",
-      "imagen": "assets/img/sacristia/armario.jpg",
-      "intro": "La parte de abajo del armario, con el cáliz del sacerdote fuera de su bolsa.",
-      "puntos": [
-        {
-          "x": 61,
-          "y": 42,
-          "nombre": "Cáliz del sacerdote",
-          "texto": "Es el cáliz que usa el sacerdote, de menor diámetro. Se guarda acostado, en su bolsa color crema con cordón.",
-          "elementos": [
-            "caliz"
-          ],
-          "fotos": [
-            {
-              "src": "assets/img/sacristia/armario-cerrado.jpg",
-              "pie": "El cáliz del sacerdote, ya guardado en su bolsa crema"
-            }
-          ],
-          "verificar": false,
-          "fotosFicha": [
-            {
-              "src": "assets/img/elementos/caliz-sacerdote.jpg",
-              "pie": "Cáliz del sacerdote, al sacarlo de su bolsa crema"
-            }
-          ],
-          "de": "todas"
-        },
-        {
-          "x": 28,
-          "y": 66,
-          "nombre": "Bolsa color crema grande",
-          "texto": "Todavía no hay foto de lo que guarda.",
-          "elementos": [],
-          "fotos": [],
-          "verificar": true
-        }
-      ]
-    },
-    {
       "id": "mesa",
       "titulo": "La mesa",
       "modo": "camino",
@@ -446,6 +325,67 @@
           "elementosFicha": [
             "credencia"
           ]
+        }
+      ]
+    },
+    {
+      "id": "armario-completo",
+      "titulo": "El armario con llave: aquí no va el cáliz",
+      "modo": "camino",
+      "imagen": "assets/img/sacristia/armario-completo.jpg",
+      "intro": "Estas fotos se tomaron buscando el cáliz del sacerdote, que estaba guardado aquí por error. El armario está con llave y no todas las comunidades pueden abrirlo. Las demás cosas que se ven no son parte de este curso.",
+      "puntos": [
+        {
+          "x": 45,
+          "y": 59,
+          "nombre": "Cáliz del sacerdote, en su bolsa crema",
+          "texto": "No debe guardarse aquí. Va en la repisa, junto a los otros cálices, en su bolsa crema.",
+          "elementos": [
+            "caliz"
+          ],
+          "fotos": [
+            {
+              "src": "assets/img/elementos/caliz-sacerdote.jpg",
+              "pie": "Cáliz del sacerdote, al sacarlo de su bolsa crema"
+            }
+          ],
+          "verificar": false,
+          "de": "todas",
+          "elementosFicha": [],
+          "fuera": "El cáliz está fuera de su lugar"
+        }
+      ]
+    },
+    {
+      "id": "armario",
+      "titulo": "El armario con llave, de cerca",
+      "modo": "camino",
+      "imagen": "assets/img/sacristia/armario.jpg",
+      "intro": "El cáliz del sacerdote, fuera de su bolsa crema, cuando se encontró en el armario.",
+      "puntos": [
+        {
+          "x": 61,
+          "y": 42,
+          "nombre": "Cáliz del sacerdote",
+          "texto": "Es el cáliz que usa el sacerdote, de menor diámetro. Va en su bolsa color crema con cordón, pero en la repisa, junto a los otros cálices.",
+          "elementos": [
+            "caliz"
+          ],
+          "fotos": [
+            {
+              "src": "assets/img/sacristia/armario-cerrado.jpg",
+              "pie": "El cáliz del sacerdote en su bolsa crema, todavía en el armario"
+            }
+          ],
+          "verificar": false,
+          "fotosFicha": [
+            {
+              "src": "assets/img/elementos/caliz-sacerdote.jpg",
+              "pie": "Cáliz del sacerdote, al sacarlo de su bolsa crema"
+            }
+          ],
+          "de": "todas",
+          "fuera": "El cáliz está fuera de su lugar"
         }
       ]
     },
@@ -571,9 +511,14 @@
   },
   "pendientes": [
     {
-      "nombre": "La jofaina (para el lavado de manos)",
-      "texto": "Falta anotar dónde se guarda y tomarle una foto en su lugar.",
+      "nombre": "La jofaina en su caja",
+      "texto": "Se guarda en la caja azul de terciopelo. Falta una foto de la jofaina ahí.",
       "elemento": "lavabo"
+    },
+    {
+      "nombre": "El cáliz del sacerdote en la repisa",
+      "texto": "Falta una foto del cáliz en su bolsa crema, junto a los otros cálices.",
+      "elemento": "caliz"
     }
   ],
   "apartados": {
@@ -582,5 +527,30 @@
       "intro": "El candelabro con sus lámparas, las dos lámparas de aceite y el aceite que se usan en el altar en la Eucaristía de la comunidad. Son propios de la celebración del Camino, no una norma general de la Misa.",
       "fuente": "Práctica de nuestra comunidad"
     }
+  },
+  "correcciones": {
+    "titulo": "Dos cosas que estaban fuera de su lugar",
+    "intro": "Al tomar las fotos encontramos dos cosas mal guardadas. Las mostramos para que no se repita.",
+    "fuente": "Práctica de nuestra comunidad",
+    "casos": [
+      {
+        "nombre": "El cáliz del sacerdote",
+        "imagen": "assets/img/sacristia/armario-cerrado.jpg",
+        "pie": "Así se encontró: en el armario",
+        "hoy": "Estaba en el armario, que está con llave.",
+        "debe": "En la repisa, junto a los otros cálices, en su bolsa crema.",
+        "porque": "El cáliz es de todas las comunidades, y no todas pueden abrir ese armario.",
+        "lugar": "repisa"
+      },
+      {
+        "nombre": "La jofaina (para el lavado de manos)",
+        "imagen": "assets/img/sacristia/caja-terciopelo.jpg",
+        "pie": "Así se encontró su caja: con un corporal",
+        "hoy": "En su caja, la azul de terciopelo, había un corporal guardado por error.",
+        "debe": "La jofaina, en la caja azul de terciopelo. El corporal, en la caja de su comunidad.",
+        "porque": "Si cada cosa vuelve a su caja, la próxima comunidad la encuentra.",
+        "lugar": "cajas"
+      }
+    ]
   }
 }

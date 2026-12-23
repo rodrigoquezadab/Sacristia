@@ -69,7 +69,32 @@
           "x": 26.2,
           "y": 88.3
         }
-      ]
+      ],
+      "ilustracion": {
+        "titulo": "Así debe quedar la credencia de la Misa universal",
+        "intro": "Ilustración vista desde arriba, con cada elemento en el mismo lugar que en la fotografía. El vino y el agua van en vinajeras.",
+        "mesa": "Credencia de la Misa universal: mesa con mantel",
+        "atras": [
+          "Jofaina (para el lavado de manos)",
+          "Jarra con agua (para el lavado de manos), con el manutergio encima (para el secado de manos)",
+          "Vaso con agua"
+        ],
+        "platillo": "Platillo para las tapas de las vinajeras",
+        "bandeja": "Vinajeras, en su bandeja",
+        "caliz": {
+          "titulo": "Cáliz preparado, de arriba hacia abajo",
+          "capas": [
+            "Corporal doblado",
+            "Palia",
+            "Patena con la hostia grande",
+            "Purificador",
+            "Cáliz"
+          ]
+        },
+        "copon": "Copón, con su tapa",
+        "nota": "No se dibujan el frasco ni las llaves que se ven en la foto, porque no son elementos de la credencia.",
+        "fuente": "IGMR 118; disposición según la práctica de nuestra parroquia"
+      }
     },
     {
       "id": "caliz-preparado",

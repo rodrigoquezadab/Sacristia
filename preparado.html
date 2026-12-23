@@ -119,6 +119,40 @@
     return caja;
   }
 
+  // La credencia de la Misa vista desde arriba, con todo en el lugar de la fotografía
+  function ilustracionMisa(i) {
+    const caja = el('div', 'mt-6 max-w-2xl scroll-mt-4'); caja.id = 'ilustracion-misa';
+    const pieza = (txt, clase) => el('span', 'text-xs sm:text-sm text-center rounded-lg border p-2 flex items-center justify-center ' + clase, txt);
+    caja.appendChild(el('h3', 'text-lg font-bold text-liturgia', i.titulo));
+    caja.appendChild(el('p', 'mt-1 text-sm', i.intro));
+    const mesa = el('div', 'mt-2 rounded-xl border-2 border-gray-300 bg-gray-100 p-3');
+    mesa.appendChild(el('p', 'text-xs text-gray-600 mb-2', i.mesa));
+    const atras = el('div', 'grid grid-cols-3 gap-2 mb-2');
+    i.atras.forEach(x => atras.appendChild(pieza(x, 'bg-sky-100 border-sky-300')));
+    mesa.appendChild(atras);
+
+    const frente = el('div', 'grid grid-cols-[minmax(0,1fr)_minmax(0,2.6fr)] gap-2');
+    const izq = el('div', 'flex flex-col gap-2');
+    izq.appendChild(pieza(i.platillo, 'bg-white border-gray-300'));
+    const ban = el('div', 'flex-1 rounded-2xl border-2 border-gray-400 bg-gray-200 p-2 flex flex-col gap-2');
+    ban.appendChild(el('p', 'text-xs sm:text-sm font-bold text-center', i.bandeja));
+    ban.appendChild(pieza('Agua', 'flex-1 bg-sky-200 border-sky-500 font-bold'));
+    ban.appendChild(pieza('Vino', 'flex-1 bg-rose-800 border-rose-900 text-white font-bold'));
+    izq.appendChild(ban); frente.appendChild(izq);
+
+    const cor = el('div', 'rounded-lg border-2 border-dashed border-liturgia bg-white p-2 sm:p-3');
+    cor.appendChild(el('p', 'text-xs sm:text-sm font-bold text-liturgia mb-2', 'Corporal extendido'));
+    const sobre = el('div', 'grid grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] gap-2 items-center');
+    const cal = el('div', 'rounded-lg border-2 border-amber-400 bg-amber-50 p-2 space-y-1');
+    cal.appendChild(el('p', 'text-xs font-bold text-center', i.caliz.titulo));
+    i.caliz.capas.forEach(x => cal.appendChild(pieza(x, x === 'Cáliz' ? 'bg-amber-200 border-amber-500 font-bold' : 'bg-white border-gray-300')));
+    sobre.appendChild(cal); sobre.appendChild(pieza(i.copon, 'bg-amber-200 border-amber-500 font-bold min-h-[5rem]'));
+    cor.appendChild(sobre); frente.appendChild(cor); mesa.appendChild(frente); caja.appendChild(mesa);
+    caja.appendChild(el('p', 'mt-1 text-xs text-gray-600', i.nota));
+    caja.appendChild(parrafoFuente('mt-1 text-xs text-gray-500', i.fuente));
+    return caja;
+  }
+
   function escena(s) {
     const sec = el('section', 'scroll-mt-4'); sec.id = 'escena-' + s.id;
     const cab = el('div', 'flex flex-wrap items-baseline gap-2');
@@ -204,6 +238,7 @@
 
     grid.appendChild(marco); grid.appendChild(panel);
     sec.appendChild(grid);
+    if (s.ilustracion) sec.appendChild(ilustracionMisa(s.ilustracion));
     if (s.preparacion) sec.appendChild(preparacion(s.preparacion, s.modo));
     return sec;
   }

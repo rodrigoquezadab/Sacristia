@@ -451,10 +451,10 @@
     },
     {
       "id": "repisa-candelabro",
-      "titulo": "El candelabro de nueve brazos",
+      "titulo": "El candelabro y las lámparas de aceite",
       "modo": "camino",
       "imagen": "assets/img/sacristia/repisa-candelabro.jpg",
-      "intro": "El candelabro en su repisa, junto a otras cosas que se guardan ahí.",
+      "intro": "El candelabro de nueve brazos y las dos lámparas de aceite del altar, en su repisa.",
       "puntos": [
         {
           "x": 53,
@@ -486,11 +486,11 @@
         {
           "x": 57,
           "y": 84,
-          "nombre": "Vasos de vidrio",
-          "texto": "Dos vasos de vidrio con una pieza oscura adentro, que parece una mecha. Podrían ser lámparas de aceite.",
+          "nombre": "Lámparas de aceite del altar",
+          "texto": "Son los dos vasos de vidrio. Se llenan con el aceite de lámparas, que se ve más abajo, y se ponen en el altar en la Eucaristía de la comunidad.",
           "elementos": [],
           "fotos": [],
-          "verificar": true
+          "verificar": false
         }
       ],
       "apartado": "altar-camino"
@@ -531,7 +531,7 @@
       "apartado": "altar-camino",
       "angosta": true,
       "imagen": "assets/img/sacristia/aceite-lamparas.jpg",
-      "intro": "Es para las lámparas de aceite que van en el altar.",
+      "intro": "Es para las dos lámparas de aceite que van en el altar.",
       "alerta": {
         "titulo": "Cuidado: parece agua, pero no lo es",
         "puntos": [
@@ -579,7 +579,7 @@
   "apartados": {
     "altar-camino": {
       "titulo": "Elementos altar Eucaristía Camino Neocatecumenal",
-      "intro": "El candelabro, sus lámparas y el aceite que se usan en el altar en la Eucaristía de la comunidad. Son propios de la celebración del Camino, no una norma general de la Misa.",
+      "intro": "El candelabro con sus lámparas, las dos lámparas de aceite y el aceite que se usan en el altar en la Eucaristía de la comunidad. Son propios de la celebración del Camino, no una norma general de la Misa.",
       "fuente": "Práctica de nuestra comunidad"
     }
   }

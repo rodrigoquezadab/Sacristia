@@ -554,25 +554,25 @@
         "enPatena": "En una sola patena, junto al pan: hostias para quienes no pueden comer el pan",
         "juntoMesa": "Junto a la mesa: dos botellas de vino, ya descorchadas",
         "cantidad": {
-          "titulo": "Cuánto llenar las dos jarras",
+          "titulo": "Cuánta agua llevan las dos jarras",
           "fuente": "Práctica de nuestra comunidad",
           "niveles": [
             {
-              "nombre": "Jarra para el vino",
+              "nombre": "Agua para mezclar con el vino",
               "liquido": "agua",
               "min": 50,
               "max": 75,
               "texto": "Por lo menos la mitad; idealmente, tres cuartos. También se usa para purificar."
             },
             {
-              "nombre": "Jarra para el lavado de manos",
+              "nombre": "Agua para el lavado de manos",
               "liquido": "agua",
               "min": 50,
               "max": 75,
               "texto": "Igual que la otra. También se usa para purificar."
             }
           ],
-          "nota": "Llevan más agua porque la superficie que hay que purificar es mayor: cálices y patenas más grandes."
+          "nota": "Las dos jarras llevan agua; el vino va aparte, en su botella. Llevan más agua porque la superficie que hay que purificar es mayor: cálices y patenas más grandes."
         }
       },
       "falta": "En esta foto falta el corporal extendido. Las patenas están directamente sobre el mantel, y deben ir sobre el corporal, igual que los cálices."

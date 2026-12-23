@@ -204,3 +204,111 @@ function parrafoFuente(clase, texto, prefijo = 'Fuente: ', etiqueta = 'p') {
   });
   return p;
 }
+
+// ───── Visor: todas las fotos se pueden ampliar para ver los detalles ─────
+// Cada foto lleva una lupa. Las que son enlace o alternativa del quiz se amplían solo desde la lupa.
+const esArchivoFoto = a => /\.(jpe?g|png|webp)$/i.test(a.pathname || '');
+const visor = (() => {
+  const d = document.createElement('dialog');
+  d.className = 'visor'; d.setAttribute('aria-label', 'Foto ampliada');
+  d.innerHTML = `<style>
+    .visor{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#111;color:#fff}
+    .visor[open]{display:flex;flex-direction:column}.visor::backdrop{background:#111}
+    .visor-barra{display:flex;gap:.5rem;align-items:center;justify-content:flex-end;padding:.5rem}
+    .visor-barra button{min-width:44px;height:44px;padding:0 .75rem;border-radius:.5rem;background:#374151;color:#fff;font-size:1rem;font-weight:700}
+    .visor-barra button:disabled{opacity:.4}
+    .visor-area{flex:1;min-height:0;overflow:auto;display:flex}
+    .visor-marco{position:relative;margin:auto;flex:none}
+    .visor-marco img{display:block;width:100%;height:100%;max-width:none;cursor:zoom-in}
+    .visor-marco.ampliada img{cursor:zoom-out}
+    .visor-num{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:#9A3412;border:2px solid #fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;pointer-events:none}
+    .sin-numeros .visor-num{display:none}
+    .visor-pie{padding:.5rem 1rem 1rem;text-align:center;font-size:.875rem}
+    .con-lupa{position:relative;display:block}
+    .lupa{position:absolute;right:4px;bottom:4px;z-index:5;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 1px 4px rgba(0,0,0,.5);color:#111;font-size:15px;line-height:32px;text-align:center;cursor:zoom-in}
+    #portada .lupa{top:4px;bottom:auto}
+    .con-lupa>img{cursor:zoom-in}a .con-lupa>img,button .con-lupa>img{cursor:pointer}
+  </style>
+  <div class="visor-barra"><button type="button" data-v="num">Quitar números</button><button type="button" data-v="menos" aria-label="Alejar">−</button><button type="button" data-v="mas" aria-label="Acercar">+</button><button type="button" data-v="cerrar" aria-label="Cerrar">✕</button></div>
+  <div class="visor-area"><div class="visor-marco"><img alt=""></div></div><p class="visor-pie"></p>`;
+  document.body.appendChild(d);
+  const $ = s => d.querySelector(s), area = $('.visor-area'), marco = $('.visor-marco'), foto = $('img'), num = $('[data-v=num]');
+  let zoom = 1; const MAX = 5;
+
+  // Cambia el tamaño sin perder el punto que se está mirando
+  function ajustar(z, punto) {
+    const r = marco.getBoundingClientRect(), a = area.getBoundingClientRect();
+    const px = punto ? punto.x : a.left + a.width / 2, py = punto ? punto.y : a.top + a.height / 2;
+    const fx = r.width ? (px - r.left) / r.width : .5, fy = r.height ? (py - r.top) / r.height : .5;
+    zoom = Math.min(MAX, Math.max(1, z));
+    const base = Math.min(a.width / foto.naturalWidth, a.height / foto.naturalHeight) || 1;
+    marco.style.width = foto.naturalWidth * base * zoom + 'px'; marco.style.height = foto.naturalHeight * base * zoom + 'px';
+    marco.classList.toggle('ampliada', zoom > 1);
+    const n = marco.getBoundingClientRect();
+    area.scrollLeft += n.left + n.width * fx - px; area.scrollTop += n.top + n.height * fy - py;
+    $('[data-v=menos]').disabled = zoom <= 1; $('[data-v=mas]').disabled = zoom >= MAX;
+  }
+
+  function abrir(img) {
+    marco.querySelectorAll('.visor-num').forEach(x => x.remove()); d.classList.remove('sin-numeros');
+    // Si la foto tiene números encima, también se ven en grande
+    const base = img.closest('.con-lupa') || img;
+    const marcas = [...base.parentElement.children].filter(x => x !== base && /%$/.test(x.style.left) && /^\d+$/.test(x.textContent.trim()));
+    marcas.forEach(m => { const s = el('span', 'visor-num', m.textContent.trim()); s.style.left = m.style.left; s.style.top = m.style.top; marco.appendChild(s); });
+    num.hidden = !marcas.length; num.textContent = 'Quitar números';
+    $('.visor-pie').textContent = img.alt; foto.alt = img.alt;
+    foto.onload = () => ajustar(1); foto.src = img.currentSrc || img.src;
+    d.showModal(); document.documentElement.style.overflow = 'hidden';
+    if (foto.complete && foto.naturalWidth) ajustar(1);
+    history.pushState({ visor: true }, ''); // el botón «atrás» del teléfono cierra la foto
+  }
+  const cerrar = () => { if (history.state && history.state.visor) history.back(); else d.close(); };
+  window.addEventListener('popstate', () => { if (d.open) d.close(); });
+  d.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+  d.addEventListener('cancel', e => { e.preventDefault(); cerrar(); });
+  d.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); cerrar(); } });
+  d.addEventListener('click', e => {
+    const v = e.target.dataset.v;
+    if (v === 'cerrar') cerrar();
+    else if (v === 'mas') ajustar(zoom * 1.6);
+    else if (v === 'menos') ajustar(zoom / 1.6);
+    else if (v === 'num') num.textContent = d.classList.toggle('sin-numeros') ? 'Ver números' : 'Quitar números';
+    else if (e.target === foto) ajustar(zoom > 1 ? 1 : 2.5, { x: e.clientX, y: e.clientY });
+    else if (e.target === area) cerrar();
+  });
+  window.addEventListener('resize', () => { if (d.open) ajustar(zoom); });
+  return { abrir, d };
+})();
+
+function ponerLupa(img) {
+  if (img.closest('.visor') || img.closest('.con-lupa')) return;
+  // Los márgenes pasan al contenedor para que la lupa quede justo sobre la foto
+  const cont = el('span', 'con-lupa'), margenes = [...img.classList].filter(c => /^-?m[trblxy]?-/.test(c));
+  margenes.forEach(c => { img.classList.remove(c); cont.classList.add(c); });
+  if (!img.classList.contains('w-full')) cont.style.width = 'fit-content';
+  img.replaceWith(cont); cont.appendChild(img);
+  const enlace = img.closest('a'), boton = img.closest('button');
+  if (enlace && esArchivoFoto(enlace)) { const s = el('span', 'lupa', '🔍'); s.setAttribute('aria-hidden', 'true'); cont.appendChild(s); return; }
+  const dentro = enlace || boton, l = el(dentro ? 'span' : 'button', 'lupa', '🔍');
+  if (dentro) { l.setAttribute('role', 'button'); l.tabIndex = 0; } else l.type = 'button';
+  l.setAttribute('aria-label', 'Ampliar la foto'); l.title = 'Ampliar la foto';
+  // La alternativa del quiz se desactiva al responder: su lupa va afuera para que siga funcionando
+  if (boton) { l._foto = img; boton.parentElement.classList.add('con-lupa'); boton.after(l); } else cont.appendChild(l);
+}
+
+document.addEventListener('click', e => {
+  if (e.target.closest('.visor') || e.ctrlKey || e.metaKey) return;
+  const lupa = e.target.closest('.lupa'), enlace = e.target.closest('a');
+  let img = lupa ? lupa._foto || lupa.parentElement.querySelector('img') : null;
+  if (!img && enlace && esArchivoFoto(enlace)) img = enlace.querySelector('img');
+  if (!img && e.target.matches('.con-lupa > img') && !enlace && !e.target.closest('button')) img = e.target;
+  if (!img) return;
+  e.preventDefault(); e.stopPropagation(); visor.abrir(img);
+}, true);
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('span.lupa')) { e.preventDefault(); e.target.click(); } });
+
+document.querySelectorAll('img').forEach(ponerLupa);
+new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => {
+  if (n.nodeType !== 1 || !n.isConnected) return;
+  if (n.matches('img')) ponerLupa(n); else n.querySelectorAll('img').forEach(ponerLupa);
+}))).observe(document.body, { childList: true, subtree: true });

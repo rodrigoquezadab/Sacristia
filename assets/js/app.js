@@ -27,8 +27,6 @@ function soloDeModo(x, modo = getModo()) {
   if (!x || typeof x !== 'object') return x;
   const r = {};
   Object.entries({ ...x, ...((x.porModo || {})[modo]) }).forEach(([k, v]) => { if (k !== 'porModo') r[k] = soloDeModo(v, modo); });
-  // Un elemento que se usa aquí, pero sin foto propia (la hostia en el Camino), conserva la que hay
-  if (x.categoria && x.fotos && !r.fotos.length) r.fotos = x.fotos;
   return r;
 }
 const cargarDatos = n => fetch(`data/${n}.json?v=` + Date.now()).then(r => r.json()).then(d => soloDeModo(d));

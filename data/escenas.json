@@ -482,10 +482,6 @@
             "aviso": "Si el pan está caliente, pongan una toalla de papel entre el pan y la patena. Así el pan no se humedece ni se pega.",
             "fotos": [
               {
-                "src": "assets/img/elementos/hostia.jpg",
-                "pie": "Hostias, para quienes no pueden comer el pan"
-              },
-              {
                 "src": "assets/img/sacristia/patena-1.jpg",
                 "pie": "Patena en su bolsa azul"
               },

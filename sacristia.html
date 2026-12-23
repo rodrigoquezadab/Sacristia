@@ -38,8 +38,7 @@
 </main>
 
 <footer class="text-center text-xs text-gray-500 py-6">
-  Lo marcado «Por confirmar» se identificó solo por la foto y aún debe revisarse.
-  <a href="fuentes.html" class="block mt-2 underline">📚 Fuentes y bibliografía</a>
+  <a href="fuentes.html" class="block underline">📚 Fuentes y bibliografía</a>
 </footer>
 
 <!-- Hoja inferior para el teléfono -->
@@ -149,7 +148,7 @@
   function aviso(r) {
     const box = el('section', 'bg-white rounded-xl border-2 border-camino p-4 max-w-3xl'); box.id = 'de-quien-es';
     box.appendChild(el('h2', 'text-lg font-bold text-camino', '¿De quién es cada cosa?'));
-    [['Propio de cada comunidad', r.propio], ['Compartido', r.compartido]].forEach(([t, x]) => {
+    [['Propio de cada comunidad', r.propio], ['⛔ Solo con autorización', r.prohibido], ['Compartido', r.compartido]].forEach(([t, x]) => {
       const p = el('p', 'mt-2 text-sm'); p.appendChild(el('strong', '', t + ': ')); p.appendChild(document.createTextNode(x)); box.appendChild(p);
     });
     box.appendChild(el('p', 'mt-3 text-sm rounded-lg border border-amber-300 bg-amber-50 p-2', '💡 ' + r.consejo));

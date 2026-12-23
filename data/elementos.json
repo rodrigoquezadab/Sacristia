@@ -174,7 +174,7 @@
       },
       "pista": "Se extiende en el centro del altar, debajo del cáliz y la patena, para recoger las partículas del Cuerpo de Cristo que pudieran caer.",
       "dondeSeGuarda": {
-        "texto": "en la repisa, en la caja de cada comunidad",
+        "texto": "cada comunidad guarda los suyos en su propio lugar; pregunten en la suya, y no usen los de otra sin autorización",
         "lugar": "cajas",
         "verificar": false
       },
@@ -214,7 +214,7 @@
         "explica": "lo que sirve para purificar"
       },
       "dondeSeGuarda": {
-        "texto": "en la repisa, en la caja de cada comunidad",
+        "texto": "cada comunidad guarda los suyos en su propio lugar; pregunten en la suya, y no usen los de otra sin autorización",
         "lugar": "cajas",
         "verificar": false
       },
@@ -272,7 +272,7 @@
         "explica": "para secar las manos (manus, mano; tergere, secar)"
       },
       "dondeSeGuarda": {
-        "texto": "en la repisa, en la caja de cada comunidad",
+        "texto": "cada comunidad guarda los suyos en su propio lugar; pregunten en la suya, y no usen los de otra sin autorización",
         "lugar": "cajas",
         "verificar": false
       },

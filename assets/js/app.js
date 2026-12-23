@@ -134,7 +134,7 @@ function bloqueDetalles(fotos) {
   if (!fotos.length || getModo() === 'general') return null;
   const box = el('div', 'mt-3 rounded-lg border border-orange-200 p-2');
   box.appendChild(el('p', 'text-xs font-bold uppercase tracking-wide text-camino mb-2', 'Guardado en la sacristía del Camino'));
-  if (fotos[0].de) box.appendChild(el('p', 'text-xs text-gray-600 mb-2', fotos[0].de === 'todas' ? 'Compartidos por todas las comunidades.' : 'Cada comunidad tiene los suyos: usen los de su caja.'));
+  if (fotos[0].de) box.appendChild(el('p', 'text-xs text-gray-600 mb-2', fotos[0].de === 'todas' ? 'Compartidos por todas las comunidades.' : 'Los de estas fotos son de otras comunidades: no los usen sin autorización.'));
   const g = el('div', 'grid grid-cols-2 gap-2');
   fotos.forEach(f => {
     const a = el('a', 'block min-w-0'); a.href = f.src; a.target = '_blank'; a.rel = 'noopener'; a.title = 'Ver la foto en grande';

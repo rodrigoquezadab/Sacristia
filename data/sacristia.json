@@ -95,7 +95,7 @@
           "x": 80,
           "y": 42,
           "nombre": "Cajas de los lienzos",
-          "texto": "Los paños de cada comunidad: corporales, purificadores y manutergios (para el secado de manos). Más abajo, en «Las cajas de los lienzos», se ve qué hay en cada una.",
+          "texto": "Aquí guardan sus paños algunas comunidades. No los usen sin su autorización: cada comunidad sabe cuáles son los suyos y dónde los guarda.",
           "elementos": [
             "corporal",
             "purificador",
@@ -108,16 +108,16 @@
     },
     {
       "id": "cajas",
-      "titulo": "Las cajas de los lienzos",
+      "titulo": "Las cajas de los lienzos de otras comunidades",
       "modo": "camino",
       "imagen": "assets/img/sacristia/cajas.jpg",
-      "intro": "Las mismas cajas, de frente. La azul de terciopelo es la de la jofaina (para el lavado de manos). En las demás, cada comunidad guarda sus propios paños, y una misma caja puede tener paños distintos. Toca cada número para ver qué hay adentro.",
+      "intro": "Los paños de estas fotos son de otras comunidades. Se muestran solo como ejemplo, para aprender a reconocerlos y ver cómo se guardan. La caja azul de terciopelo es distinta: es la de la jofaina (para el lavado de manos).",
       "puntos": [
         {
           "x": 11,
           "y": 50,
           "nombre": "Caja azul de terciopelo: es la de la jofaina",
-          "texto": "Aquí se guarda la jofaina (para el lavado de manos). En la foto hay un corporal, que se guardó en esta caja por error: debe volver a la caja de su comunidad.",
+          "texto": "Aquí se guarda la jofaina (para el lavado de manos). En la foto hay un corporal, que se guardó en esta caja por error: debe volver a la comunidad que lo usa.",
           "elementos": [
             "lavabo",
             "corporal"
@@ -145,7 +145,7 @@
               "pie": "Lienzo doblado, en la caja de la 4ª Comunidad"
             }
           ],
-          "verificar": true,
+          "verificar": false,
           "de": "comunidad"
         },
         {
@@ -163,17 +163,17 @@
               "pie": "Dos paños en la caja de cuadritos: uno de toalla con encaje y otro con una cruz"
             }
           ],
-          "verificar": true,
+          "verificar": false,
           "de": "comunidad"
         },
         {
           "x": 61,
           "y": 36,
           "nombre": "Caja azul pequeña de la 2ª Comunidad",
-          "texto": "Todavía no hay foto de lo que guarda.",
+          "texto": "Es de esa comunidad. No tenemos foto de lo que hay adentro.",
           "elementos": [],
           "fotos": [],
-          "verificar": true,
+          "verificar": false,
           "de": "comunidad"
         },
         {
@@ -190,7 +190,7 @@
               "pie": "Lienzo con cruces bordadas, en la lata de la 2ª Comunidad"
             }
           ],
-          "verificar": true,
+          "verificar": false,
           "de": "comunidad"
         },
         {
@@ -207,7 +207,7 @@
               "pie": "Lienzos con una cruz bordada, en la caja de flores"
             }
           ],
-          "verificar": true,
+          "verificar": false,
           "de": "comunidad"
         },
         {
@@ -241,10 +241,18 @@
               "pie": "Paños con encaje, en la caja color crema"
             }
           ],
-          "verificar": true,
+          "verificar": false,
           "de": "comunidad"
         }
-      ]
+      ],
+      "alerta": {
+        "titulo": "No usen estos paños sin autorización",
+        "puntos": [
+          "Son de otras comunidades: úsenlos solo si esa comunidad lo autoriza.",
+          "Cada comunidad guarda los suyos en diversos lugares, y sabe cuáles son y dónde están."
+        ],
+        "fuente": "Práctica de nuestra comunidad"
+      }
     },
     {
       "id": "repisa-jarras",
@@ -504,10 +512,11 @@
     }
   ],
   "regla": {
-    "propio": "Cada comunidad tiene sus propios paños: corporales, purificadores y manutergios (para el secado de manos). Están en cajas, y una misma caja puede tener paños distintos.",
+    "propio": "Cada comunidad tiene sus propios paños: corporales, purificadores y manutergios (para el secado de manos). Los guarda en diversos lugares, y cada comunidad sabe cuáles son los suyos y dónde están.",
     "compartido": "Los cálices y las patenas los usan todas las comunidades.",
-    "consejo": "Antes de preparar, busquen la caja de su comunidad. Al terminar, devuelvan los paños a esa misma caja.",
-    "fuente": "Práctica de nuestra comunidad"
+    "consejo": "Antes de preparar, pregunten en su comunidad qué paños usar y dónde se guardan. Al terminar, devuélvanlos a ese mismo lugar.",
+    "fuente": "Práctica de nuestra comunidad",
+    "prohibido": "No usen los paños de otra comunidad sin su autorización."
   },
   "apartados": {
     "altar-camino": {
@@ -539,8 +548,8 @@
         "imagen": "assets/img/sacristia/caja-terciopelo.jpg",
         "pie": "Así se encontró su caja: con un corporal",
         "hoy": "En su caja, la azul de terciopelo, había un corporal guardado por error.",
-        "debe": "La jofaina, en la caja azul de terciopelo. El corporal, en la caja de su comunidad.",
-        "porque": "Si cada cosa vuelve a su caja, la próxima comunidad la encuentra.",
+        "debe": "La jofaina, en la caja azul de terciopelo. El corporal, con los paños de su comunidad.",
+        "porque": "Si cada cosa vuelve a su lugar, la próxima comunidad la encuentra.",
         "lugar": "cajas",
         "objeto": {
           "src": "assets/img/elementos/lavabo-camino.jpg",

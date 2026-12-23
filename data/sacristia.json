@@ -477,11 +477,11 @@
         {
           "x": 88,
           "y": 64,
-          "nombre": "Caja café y burdeo",
-          "texto": "Falta anotar qué guarda.",
+          "nombre": "Caja café y burdeo: velas de cera",
+          "texto": "Guarda velas de cera.",
           "elementos": [],
           "fotos": [],
-          "verificar": true
+          "verificar": false
         },
         {
           "x": 57,

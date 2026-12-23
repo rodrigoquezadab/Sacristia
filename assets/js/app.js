@@ -8,12 +8,15 @@ const MODOS = {
 };
 
 // Se pregunta en cada visita y se recuerda mientras la pestaña siga abierta
-const yaEligio = () => !!MODOS[sessionStorage.getItem('sacristia-celebracion')];
-const getModo = () => yaEligio() ? sessionStorage.getItem('sacristia-celebracion') : 'general';
+// Si el navegador bloquea sessionStorage, se usa window.name, que también dura lo que la pestaña
+const leerEleccion = () => { try { return sessionStorage.getItem('sacristia-celebracion'); } catch (e) { return window.name.replace('sacristia-', ''); } };
+const guardarEleccion = m => { try { sessionStorage.setItem('sacristia-celebracion', m); } catch (e) { window.name = 'sacristia-' + m; } };
+const yaEligio = () => !!MODOS[leerEleccion()];
+const getModo = () => yaEligio() ? leerEleccion() : 'general';
 
 function elegirModo(m) {
   if (yaEligio() && m === getModo()) return document.querySelector('.puerta').close();
-  sessionStorage.setItem('sacristia-celebracion', m);
+  guardarEleccion(m);
   location.reload();
 }
 

@@ -60,6 +60,7 @@ Sitio estático (HTML + Tailwind CDN + JavaScript, sin compilar).
 - `sacristia.html`: dónde se guarda cada cosa en la sacristía del Camino (`data/sacristia.json`).
 - `fuentes.html`: bibliografía y números citados (`data/fuentes.json`).
 - Al entrar hay que elegir *Misa universal* o *Camino Neocatecumenal* y solo se muestra lo de esa celebración. En los datos, `modo` dice a cuál pertenece algo (sin `modo`, a las dos) y `porModo` da el texto propio de cada una. Cada indicación lleva `fuente`; lo no confirmado lleva `"verificar": true`.
+- Cada vez que cambie `assets/js/app.js`, hay que cambiar también el `?v=` con que lo cargan las páginas HTML; si no, quien ya visitó el sitio recibe la página nueva con el código antiguo y no funciona.
 - `assets/img/`: fotos ya comprimidas.
 - `tools/optimizar_imagenes.py`: compresión ligera de fotos (1600 px, JPEG calidad 82, sin EXIF ni GPS, omite duplicados):
 

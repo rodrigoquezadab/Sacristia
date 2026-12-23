@@ -107,6 +107,12 @@
     const sec = el('section', 'scroll-mt-4'); sec.id = s.id;
     sec.appendChild(el('h2', 'text-xl font-bold text-camino', s.titulo));
     sec.appendChild(el('p', 'mt-1 text-gray-600 text-sm max-w-3xl', s.intro));
+    if (s.alerta) {
+      const al = el('div', 'mt-3 rounded-xl border-2 border-red-700 bg-red-50 p-4');
+      al.appendChild(el('h3', 'font-bold text-red-900', '⚠️ ' + s.alerta.titulo));
+      const u = el('ul', 'mt-2 list-disc pl-5 space-y-1 text-sm'); s.alerta.puntos.forEach(t => u.appendChild(el('li', '', t))); al.appendChild(u);
+      al.appendChild(parrafoFuente('mt-2 text-xs text-gray-600', s.alerta.fuente)); sec.appendChild(al);
+    }
     const grid = el('div', 'mt-3 grid gap-5 md:grid-cols-[3fr_2fr] items-start');
     const marco = el('div', 'relative rounded-xl overflow-hidden border border-orange-300' + (s.angosta ? ' max-w-xs' : ''));
     const img = el('img', 'w-full block'); img.src = s.imagen; img.alt = s.titulo; marco.appendChild(img);
@@ -169,11 +175,21 @@
     const ver = lugares.filter(s => !(s.modo === 'camino' && getModo() === 'general'));
     if (!ver.length) cont.appendChild(el('p', 'bg-white border border-gray-200 rounded-xl p-4 text-gray-600', 'Las fotos que tenemos son de la sacristía del Camino Neocatecumenal. Elige «Ambos» o «Camino» arriba para verlas. La sacristía para la Misa universal está por agregar.'));
     else cont.appendChild(aviso(regla));
-    ver.forEach(s => cont.appendChild(lugar(s)));
+    ver.filter(s => !s.apartado).forEach(s => cont.appendChild(lugar(s)));
+    // Apartados: lugares agrupados bajo un mismo título
+    Object.entries(apartados).forEach(([id, a]) => {
+      const suyos = ver.filter(s => s.apartado === id); if (!suyos.length) return;
+      const sec = el('section', 'scroll-mt-4 rounded-2xl border-2 border-camino bg-orange-50/60 p-4 sm:p-6 space-y-10'); sec.id = id;
+      const cab = el('div');
+      cab.appendChild(el('h2', 'text-2xl font-bold text-camino', a.titulo));
+      cab.appendChild(el('p', 'mt-1 text-sm', a.intro));
+      cab.appendChild(parrafoFuente('mt-1 text-xs text-gray-500', a.fuente));
+      sec.appendChild(cab); suyos.forEach(s => sec.appendChild(lugar(s))); cont.appendChild(sec);
+    });
     if (ver.length && pendientes.length) cont.appendChild(porDocumentar());
   }
 
-  let regla = null, pendientes = [];
+  let regla = null, pendientes = [], apartados = {};
   const hoja = document.getElementById('hoja'), hojaContenido = document.getElementById('hoja-contenido');
   function abrirHoja() { hoja.classList.remove('translate-y-full'); hoja.setAttribute('aria-hidden', 'false'); }
   function cerrarHoja() { hoja.classList.add('translate-y-full'); hoja.setAttribute('aria-hidden', 'true'); }
@@ -182,7 +198,7 @@
   document.addEventListener('modo-cambiado', render);
 
   Promise.all(['sacristia', 'elementos'].map(n => fetch(`data/${n}.json?v=` + Date.now()).then(r => r.json()))).then(([s, d]) => {
-    lugares = s.lugares; regla = s.regla; pendientes = s.pendientes || []; d.elementos.forEach(e => elementos[e.id] = e); render();
+    lugares = s.lugares; regla = s.regla; pendientes = s.pendientes || []; apartados = s.apartados || {}; d.elementos.forEach(e => elementos[e.id] = e); render();
     const destino = location.hash && document.getElementById(location.hash.slice(1));
     if (destino) destino.scrollIntoView();
   }).catch(err => { document.getElementById('escenas').innerHTML = '<p class="text-red-700">No se pudieron cargar las fotos.</p>'; console.error(err); });

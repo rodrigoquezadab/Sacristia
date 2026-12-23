@@ -466,9 +466,9 @@
         }
       ],
       "dondeSeGuarda": {
-        "texto": "en sus cajas; falta la foto y el lugar",
-        "lugar": "pendientes",
-        "verificar": true
+        "texto": "en dos cajas, una azul con flores blancas y otra café, detrás de la toalla de papel",
+        "lugar": "repisa-jarras",
+        "verificar": false
       },
       "cantidad": {
         "titulo": "Cuánto llenar las dos jarras",

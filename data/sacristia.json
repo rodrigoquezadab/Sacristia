@@ -246,6 +246,56 @@
       ]
     },
     {
+      "id": "repisa-jarras",
+      "titulo": "La repisa de las jarras con agua",
+      "modo": "camino",
+      "imagen": "assets/img/sacristia/repisa-jarras.jpg",
+      "intro": "Las dos jarras (una para el lavado de manos, otra para el vino y ambas para purificar) se guardan en dos cajas, una sobre la otra, detrás del rollo de toalla de papel.",
+      "puntos": [
+        {
+          "x": 54.5,
+          "y": 46,
+          "nombre": "Caja azul con flores blancas",
+          "texto": "Guarda una de las dos jarras. Está encima de la caja café.",
+          "elementos": [
+            "jarras-agua"
+          ],
+          "fotos": [
+            {
+              "src": "assets/img/sacristia/jarra-caja-flores.jpg",
+              "pie": "Una de las jarras, en la caja azul con flores blancas"
+            }
+          ],
+          "verificar": false
+        },
+        {
+          "x": 55,
+          "y": 67,
+          "nombre": "Caja café",
+          "texto": "Guarda la otra jarra. Está debajo de la caja con flores.",
+          "elementos": [
+            "jarras-agua"
+          ],
+          "fotos": [
+            {
+              "src": "assets/img/sacristia/jarra-caja-cafe.jpg",
+              "pie": "La otra jarra, en la caja café"
+            }
+          ],
+          "verificar": false
+        },
+        {
+          "x": 70,
+          "y": 66,
+          "nombre": "Toalla de papel",
+          "texto": "Sirve para poner debajo del pan en la patena, si está caliente.",
+          "elementos": [],
+          "fotos": [],
+          "verificar": false
+        }
+      ]
+    },
+    {
       "id": "armario-completo",
       "titulo": "El armario",
       "modo": "camino",
@@ -368,51 +418,6 @@
       ]
     },
     {
-      "id": "repisa-candelabro",
-      "titulo": "La repisa del candelabro",
-      "modo": "camino",
-      "imagen": "assets/img/sacristia/repisa-candelabro.jpg",
-      "intro": "Otra parte de la sacristía, con el candelabro y dos cajas.",
-      "puntos": [
-        {
-          "x": 53,
-          "y": 36,
-          "nombre": "Candelabro de nueve brazos",
-          "texto": "Se guarda en la repisa, entre las dos cajas.",
-          "elementos": [],
-          "fotos": [],
-          "verificar": false
-        },
-        {
-          "x": 26,
-          "y": 76,
-          "nombre": "Caja café",
-          "texto": "Falta anotar qué guarda.",
-          "elementos": [],
-          "fotos": [],
-          "verificar": true
-        },
-        {
-          "x": 88,
-          "y": 64,
-          "nombre": "Caja café y burdeo",
-          "texto": "Falta anotar qué guarda.",
-          "elementos": [],
-          "fotos": [],
-          "verificar": true
-        },
-        {
-          "x": 57,
-          "y": 84,
-          "nombre": "Vasos de vidrio",
-          "texto": "Dos vasos de vidrio. Falta anotar para qué se usan.",
-          "elementos": [],
-          "fotos": [],
-          "verificar": true
-        }
-      ]
-    },
-    {
       "id": "mesa",
       "titulo": "La mesa",
       "modo": "camino",
@@ -443,6 +448,119 @@
           ]
         }
       ]
+    },
+    {
+      "id": "repisa-candelabro",
+      "titulo": "El candelabro de nueve brazos",
+      "modo": "camino",
+      "imagen": "assets/img/sacristia/repisa-candelabro.jpg",
+      "intro": "El candelabro en su repisa, junto a otras cosas que se guardan ahí.",
+      "puntos": [
+        {
+          "x": 53,
+          "y": 36,
+          "nombre": "Candelabro de nueve brazos",
+          "texto": "Se pone en el altar en la Eucaristía de la comunidad, con una lámpara en cada brazo. Se guarda en la repisa, entre las dos cajas.",
+          "elementos": [],
+          "fotos": [],
+          "verificar": false
+        },
+        {
+          "x": 26,
+          "y": 76,
+          "nombre": "Caja café",
+          "texto": "Parece la caja de las lámparas del candelabro, que se ven abierta más abajo.",
+          "elementos": [],
+          "fotos": [],
+          "verificar": true
+        },
+        {
+          "x": 88,
+          "y": 64,
+          "nombre": "Caja café y burdeo",
+          "texto": "Falta anotar qué guarda.",
+          "elementos": [],
+          "fotos": [],
+          "verificar": true
+        },
+        {
+          "x": 57,
+          "y": 84,
+          "nombre": "Vasos de vidrio",
+          "texto": "Dos vasos de vidrio con una pieza oscura adentro, que parece una mecha. Podrían ser lámparas de aceite.",
+          "elementos": [],
+          "fotos": [],
+          "verificar": true
+        }
+      ],
+      "apartado": "altar-camino"
+    },
+    {
+      "id": "lamparas-candelabro",
+      "titulo": "Las lámparas del candelabro",
+      "modo": "camino",
+      "apartado": "altar-camino",
+      "angosta": true,
+      "imagen": "assets/img/sacristia/lamparas-candelabro.jpg",
+      "intro": "Se guardan en una caja con un hueco para cada una, para que no se quiebren.",
+      "puntos": [
+        {
+          "x": 31,
+          "y": 42,
+          "nombre": "Lámparas de vidrio con mecha",
+          "texto": "En la foto se ven nueve, una para cada brazo del candelabro. Son de vidrio: sáquenlas y guárdenlas de a una.",
+          "elementos": [],
+          "fotos": [],
+          "verificar": false
+        },
+        {
+          "x": 38,
+          "y": 83,
+          "nombre": "Hueco vacío",
+          "texto": "La caja tiene un hueco más. Al guardar, cuenten las lámparas para comprobar que estén las nueve.",
+          "elementos": [],
+          "fotos": [],
+          "verificar": false
+        }
+      ]
+    },
+    {
+      "id": "aceite-lamparas",
+      "titulo": "El aceite de las lámparas",
+      "modo": "camino",
+      "apartado": "altar-camino",
+      "angosta": true,
+      "imagen": "assets/img/sacristia/aceite-lamparas.jpg",
+      "intro": "Es para las lámparas de aceite que van en el altar.",
+      "alerta": {
+        "titulo": "Cuidado: parece agua, pero no lo es",
+        "puntos": [
+          "No lo dejen nunca junto a las jarras con agua ni lo pasen a un envase sin etiqueta.",
+          "Es peligroso si se traga. En ese caso, no provoquen el vómito y pidan ayuda médica de inmediato.",
+          "Manténganlo fuera del alcance de los niños y guardado bajo llave."
+        ],
+        "fuente": "Etiqueta del producto. No dejarlo junto a las jarras: recomendación de este curso"
+      },
+      "puntos": [
+        {
+          "x": 75,
+          "y": 57,
+          "nombre": "Bidón con etiqueta",
+          "texto": "La etiqueta dice que es aceite de lámparas transparente.",
+          "elementos": [],
+          "fotos": [],
+          "verificar": false
+        },
+        {
+          "x": 20,
+          "y": 60,
+          "nombre": "Bidón sin etiqueta a la vista",
+          "texto": "Parece el mismo aceite. Conviene rotularlo.",
+          "elementos": [],
+          "fotos": [],
+          "verificar": true
+        }
+      ]
     }
   ],
   "regla": {
@@ -453,14 +571,16 @@
   },
   "pendientes": [
     {
-      "nombre": "Las cajas de las jarras con agua",
-      "texto": "Las dos jarras (una para el lavado de manos, otra para el vino y ambas para purificar) se guardan en sus cajas. Falta la foto de las cajas y anotar en qué lugar están.",
-      "elemento": "jarras-agua"
-    },
-    {
       "nombre": "La jofaina (para el lavado de manos)",
       "texto": "Falta anotar dónde se guarda y tomarle una foto en su lugar.",
       "elemento": "lavabo"
     }
-  ]
+  ],
+  "apartados": {
+    "altar-camino": {
+      "titulo": "Elementos altar Eucaristía Camino Neocatecumenal",
+      "intro": "El candelabro, sus lámparas y el aceite que se usan en el altar en la Eucaristía de la comunidad. Son propios de la celebración del Camino, no una norma general de la Misa.",
+      "fuente": "Práctica de nuestra comunidad"
+    }
+  }
 }
